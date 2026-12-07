@@ -1,0 +1,8 @@
+subset,n_stops,spearman_rho
+all vehicle stops,18141,0.811
+officer-initiated only,16931,0.794
+year 2021,3067,0.649
+year 2022,3058,0.781
+year 2023,3619,0.752
+year 2024,3169,0.779
+year 2025,3067,0.696

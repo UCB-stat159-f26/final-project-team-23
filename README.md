@@ -33,3 +33,10 @@ make all          # download data if missing, then execute every notebook
 
 Raw data is committed, so `make all` works offline.
 Delete files in `data/raw/` to re-download from the ArcGIS feature services.
+
+## Website
+
+Rendered with Quarto and published to GitHub Pages on every push to `main` (`.github/workflows/publish.yml`).
+Preview locally with `quarto preview`.
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-23/HEAD?labpath=notebooks)

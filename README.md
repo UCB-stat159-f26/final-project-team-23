@@ -1,0 +1,35 @@
+# Berkeley Police Transparency Data: Final Project (Team 23)
+
+Analysis of datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/) for STAT 159/259.
+We use the Stop Data, Calls for Service, and Collision datasets.
+
+## Research questions
+
+Edward Lu:
+
+1. Are traffic stops concentrated in the areas of Berkeley with the most traffic collisions? ([notebook](notebooks/01_stops_vs_collisions.ipynb))
+2. How do calls for service vary by time of day and day of week, and how does that compare with police stop activity? ([notebook](notebooks/02_calls_vs_stops_by_time.ipynb))
+
+## Layout
+
+```
+src/bpd_utils.py       helper functions (download, harmonize stops, grid counts, weekly tables)
+src/download_data.py   downloads raw data into data/raw/
+tests/                 pytest unit tests for src/bpd_utils.py
+notebooks/             analysis notebooks, numbered in execution order
+data/raw/              raw downloads (committed, gzip compressed)
+data/processed/        intermediate tables written by the notebooks
+figures/               figures written by the notebooks
+```
+
+## Running
+
+```bash
+make env          # create or update the conda environment (bpd-final)
+conda activate bpd-final
+make test         # run unit tests
+make all          # download data if missing, then execute every notebook
+```
+
+Raw data is committed, so `make all` works offline.
+Delete files in `data/raw/` to re-download from the ArcGIS feature services.

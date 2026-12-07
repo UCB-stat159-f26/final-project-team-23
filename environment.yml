@@ -1,0 +1,18 @@
+name: bpd-final
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - numpy
+  - scipy
+  - geopandas
+  - shapely
+  - matplotlib
+  - seaborn
+  - requests
+  - jupyter
+  - nbconvert
+  - pytest
+  - jupyter-book
+  - pip

@@ -1,0 +1,15 @@
+AI usage documentation
+======================
+
+Edward Lu
+---------
+I used Claude Code (Anthropic) as a coding assistant for my two research
+questions. I gave it the project instructions and my questions; it probed the
+ArcGIS feature services to find the right endpoints and fields, drafted
+src/bpd_utils.py, the unit tests, the two analysis notebooks, and the project
+scaffolding (environment.yml, Makefile, README, LICENSE). I reviewed the
+outputs, checked the figures, and directed fixes (for example classifying
+officer-initiated rows in the Calls for Service feed by the Source field, and
+fixing axis labels and legends). All analysis choices (grid size, time window,
+which subsets to compare) were decided in that review loop and are documented
+in the notebooks.

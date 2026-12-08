@@ -1,0 +1,15 @@
+---
+title: "Berkeley Police Transparency Data"
+---
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-23/HEAD?labpath=notebooks)
+
+Final project for STAT 159/259 (Team 23).
+We analyze datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/): Stop Data, Calls for Service, and Collision Data.
+
+- [Main report](main.ipynb): summary and discussion of all results.
+- Analysis notebooks: one per research question, under **Analysis** in the navbar.
+- [Contributions and reflections](contributions.ipynb).
+
+Source code and data are in the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-team-23).
+See the README there for how to reproduce the analysis.

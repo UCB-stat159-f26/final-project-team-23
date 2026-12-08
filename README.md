@@ -10,6 +10,11 @@ Edward Lu:
 1. Are traffic stops concentrated in the areas of Berkeley with the most traffic collisions? ([notebook](notebooks/01_stops_vs_collisions.ipynb))
 2. How do calls for service vary by time of day and day of week, and how does that compare with police stop activity? ([notebook](notebooks/02_calls_vs_stops_by_time.ipynb))
 
+Alyssa Chiu:
+1. How often is force used in connection with an arrest, and does that frequency vary by the type of arrest?
+2. How does the frequency of force vary across encounters involving suspected alcohol or drug impairment, vehicle stops, and other police stops?
+
+
 ## Layout
 
 ```

@@ -255,3 +255,86 @@ def hour_weekday_table(datetimes: pd.Series, normalize: bool = False) -> pd.Data
         total = table.to_numpy().sum()
         table = table / total if total else table.astype(float)
     return table
+
+
+# ---------------------------------------------------------------------------
+# Use of force and arrests (Alyssa Chiu)
+# ---------------------------------------------------------------------------
+
+# Raw "Subject Altered State" values -> grouped category.
+# The raw file spells alcohol two ways ("Alchohol" and "Alcohol").
+ALTERED_STATE_GROUPS = {
+    "Alcohol": "Alcohol",
+    "Alchohol": "Alcohol",
+    "Unknown Drugs": "Drugs",
+    "Alcohol and unknown drugs": "Alcohol and drugs",
+    "Alchohol and unknown drugs": "Alcohol and drugs",
+    "Mentally unstable": "Mental health",
+    "None detected": "None detected",
+    "Unknown": "Unknown",
+    "Not Applicable": "Not applicable",
+}
+
+
+def clean_use_of_force(raw: pd.DataFrame) -> pd.DataFrame:
+    """Tidy the raw BPD Use of Force table for analysis.
+
+    The raw file has one row per subject x officer x force type, with
+    trailing spaces in some codes and two spellings of "alcohol". This
+    function keeps every row (it does not collapse them) and:
+
+    * renames columns to snake_case,
+    * strips surrounding whitespace from every text column,
+    * parses ``OccurredDate`` to a datetime (``occurred_date``),
+    * converts ``Use of Force Level`` ("Level 1 " .. "Level 4 ") to an
+      integer 1-4 (``force_level``); "Not Appl" becomes missing,
+    * converts ``Subject Arrested`` ("Yes"/"No") to a boolean,
+    * groups ``Subject Altered State`` into ``altered_state_group`` and adds
+      boolean flags ``alcohol_suspected`` and ``drugs_suspected``.
+
+    Parameters
+    ----------
+    raw : pandas.DataFrame
+        The Use of Force CSV as read by ``pandas.read_csv``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Same number of rows as ``raw``, with snake_case column names and
+        the added / converted columns described above.
+
+    Raises
+    ------
+    ValueError
+        If ``Subject Altered State`` contains a value not listed in
+        ``ALTERED_STATE_GROUPS`` (so a new category in a future download is
+        noticed instead of silently dropped). Blank values are allowed and
+        become ``"Unknown"``.
+    """
+    df = raw.copy()
+    df.columns = (
+        df.columns.str.strip()
+        .str.lower()
+        .str.replace(r"[^a-z0-9]+", "_", regex=True)
+        .str.strip("_")
+    )
+    for col in df.columns:
+        if pd.api.types.is_string_dtype(df[col]):
+            df[col] = df[col].str.strip()
+
+    df["occurred_date"] = pd.to_datetime(df["occurreddate"], errors="coerce")
+    df = df.drop(columns="occurreddate")
+
+    df["force_level"] = (
+        df["use_of_force_level"].str.extract(r"Level\s*(\d)", expand=False).astype("Int64")
+    )
+    df["subject_arrested"] = df["subject_arrested"].str.lower().eq("yes")
+
+    state = df["subject_altered_state"].fillna("Unknown").replace("", "Unknown")
+    unknown = sorted(set(state) - set(ALTERED_STATE_GROUPS))
+    if unknown:
+        raise ValueError(f"Unrecognized Subject Altered State value(s): {unknown}")
+    df["altered_state_group"] = state.map(ALTERED_STATE_GROUPS)
+    df["alcohol_suspected"] = df["altered_state_group"].isin(["Alcohol", "Alcohol and drugs"])
+    df["drugs_suspected"] = df["altered_state_group"].isin(["Drugs", "Alcohol and drugs"])
+    return df

@@ -9,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bpd_utils import (  # noqa: E402
+    clean_use_of_force,
     epoch_ms_to_datetime,
     fetch_arcgis_layer,
     grid_counts,
@@ -143,3 +144,43 @@ def test_fetch_arcgis_layer_raises_on_api_error(monkeypatch):
     )
     with pytest.raises(RuntimeError, match="ArcGIS error"):
         fetch_arcgis_layer("http://x/FeatureServer/0")
+
+
+# ---------------------------------------------------------------------------
+# Use of force and arrests (Alyssa Chiu)
+# ---------------------------------------------------------------------------
+
+
+def _raw_force():
+    return pd.DataFrame(
+        {
+            "Incident Number": [1, 1, 2, 3],
+            "Use of Force Level": ["Level 1 ", "Level 2 ", "Not Appl", "Level 4 "],
+            "OccurredDate": ["2021-01-02", "2021-01-02", "2024-05-01", "2026-12-06"],
+            "Subject Arrested": ["Yes", "Yes", "No", "Yes"],
+            "Subject Altered State": ["Alchohol", "Alcohol and unknown drugs", "Unknown Drugs", None],
+        }
+    )
+
+
+def test_clean_use_of_force_renames_and_converts():
+    df = clean_use_of_force(_raw_force())
+    assert len(df) == 4  # rows are not collapsed
+    assert "incident_number" in df.columns and "occurreddate" not in df.columns
+    assert list(df["force_level"].astype("float").fillna(-1)) == [1, 2, -1, 4]
+    assert list(df["subject_arrested"]) == [True, True, False, True]
+    assert df.loc[0, "occurred_date"] == pd.Timestamp("2021-01-02")
+
+
+def test_clean_use_of_force_groups_altered_state():
+    df = clean_use_of_force(_raw_force())
+    assert list(df["altered_state_group"]) == ["Alcohol", "Alcohol and drugs", "Drugs", "Unknown"]
+    assert list(df["alcohol_suspected"]) == [True, True, False, False]
+    assert list(df["drugs_suspected"]) == [False, True, True, False]
+
+
+def test_clean_use_of_force_rejects_new_altered_state():
+    raw = _raw_force()
+    raw.loc[0, "Subject Altered State"] = "Something new"
+    with pytest.raises(ValueError, match="Something new"):
+        clean_use_of_force(raw)

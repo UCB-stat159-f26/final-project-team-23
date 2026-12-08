@@ -13,3 +13,35 @@ officer-initiated rows in the Calls for Service feed by the Source field, and
 fixing axis labels and legends). All analysis choices (grid size, time window,
 which subsets to compare) were decided in that review loop and are documented
 in the notebooks.
+
+Alyssa Chiu
+-----------
+I used Claude Code (Anthropic) as a coding assistant for my research question
+(how often force is used in connection with an arrest). One Claude session
+reviewed the project and proposed changes. I had a second session carry out
+those changes and log each request and its output below.
+
+[1] Request: "draft section 6" of notebooks/03_force_and_arrests.ipynb, as
+    proposed by the review session: a "Summary" in Edward's closing format,
+    with 3-4 bullets of headline numbers that each point to a saved file
+    (force concentrated in custody, 9.0% for arrests without a warrant vs.
+    0.2% for citations; about twice as common in arrests without a warrant
+    as in warrant arrests; holds in every subset; 63% of force subjects
+    arrested), and one caveats paragraph covering: the stop data only shows
+    what officers record, the 2024 form change, person-stops in the same stop
+    aren't independent, the use-of-force file pairs every force record with
+    every subject, the arrests log is short and can't be linked, and the
+    results are associations, not causes.
+    Output: Checked each number against the saved files before writing.
+    q3_force_by_outcome.csv gives 9.04% (95% CI 8.15-10.01%) vs 0.17% for
+    citations and 4.12% for warrant arrests (ratio 2.2). q3_robustness.csv
+    shows the same ordering in all four subsets (ratio 2.1-2.6) with every
+    p < 0.001. q3_force_subjects_arrested.csv gives 62.6% (CI 60.3-64.9%).
+    Read the "7. Summary" cells of notebooks 01 and 02 to match the format.
+    Then appended one markdown cell, "## 6. Summary", to the end of notebook
+    03: four bullets (force concentrated in custody; arrest type matters;
+    holds in every subset; most force comes with an arrest), each citing its
+    CSV and figure in data/processed/ and figures/, plus a "Caveats" paragraph
+    covering all six points. No code cells or outputs were changed, and the
+    notebook was not re-run because the cell is markdown only. Nothing was
+    committed.

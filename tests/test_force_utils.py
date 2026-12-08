@@ -8,8 +8,10 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from force_utils import (  # noqa: E402
+    classify_stop_outcome,
     clean_use_of_force,
     collapse_force_to_subject,
+    harmonize_stop_persons,
     stop_force_flags,
 )
 
@@ -134,3 +136,86 @@ def test_stop_force_flags_reads_both_releases():
 def test_stop_force_flags_ignores_actions_only_recorded_since_2024():
     flags = stop_force_flags(pd.Series(["Firearm unholstered", "Baton or other impact weapon drawn"]))
     assert not flags.to_numpy().any()
+
+
+def _raw_stops_2020_2023():
+    return pd.DataFrame(
+        {
+            "LEA_RecordID": ["A1", "A1"],
+            "PersonNum": [1, 2],
+            "DateTimeOfStop": ["10/01/2020 00:13", "10/01/2020 00:13"],
+            "TypeOfStop": ["Vehicle", "Vehicle"],
+            "RespToServiceCall": ["No", "No"],
+            "ResultOfStop": ["Custodial arrest without warrant", "Warning (verbal or written)"],
+            "CustodialArrestNoWarrant": ["VC 23152(A) DUI ALCOHOL (M)", None],
+            "CitationForInfraction": [None, None],
+            "InFieldCiteAndRelease": [None, None],
+            "ActionsTaken": ["Field sobriety test conducted| Handcuffed or flex cuffed", None],
+        }
+    )
+
+
+def _raw_stops_2024():
+    return pd.DataFrame(
+        {
+            "LEA_Record_ID": ["B1"],
+            "PersonNum": [1],
+            "StopDate": ["02/29/2024"],
+            "StopTime": ["13:05"],
+            "TypeOfStopDesc": ["Pedestrian Stop"],
+            "CallForService": ["Y"],
+            "ResultOfStop": ["Custodial arrest without warrant"],
+            "CustodialArrestNoWarrantOffense": ["PC 647(F) DISORD CONDUCT:ALCOHOL (M)"],
+            "CitationForInfractionOffense": [None],
+            "InfieldCiteRelOffense": [None],
+            "NonForceActionsTaken": ["Search of person was conducted"],
+            "ForceActionsTaken": ["Physical compliance tactics and techniques"],
+        }
+    )
+
+
+def test_harmonize_stop_persons_keeps_every_person():
+    out = harmonize_stop_persons(_raw_stops_2020_2023(), _raw_stops_2024())
+    assert list(zip(out["stop_id"], out["person_num"])) == [("A1", 1), ("A1", 2), ("B1", 1)]
+    assert list(out["source"]) == ["2020-2023", "2020-2023", "2024+"]
+
+
+def test_harmonize_stop_persons_maps_codes():
+    out = harmonize_stop_persons(_raw_stops_2020_2023(), _raw_stops_2024())
+    assert list(out["stop_type"]) == ["Vehicle", "Vehicle", "Pedestrian"]
+    assert list(out["call_for_service"]) == [False, False, True]
+    assert out.loc[2, "datetime"] == pd.Timestamp("2024-02-29 13:05")
+    assert out.loc[2, "arrest_offense"] == "PC 647(F) DISORD CONDUCT:ALCOHOL (M)"
+
+
+def test_harmonize_stop_persons_combines_actions_and_flags_force():
+    out = harmonize_stop_persons(_raw_stops_2020_2023(), _raw_stops_2024())
+    assert out.loc[2, "actions_taken"] == (
+        "Search of person was conducted| Physical compliance tactics and techniques"
+    )
+    assert list(out["handcuffed"]) == [True, False, False]
+    assert list(out["force_beyond_handcuffs"]) == [False, False, True]
+
+
+def test_classify_stop_outcome_takes_most_serious_result():
+    results = pd.Series([
+        "Warning (verbal or written)| Custodial arrest without warrant",
+        "Custodial arrest pursuant to outstanding warrant| Custodial arrest without warrant",
+        "Citation for infraction| Written warning",
+        "Psychiatric hold (W&I Code 5150 or 5585.20)",
+        "Verbal warning",
+        "Field interview card completed",
+    ])
+    assert list(classify_stop_outcome(results)) == [
+        "Custodial arrest, no warrant",
+        "Custodial arrest, no warrant",
+        "Citation",
+        "Psychiatric hold",
+        "Warning",
+        "No enforcement action",
+    ]
+
+
+def test_classify_stop_outcome_rejects_unknown_result():
+    with pytest.raises(ValueError, match="Something new"):
+        classify_stop_outcome(pd.Series(["Citation for infraction", "Something new"]))

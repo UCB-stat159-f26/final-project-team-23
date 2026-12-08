@@ -161,3 +161,118 @@ def stop_force_flags(actions: pd.Series) -> pd.DataFrame:
     )
     flags["force_beyond_handcuffs"] = flags["physical_force"] | flags["weapon_force"]
     return flags
+
+
+def harmonize_stop_persons(stops_2020_2023: pd.DataFrame, stops_2024: pd.DataFrame) -> pd.DataFrame:
+    """Combine the two stop releases into one row per person per stop.
+
+    Parameters
+    ----------
+    stops_2020_2023 : pandas.DataFrame
+        Raw Stop Data (Oct 2020 - Dec 2023) CSV.
+    stops_2024 : pandas.DataFrame
+        Raw Stop Data (2024 - Current) CSV.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``stop_id``, ``person_num``, ``datetime``, ``stop_type``,
+        ``call_for_service``, ``result_of_stop``, ``arrest_offense``,
+        ``citation_offense``, ``cite_release_offense``, ``actions_taken``,
+        ``source``, and the columns from ``stop_force_flags``.
+    """
+    older = pd.DataFrame(
+        {
+            "stop_id": stops_2020_2023["LEA_RecordID"],
+            "person_num": stops_2020_2023["PersonNum"],
+            "datetime": pd.to_datetime(
+                stops_2020_2023["DateTimeOfStop"], format="%m/%d/%Y %H:%M", errors="coerce"
+            ),
+            "stop_type": stops_2020_2023["TypeOfStop"].str.strip(),
+            "call_for_service": stops_2020_2023["RespToServiceCall"].str.strip().str.lower().eq("yes"),
+            "result_of_stop": stops_2020_2023["ResultOfStop"],
+            "arrest_offense": stops_2020_2023["CustodialArrestNoWarrant"],
+            "citation_offense": stops_2020_2023["CitationForInfraction"],
+            "cite_release_offense": stops_2020_2023["InFieldCiteAndRelease"],
+            "actions_taken": stops_2020_2023["ActionsTaken"],
+            "source": "2020-2023",
+        }
+    ).join(stop_force_flags(stops_2020_2023["ActionsTaken"]))
+
+    # The 2024+ release splits actions into force and non-force columns.
+    newer_actions = (
+        stops_2024[["NonForceActionsTaken", "ForceActionsTaken"]]
+        .apply(lambda row: "| ".join(row.dropna()), axis=1)
+        .replace("", None)
+    )
+    newer = pd.DataFrame(
+        {
+            "stop_id": stops_2024["LEA_Record_ID"],
+            "person_num": stops_2024["PersonNum"],
+            "datetime": pd.to_datetime(
+                stops_2024["StopDate"].astype(str) + " " + stops_2024["StopTime"].astype(str),
+                format="%m/%d/%Y %H:%M",
+                errors="coerce",
+            ),
+            "stop_type": stops_2024["TypeOfStopDesc"]
+            .str.strip()
+            .str.removesuffix(" Stop")
+            .replace({"Vehicular": "Vehicle"}),
+            "call_for_service": stops_2024["CallForService"].str.strip().str.upper().eq("Y"),
+            "result_of_stop": stops_2024["ResultOfStop"],
+            "arrest_offense": stops_2024["CustodialArrestNoWarrantOffense"],
+            "citation_offense": stops_2024["CitationForInfractionOffense"],
+            "cite_release_offense": stops_2024["InfieldCiteRelOffense"],
+            "actions_taken": newer_actions,
+            "source": "2024+",
+        }
+    ).join(stop_force_flags(stops_2024["ForceActionsTaken"]))
+
+    return pd.concat([older, newer], ignore_index=True)
+
+
+# Most serious first: a stop with several results takes the first match.
+STOP_OUTCOME_PATTERNS = {
+    "Custodial arrest, no warrant": r"Custodial arrest without warrant",
+    "Custodial arrest, warrant": r"Custodial arrest pursuant to outstanding warrant",
+    "Psychiatric hold": r"Psychiatric hold",
+    "Cite and release": r"In-field cite and release",
+    "Citation": r"Citation for infraction",
+    "Warning": r"warning",
+    "No enforcement action": (
+        r"No action|Field interview card|Noncriminal transport|Contacted parent"
+    ),
+}
+
+
+def classify_stop_outcome(result_of_stop: pd.Series) -> pd.Series:
+    """Assign each person-stop its most serious result.
+
+    Parameters
+    ----------
+    result_of_stop : pandas.Series
+        ``result_of_stop`` from ``harmonize_stop_persons``.
+
+    Returns
+    -------
+    pandas.Series
+        Ordered categorical with the keys of ``STOP_OUTCOME_PATTERNS``.
+
+    Raises
+    ------
+    ValueError
+        If a result matches none of ``STOP_OUTCOME_PATTERNS``.
+    """
+    text = result_of_stop.fillna("")
+    matches = pd.DataFrame(
+        {outcome: text.str.contains(pattern, case=False, regex=True)
+         for outcome, pattern in STOP_OUTCOME_PATTERNS.items()}
+    )
+    unmatched = text[~matches.any(axis=1)]
+    if not unmatched.empty:
+        raise ValueError(f"Unrecognized result(s) of stop: {sorted(unmatched.unique())}")
+    return pd.Series(
+        pd.Categorical(matches.idxmax(axis=1), categories=list(STOP_OUTCOME_PATTERNS), ordered=True),
+        index=result_of_stop.index,
+        name="stop_outcome",
+    )

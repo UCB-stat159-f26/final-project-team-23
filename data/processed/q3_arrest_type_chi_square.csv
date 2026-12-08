@@ -1,0 +1,3 @@
+comparison,chi2,dof,p_value
+all three arrest types,76.6,2,2.3628110563776347e-17
+custodial: no warrant vs warrant,22.3,1,2.330708059260176e-06

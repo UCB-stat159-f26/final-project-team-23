@@ -261,8 +261,7 @@ def hour_weekday_table(datetimes: pd.Series, normalize: bool = False) -> pd.Data
 # Use of force and arrests (Alyssa Chiu)
 # ---------------------------------------------------------------------------
 
-# Raw "Subject Altered State" values -> grouped category.
-# The raw file spells alcohol two ways ("Alchohol" and "Alcohol").
+# The source spells alcohol two ways ("Alchohol" and "Alcohol").
 ALTERED_STATE_GROUPS = {
     "Alcohol": "Alcohol",
     "Alchohol": "Alcohol",
@@ -277,39 +276,24 @@ ALTERED_STATE_GROUPS = {
 
 
 def clean_use_of_force(raw: pd.DataFrame) -> pd.DataFrame:
-    """Tidy the raw BPD Use of Force table for analysis.
-
-    The raw file has one row per subject x officer x force type, with
-    trailing spaces in some codes and two spellings of "alcohol". This
-    function keeps every row (it does not collapse them) and:
-
-    * renames columns to snake_case,
-    * strips surrounding whitespace from every text column,
-    * parses ``OccurredDate`` to a datetime (``occurred_date``),
-    * converts ``Use of Force Level`` ("Level 1 " .. "Level 4 ") to an
-      integer 1-4 (``force_level``); "Not Appl" becomes missing,
-    * converts ``Subject Arrested`` ("Yes"/"No") to a boolean,
-    * groups ``Subject Altered State`` into ``altered_state_group`` and adds
-      boolean flags ``alcohol_suspected`` and ``drugs_suspected``.
+    """Standardize the raw Use of Force table, keeping every row.
 
     Parameters
     ----------
     raw : pandas.DataFrame
-        The Use of Force CSV as read by ``pandas.read_csv``.
+        Use of Force CSV as read by ``pandas.read_csv``.
 
     Returns
     -------
     pandas.DataFrame
-        Same number of rows as ``raw``, with snake_case column names and
-        the added / converted columns described above.
+        snake_case columns, with ``occurred_date`` as a datetime,
+        ``force_level`` as 1-4, boolean ``subject_arrested``, and added
+        ``altered_state_group``, ``alcohol_suspected`` and ``drugs_suspected``.
 
     Raises
     ------
     ValueError
-        If ``Subject Altered State`` contains a value not listed in
-        ``ALTERED_STATE_GROUPS`` (so a new category in a future download is
-        noticed instead of silently dropped). Blank values are allowed and
-        become ``"Unknown"``.
+        If an altered-state value is not in ``ALTERED_STATE_GROUPS``.
     """
     df = raw.copy()
     df.columns = (
@@ -322,19 +306,75 @@ def clean_use_of_force(raw: pd.DataFrame) -> pd.DataFrame:
         if pd.api.types.is_string_dtype(df[col]):
             df[col] = df[col].str.strip()
 
-    df["occurred_date"] = pd.to_datetime(df["occurreddate"], errors="coerce")
-    df = df.drop(columns="occurreddate")
-
+    df = df.rename(columns={"occurreddate": "occurred_date"})
+    df["occurred_date"] = pd.to_datetime(df["occurred_date"], errors="coerce")
     df["force_level"] = (
         df["use_of_force_level"].str.extract(r"Level\s*(\d)", expand=False).astype("Int64")
     )
     df["subject_arrested"] = df["subject_arrested"].str.lower().eq("yes")
 
-    state = df["subject_altered_state"].fillna("Unknown").replace("", "Unknown")
-    unknown = sorted(set(state) - set(ALTERED_STATE_GROUPS))
-    if unknown:
-        raise ValueError(f"Unrecognized Subject Altered State value(s): {unknown}")
-    df["altered_state_group"] = state.map(ALTERED_STATE_GROUPS)
+    altered_state = df["subject_altered_state"].fillna("Unknown").replace("", "Unknown")
+    unrecognized = sorted(set(altered_state) - set(ALTERED_STATE_GROUPS))
+    if unrecognized:
+        raise ValueError(f"Unrecognized Subject Altered State value(s): {unrecognized}")
+    df["altered_state_group"] = altered_state.map(ALTERED_STATE_GROUPS)
     df["alcohol_suspected"] = df["altered_state_group"].isin(["Alcohol", "Alcohol and drugs"])
     df["drugs_suspected"] = df["altered_state_group"].isin(["Drugs", "Alcohol and drugs"])
     return df
+
+
+SUBJECT_COLUMNS = [
+    "occurred_date",
+    "sex",
+    "race",
+    "subject_age",
+    "subject_role",
+    "subject_arrested",
+    "use_of_force_reason",
+    "subject_altered_state",
+    "altered_state_group",
+    "alcohol_suspected",
+    "drugs_suspected",
+    "block_address",
+    "city",
+    "nonberkeley_address",
+]
+
+
+def collapse_force_to_subject(force: pd.DataFrame) -> pd.DataFrame:
+    """Collapse cleaned Use of Force rows to one row per subject per incident.
+
+    Parameters
+    ----------
+    force : pandas.DataFrame
+        Output of ``clean_use_of_force``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``SUBJECT_COLUMNS`` plus incident-level ``incident_max_force_level``,
+        ``n_force_records``, ``n_officers`` and ``n_subjects``.
+
+    Raises
+    ------
+    ValueError
+        If a subject column varies within a subject-incident.
+    """
+    df = force.copy()
+    df["subject_incident_number"] = df["subject_incident_number"].astype("Int64")
+
+    by_subject = df.groupby(["incident_number", "subject_incident_number"], dropna=False)
+    inconsistent = [c for c in SUBJECT_COLUMNS if (by_subject[c].nunique(dropna=False) > 1).any()]
+    if inconsistent:
+        raise ValueError(f"Subject column(s) vary within a subject-incident: {inconsistent}")
+    subject_rows = by_subject[SUBJECT_COLUMNS].first().reset_index()
+
+    # Every force record is paired with every subject in its incident, so
+    # force can only be attributed to the incident, not to one subject.
+    incident_summary = df.groupby("incident_number").agg(
+        incident_max_force_level=("force_level", "max"),
+        n_force_records=("use_of_force_number", "nunique"),
+        n_officers=("officer_incident_number", "nunique"),
+    )
+    incident_summary["n_subjects"] = subject_rows.groupby("incident_number").size()
+    return subject_rows.merge(incident_summary, on="incident_number", how="left")

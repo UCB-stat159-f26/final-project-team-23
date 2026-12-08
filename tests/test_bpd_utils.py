@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bpd_utils import (  # noqa: E402
     clean_use_of_force,
+    collapse_force_to_subject,
     epoch_ms_to_datetime,
     fetch_arcgis_layer,
     grid_counts,
@@ -184,3 +185,70 @@ def test_clean_use_of_force_rejects_new_altered_state():
     raw.loc[0, "Subject Altered State"] = "Something new"
     with pytest.raises(ValueError, match="Something new"):
         clean_use_of_force(raw)
+
+
+def _raw_force_incidents():
+    """Incident 10: 2 subjects x 2 force records. Incident 11: 1 unidentified subject."""
+    subj = {
+        1: dict(Sex="Male", Race="Black", Age=30.0, Role="Arrested", Arrested="Yes", State="Alchohol"),
+        2: dict(Sex="Female", Race="White", Age=25.0, Role="Witness", Arrested="No", State="None detected"),
+    }
+    rows = []
+    for sid in (1, 2):
+        for uof, level, officer in [(100, "Level 1 ", 7), (101, "Level 2 ", 8)]:
+            s = subj[sid]
+            rows.append({"Incident Number": 10, "Subject_Incident Number": float(sid),
+                         "Sex": s["Sex"], "Race": s["Race"], "Subject Age": s["Age"],
+                         "Subject Role": s["Role"], "Block Address": "2100 Block of Shattuck",
+                         "City": "Berkeley", "Use of Force Number": uof,
+                         "Officer_Incident Number": officer, "Use of Force Level": level,
+                         "OccurredDate": "2024-05-01", "Subject Arrested": s["Arrested"],
+                         "Use of Force Reason": "Effect an Arrest",
+                         "Subject Altered State": s["State"], "NonBerkeley Address": False})
+    rows.append({"Incident Number": 11, "Subject_Incident Number": None, "Sex": None,
+                 "Race": None, "Subject Age": None, "Subject Role": None,
+                 "Block Address": None, "City": None, "Use of Force Number": 102,
+                 "Officer_Incident Number": 9, "Use of Force Level": "Level 1 ",
+                 "OccurredDate": "2025-01-01", "Subject Arrested": "No",
+                 "Use of Force Reason": "Fleeing", "Subject Altered State": "",
+                 "NonBerkeley Address": False})
+    return pd.DataFrame(rows)
+
+
+def test_collapse_force_to_subject_one_row_per_subject():
+    out = collapse_force_to_subject(clean_use_of_force(_raw_force_incidents()))
+    assert len(out) == 3  # 2 subjects in incident 10 + 1 unidentified in 11
+    inc10 = out[out["incident_number"] == 10].set_index("subject_incident_number")
+    assert list(inc10.index) == [1, 2]
+    assert list(inc10["subject_arrested"]) == [True, False]
+    assert list(inc10["altered_state_group"]) == ["Alcohol", "None detected"]
+
+
+def test_collapse_force_to_subject_incident_level_force():
+    out = collapse_force_to_subject(clean_use_of_force(_raw_force_incidents()))
+    inc10 = out[out["incident_number"] == 10]
+    # Force is incident-level: both subjects get the incident's max level.
+    assert list(inc10["incident_max_force_level"]) == [2, 2]
+    assert list(inc10["n_force_records"]) == [2, 2]
+    assert list(inc10["n_officers"]) == [2, 2]
+    assert list(inc10["n_subjects"]) == [2, 2]
+    inc11 = out[out["incident_number"] == 11].iloc[0]
+    assert pd.isna(inc11["subject_incident_number"])
+    assert inc11["n_subjects"] == 1 and inc11["incident_max_force_level"] == 1
+
+
+def test_collapse_force_to_subject_rejects_inconsistent_subject():
+    raw = _raw_force_incidents()
+    raw.loc[0, "Subject Arrested"] = "No"  # subject 1 now both arrested and not
+    with pytest.raises(ValueError, match="subject_arrested"):
+        collapse_force_to_subject(clean_use_of_force(raw))
+
+
+def test_collapse_force_to_subject_counts_unidentified_subject():
+    raw = _raw_force_incidents()
+    unidentified = raw.iloc[[0]].assign(**{"Subject_Incident Number": None, "Sex": None,
+                                           "Race": None, "Subject Age": None,
+                                           "Subject Role": None, "Subject Arrested": "No",
+                                           "Subject Altered State": ""})
+    out = collapse_force_to_subject(clean_use_of_force(pd.concat([raw, unidentified])))
+    assert list(out.loc[out["incident_number"] == 10, "n_subjects"]) == [3, 3, 3]

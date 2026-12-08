@@ -1,0 +1,177 @@
+[
+  {
+    "objectID": "contributions.html",
+    "href": "contributions.html",
+    "title": "Author Contributions and Reflections",
+    "section": "",
+    "text": "Edward Lu: research questions 1 and 2 (stops vs collisions; calls for service vs stops by time), src/bpd_utils.py and its tests, data download script, project scaffolding (environment, Makefile, website).\nTODO: other members."
+  },
+  {
+    "objectID": "contributions.html#contributions",
+    "href": "contributions.html#contributions",
+    "title": "Author Contributions and Reflections",
+    "section": "",
+    "text": "Edward Lu: research questions 1 and 2 (stops vs collisions; calls for service vs stops by time), src/bpd_utils.py and its tests, data download script, project scaffolding (environment, Makefile, website).\nTODO: other members."
+  },
+  {
+    "objectID": "contributions.html#reflections",
+    "href": "contributions.html#reflections",
+    "title": "Author Contributions and Reflections",
+    "section": "Reflections",
+    "text": "Reflections\nEdward Lu: TODO."
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html",
+    "href": "notebooks/01_stops_vs_collisions.html",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "",
+    "text": "Author: Edward Lu\nTraffic enforcement is often justified as a road-safety tool. If that is how BPD deploys it, we would expect vehicle stops to cluster in the parts of Berkeley with the most traffic collisions. This notebook tests that by overlaying two BPD datasets on a common spatial grid:\nIntermediate tables and figures are written to data/processed/ and figures/ for the main report.\nCode\nimport sys\nfrom pathlib import Path\n\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nfrom scipy import stats\n\nsys.path.insert(0, str(Path(\"..\") / \"src\"))\nfrom bpd_utils import epoch_ms_to_datetime, grid_counts, harmonize_stops\n\nRAW, PROC, FIG = Path(\"../data/raw\"), Path(\"../data/processed\"), Path(\"../figures\")\nPROC.mkdir(exist_ok=True), FIG.mkdir(exist_ok=True)\nplt.rcParams[\"figure.dpi\"] = 110"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#load-and-harmonize",
+    "href": "notebooks/01_stops_vs_collisions.html#load-and-harmonize",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "1. Load and harmonize",
+    "text": "1. Load and harmonize\nThe two stop releases use different schemas; harmonize_stops maps both to one per-stop table (one row per stop ID, not per person). Collision timestamps come as epoch milliseconds from the ArcGIS API.\n\n\nCode\nstops = harmonize_stops(\n    pd.read_csv(RAW / \"stops_2020_2023.csv.gz\", low_memory=False),\n    pd.read_csv(RAW / \"stops_2024_current.csv.gz\", low_memory=False),\n)\nstops.to_csv(PROC / \"stops_harmonized.csv.gz\", index=False)\n\ncoll = pd.read_csv(RAW / \"collisions.csv.gz\")\ncoll[\"datetime\"] = epoch_ms_to_datetime(coll[\"DateTime\"])\n\nprint(f\"{len(stops):,} stops, {stops['datetime'].min():%Y-%m-%d} to {stops['datetime'].max():%Y-%m-%d}\")\nprint(f\"{len(coll):,} collisions, {coll['datetime'].min():%Y-%m-%d} to {coll['datetime'].max():%Y-%m-%d}\")\nstops[\"stop_type\"].value_counts()\n\n\n28,207 stops, 2020-10-01 to 2026-05-26\n16,639 collisions, 2007-12-03 to 2026-11-01\n\n\nstop_type\nVehicle       18278\nPedestrian     9457\nBicycle         472\nName: count, dtype: int64"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#common-window-and-filters",
+    "href": "notebooks/01_stops_vs_collisions.html#common-window-and-filters",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "2. Common window and filters",
+    "text": "2. Common window and filters\nWe keep only the period both datasets cover, vehicle stops only (pedestrian and bicycle stops are not traffic enforcement in the usual sense), and drop records without coordinates. A handful of stops have coordinates far outside Berkeley (geocoding errors); we clip to a bounding box around the city.\n\n\nCode\nSTART, END = stops[\"datetime\"].min().normalize(), stops[\"datetime\"].max().normalize()\nBBOX = dict(lat=(37.83, 37.91), lon=(-122.33, -122.22))\n\ndef in_window_and_box(df):\n    m = df[\"datetime\"].between(START, END)\n    m &= df[\"lat\"].between(*BBOX[\"lat\"]) & df[\"lon\"].between(*BBOX[\"lon\"])\n    return df[m].copy()\n\nveh = in_window_and_box(stops[stops[\"stop_type\"] == \"Vehicle\"])\ncoll_w = in_window_and_box(coll)\nprint(f\"Window {START:%Y-%m-%d} to {END:%Y-%m-%d}\")\nprint(f\"{len(veh):,} vehicle stops with usable coordinates \"\n      f\"({(stops['stop_type'] == 'Vehicle').sum() - len(veh)} dropped)\")\nprint(f\"{len(coll_w):,} collisions in window ({len(coll) - len(coll_w)} dropped)\")\n\n\nWindow 2020-10-01 to 2026-05-26\n18,141 vehicle stops with usable coordinates (137 dropped)\n4,661 collisions in window (11978 dropped)"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#grid-comparison",
+    "href": "notebooks/01_stops_vs_collisions.html#grid-comparison",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "3. Grid comparison",
+    "text": "3. Grid comparison\nStop coordinates are published rounded to roughly three decimals (about 100 m), so we aggregate both datasets to 0.005 degree cells (about 550 m by 440 m). Each cell gets a stop count and a collision count.\n\n\nCode\nCELL = 0.005\ngrid = (\n    grid_counts(veh, CELL, value_name=\"stops\")\n    .merge(grid_counts(coll_w, CELL, value_name=\"collisions\"), how=\"outer\")\n    .fillna(0)\n    .astype({\"stops\": int, \"collisions\": int})\n)\ngrid.to_csv(PROC / \"grid_stops_collisions.csv\", index=False)\nprint(f\"{len(grid)} non-empty cells\")\ngrid.describe().round(1)\n\n\n171 non-empty cells\n\n\n\n\n\n\n\n\n\ncell_lat\ncell_lon\nstops\ncollisions\n\n\n\n\ncount\n171.0\n171.0\n171.0\n171.0\n\n\nmean\n37.9\n-122.3\n106.1\n27.3\n\n\nstd\n0.0\n0.0\n183.0\n37.8\n\n\nmin\n37.8\n-122.3\n0.0\n0.0\n\n\n25%\n37.9\n-122.3\n3.5\n0.0\n\n\n50%\n37.9\n-122.3\n24.0\n10.0\n\n\n75%\n37.9\n-122.3\n131.5\n38.0\n\n\nmax\n37.9\n-122.2\n1001.0\n166.0\n\n\n\n\n\n\n\n\n\nCode\nrho, p = stats.spearmanr(grid[\"stops\"], grid[\"collisions\"])\nr, _ = stats.pearsonr(np.log1p(grid[\"stops\"]), np.log1p(grid[\"collisions\"]))\nsummary = {\"cells\": len(grid), \"spearman_rho\": round(float(rho), 3), \"spearman_p\": float(p),\n           \"pearson_log1p\": round(float(r), 3)}\npd.Series(summary).to_json(PROC / \"grid_correlation.json\")\nsummary\n\n\n{'cells': 171,\n 'spearman_rho': 0.811,\n 'spearman_p': 3.1850937410426867e-41,\n 'pearson_log1p': 0.799}\n\n\n\n\nCode\nfig, ax = plt.subplots(figsize=(5.5, 5))\nax.scatter(grid[\"collisions\"] + 1, grid[\"stops\"] + 1, s=14, alpha=0.6, color=\"#1f77b4\")\nax.set(xscale=\"log\", yscale=\"log\", xlabel=\"Collisions per cell (+1)\",\n       ylabel=\"Vehicle stops per cell (+1)\",\n       title=f\"Stops vs collisions, {CELL} deg cells\\nSpearman rho = {rho:.2f}\")\nax.grid(alpha=0.3)\nfig.tight_layout(); fig.savefig(FIG / \"q1_scatter_cells.png\"); plt.show()\n\n\n\n\n\n\n\n\n\n\nMaps\nSide-by-side cell maps with police-beat boundaries for orientation. Colour is on a log scale because both distributions are heavy-tailed.\n\n\nCode\nbeats = gpd.read_file(RAW / \"police_beats.geojson\").to_crs(4326)\n\nfig, axes = plt.subplots(1, 2, figsize=(12, 6), sharex=True, sharey=True)\nfor ax, col, cmap in zip(axes, [\"stops\", \"collisions\"], [\"Blues\", \"Reds\"]):\n    beats.boundary.plot(ax=ax, color=\"grey\", linewidth=0.6)\n    sc = ax.scatter(grid[\"cell_lon\"] + CELL / 2, grid[\"cell_lat\"] + CELL / 2,\n                    c=np.log10(grid[col] + 1), cmap=cmap, s=38, marker=\"s\", alpha=0.9)\n    ax.set(title=f\"{col.capitalize()} per cell (log10)\", xlim=BBOX[\"lon\"], ylim=BBOX[\"lat\"],\n           xlabel=\"Longitude\", ylabel=\"Latitude\", aspect=1 / np.cos(np.deg2rad(37.87)))\n    fig.colorbar(sc, ax=ax, shrink=0.7)\nfig.tight_layout(); fig.savefig(FIG / \"q1_maps.png\"); plt.show()"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#concentration-do-the-worst-collision-cells-get-the-most-enforcement",
+    "href": "notebooks/01_stops_vs_collisions.html#concentration-do-the-worst-collision-cells-get-the-most-enforcement",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "4. Concentration: do the worst collision cells get the most enforcement?",
+    "text": "4. Concentration: do the worst collision cells get the most enforcement?\nRank cells by collisions, then ask what share of all stops happened in the top-k collision cells versus the share of collisions those cells account for. If enforcement tracked collisions perfectly, the two curves would coincide.\n\n\nCode\nranked = grid.sort_values(\"collisions\", ascending=False).reset_index(drop=True)\nranked[\"cum_collision_share\"] = ranked[\"collisions\"].cumsum() / ranked[\"collisions\"].sum()\nranked[\"cum_stop_share\"] = ranked[\"stops\"].cumsum() / ranked[\"stops\"].sum()\nranked[\"cell_rank\"] = ranked.index + 1\nranked.to_csv(PROC / \"grid_ranked_by_collisions.csv\", index=False)\n\nfig, ax = plt.subplots(figsize=(6, 4.5))\nax.plot(ranked[\"cell_rank\"], ranked[\"cum_collision_share\"], label=\"Collisions\", color=\"#d62728\")\nax.plot(ranked[\"cell_rank\"], ranked[\"cum_stop_share\"], label=\"Vehicle stops\", color=\"#1f77b4\")\nax.set(xlabel=\"Cells ranked by collision count\", ylabel=\"Cumulative share\",\n       title=\"Share captured by top collision cells\")\nax.legend(); ax.grid(alpha=0.3)\nfig.tight_layout(); fig.savefig(FIG / \"q1_concentration.png\"); plt.show()\n\ntop = ranked.head(10)\nprint(f\"Top 10 collision cells: {top['collisions'].sum() / grid['collisions'].sum():.1%} of collisions, \"\n      f\"{top['stops'].sum() / grid['stops'].sum():.1%} of vehicle stops\")\n\n\n\n\n\n\n\n\n\nTop 10 collision cells: 29.3% of collisions, 36.7% of vehicle stops"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#where-do-stops-and-collisions-diverge",
+    "href": "notebooks/01_stops_vs_collisions.html#where-do-stops-and-collisions-diverge",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "5. Where do stops and collisions diverge?",
+    "text": "5. Where do stops and collisions diverge?\nA cell’s enforcement ratio is its share of stops divided by its share of collisions. Values far above 1 are heavily enforced relative to collision risk; values far below 1 are collision hot spots with little enforcement. We only compute it for cells with at least 20 collisions so the ratio is stable.\n\n\nCode\ng = grid.copy()\ng[\"stop_share\"] = g[\"stops\"] / g[\"stops\"].sum()\ng[\"collision_share\"] = g[\"collisions\"] / g[\"collisions\"].sum()\ng[\"enforcement_ratio\"] = g[\"stop_share\"] / g[\"collision_share\"]\nstable = g[g[\"collisions\"] &gt;= 20].sort_values(\"enforcement_ratio\")\nstable.to_csv(PROC / \"grid_enforcement_ratio.csv\", index=False)\n\nfig, ax = plt.subplots(figsize=(6.5, 6))\nbeats.boundary.plot(ax=ax, color=\"grey\", linewidth=0.6)\nsc = ax.scatter(stable[\"cell_lon\"] + CELL / 2, stable[\"cell_lat\"] + CELL / 2,\n                c=np.log2(stable[\"enforcement_ratio\"]), cmap=\"RdBu\", vmin=-2, vmax=2,\n                s=60, marker=\"s\")\nax.set(title=\"log2(stop share / collision share), cells with 20+ collisions\",\n       xlim=BBOX[\"lon\"], ylim=BBOX[\"lat\"], xlabel=\"Longitude\", ylabel=\"Latitude\",\n       aspect=1 / np.cos(np.deg2rad(37.87)))\nfig.colorbar(sc, ax=ax, shrink=0.7, label=\"log2 ratio (red = under-enforced)\")\nfig.tight_layout(); fig.savefig(FIG / \"q1_enforcement_ratio_map.png\"); plt.show()\n\npd.concat([stable.head(5), stable.tail(5)])[[\"cell_lat\", \"cell_lon\", \"stops\", \"collisions\", \"enforcement_ratio\"]].round(3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncell_lat\ncell_lon\nstops\ncollisions\nenforcement_ratio\n\n\n\n\n114\n37.875\n-122.260\n22\n34\n0.166\n\n\n113\n37.875\n-122.265\n27\n39\n0.178\n\n\n150\n37.890\n-122.275\n37\n50\n0.190\n\n\n124\n37.880\n-122.270\n50\n58\n0.221\n\n\n163\n37.895\n-122.265\n22\n22\n0.257\n\n\n79\n37.865\n-122.295\n1001\n137\n1.877\n\n\n83\n37.865\n-122.275\n843\n110\n1.969\n\n\n109\n37.875\n-122.285\n233\n30\n1.996\n\n\n78\n37.865\n-122.300\n923\n116\n2.044\n\n\n81\n37.865\n-122.285\n606\n51\n3.053"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#robustness-officer-initiated-stops-and-yearly-stability",
+    "href": "notebooks/01_stops_vs_collisions.html#robustness-officer-initiated-stops-and-yearly-stability",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "6. Robustness: officer-initiated stops and yearly stability",
+    "text": "6. Robustness: officer-initiated stops and yearly stability\nSome vehicle stops are responses to calls for service rather than proactive enforcement. Repeating the correlation with only officer-initiated stops, and year by year, checks that the headline result is not an artefact of one subset.\n\n\nCode\nrows = []\nfor label, sub in [(\"all vehicle stops\", veh),\n                   (\"officer-initiated only\", veh[~veh[\"call_for_service\"]])]:\n    gg = grid_counts(sub, CELL, value_name=\"stops\").merge(\n        grid_counts(coll_w, CELL, value_name=\"collisions\"), how=\"outer\").fillna(0)\n    rows.append({\"subset\": label, \"n_stops\": len(sub),\n                 \"spearman_rho\": stats.spearmanr(gg[\"stops\"], gg[\"collisions\"])[0]})\nfor yr in range(START.year + 1, END.year):\n    s_y, c_y = veh[veh[\"datetime\"].dt.year == yr], coll_w[coll_w[\"datetime\"].dt.year == yr]\n    gg = grid_counts(s_y, CELL, value_name=\"stops\").merge(\n        grid_counts(c_y, CELL, value_name=\"collisions\"), how=\"outer\").fillna(0)\n    rows.append({\"subset\": f\"year {yr}\", \"n_stops\": len(s_y),\n                 \"spearman_rho\": stats.spearmanr(gg[\"stops\"], gg[\"collisions\"])[0]})\nrobust = pd.DataFrame(rows).round(3)\nrobust.to_csv(PROC / \"grid_correlation_robustness.csv\", index=False)\nrobust\n\n\n\n\n\n\n\n\n\nsubset\nn_stops\nspearman_rho\n\n\n\n\n0\nall vehicle stops\n18141\n0.811\n\n\n1\nofficer-initiated only\n16931\n0.794\n\n\n2\nyear 2021\n3067\n0.649\n\n\n3\nyear 2022\n3058\n0.781\n\n\n4\nyear 2023\n3619\n0.752\n\n\n5\nyear 2024\n3169\n0.779\n\n\n6\nyear 2025\n3067\n0.696"
+  },
+  {
+    "objectID": "notebooks/01_stops_vs_collisions.html#summary",
+    "href": "notebooks/01_stops_vs_collisions.html#summary",
+    "title": "Are traffic stops concentrated where collisions happen?",
+    "section": "7. Summary",
+    "text": "7. Summary\nSee the printed statistics above (also saved to data/processed/grid_correlation.json and grid_correlation_robustness.csv). The main report discusses:\n\nthe overall rank correlation between cell-level stops and collisions,\nhow much of the enforcement the top collision cells receive relative to their share of collisions,\nwhich specific cells are enforced far more or far less than their collision burden would suggest.\n\nCaveats. Stop coordinates are rounded (about 100 m), both datasets only record incidents BPD handled, and collision counts are not normalised by traffic volume, so a cell with many collisions may simply have more traffic."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Berkeley Police Transparency Data",
+    "section": "",
+    "text": "Binder\n\n\nFinal project for STAT 159/259 (Team 23). We analyze datasets from the Berkeley Police Transparency Hub: Stop Data, Calls for Service, and Collision Data.\n\nMain report: summary and discussion of all results.\nAnalysis notebooks: one per research question, under Analysis in the navbar.\nContributions and reflections.\n\nSource code and data are in the GitHub repository. See the README there for how to reproduce the analysis."
+  },
+  {
+    "objectID": "main.html",
+    "href": "main.html",
+    "title": "Main Report",
+    "section": "",
+    "text": "Summary and discussion of results. No significant computation here: figures and tables are read from figures/ and data/processed/, written by the analysis notebooks."
+  },
+  {
+    "objectID": "main.html#data-and-assumptions",
+    "href": "main.html#data-and-assumptions",
+    "title": "Main Report",
+    "section": "Data and assumptions",
+    "text": "Data and assumptions\nTODO: describe the datasets used, the time windows, and the assumptions that justify the analysis."
+  },
+  {
+    "objectID": "main.html#traffic-stops-and-collisions-edward",
+    "href": "main.html#traffic-stops-and-collisions-edward",
+    "title": "Main Report",
+    "section": "Traffic stops and collisions (Edward)",
+    "text": "Traffic stops and collisions (Edward)\nTODO: discussion."
+  },
+  {
+    "objectID": "main.html#calls-for-service-and-stops-over-the-week-edward",
+    "href": "main.html#calls-for-service-and-stops-over-the-week-edward",
+    "title": "Main Report",
+    "section": "Calls for service and stops over the week (Edward)",
+    "text": "Calls for service and stops over the week (Edward)\nTODO: discussion."
+  },
+  {
+    "objectID": "main.html#conclusions",
+    "href": "main.html#conclusions",
+    "title": "Main Report",
+    "section": "Conclusions",
+    "text": "Conclusions\nTODO."
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html",
+    "href": "notebooks/02_calls_vs_stops_by_time.html",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "",
+    "text": "Author: Edward Lu\nCalls for service (CFS) measure demand for policing: when residents phone, text or dial 911. Stops measure supply of proactive policing: when officers choose to detain someone. This notebook compares the two along the weekly clock (day of week by hour of day) using:\nOutputs go to data/processed/ and figures/.\nCode\nimport sys\nfrom pathlib import Path\n\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\nfrom scipy import stats\n\nsys.path.insert(0, str(Path(\"..\") / \"src\"))\nfrom bpd_utils import WEEKDAYS, epoch_ms_to_datetime, hour_weekday_table\n\nRAW, PROC, FIG = Path(\"../data/raw\"), Path(\"../data/processed\"), Path(\"../figures\")\nplt.rcParams[\"figure.dpi\"] = 110"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#load-convert-timestamps-define-the-comparison-window",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#load-convert-timestamps-define-the-comparison-window",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "1. Load, convert timestamps, define the comparison window",
+    "text": "1. Load, convert timestamps, define the comparison window\nCFS timestamps are epoch milliseconds (UTC); they are converted to Pacific wall-clock time so that “hour 8” means 8 am in Berkeley. The window is the overlap of the two datasets.\n\n\nCode\ncfs = pd.read_csv(RAW / \"calls_for_service.csv.gz\")\ncfs[\"datetime\"] = epoch_ms_to_datetime(cfs[\"CreateDatetime\"])\nstops = pd.read_csv(PROC / \"stops_harmonized.csv.gz\", parse_dates=[\"datetime\"])\n\nSTART = max(cfs[\"datetime\"].min(), stops[\"datetime\"].min()).normalize()\nEND = min(cfs[\"datetime\"].max(), stops[\"datetime\"].max()).normalize()\ncfs = cfs[cfs[\"datetime\"].between(START, END)].copy()\nstops = stops[stops[\"datetime\"].between(START, END)].copy()\nprint(f\"Window {START:%Y-%m-%d} to {END:%Y-%m-%d}: {len(cfs):,} CFS rows, {len(stops):,} stops\")\ncfs[\"Source\"].value_counts()\n\n\nWindow 2021-01-01 to 2026-05-26: 331,117 CFS rows, 26,227 stops\n\n\nSource\nTelephone                       164562\nOfficer Initiated                82107\n911 Call                         75889\nOnLine                            8368\nOther                              115\nOn View                             18\nCHP Transfer                        15\nCellular                             5\nTraffic Stop                         2\nAlarm                                1\nVoice over Internet Protocol         1\nCHP                                  1\nName: count, dtype: int64"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#community-calls-vs-officer-initiated-entries",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#community-calls-vs-officer-initiated-entries",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "2. Community calls vs officer-initiated entries",
+    "text": "2. Community calls vs officer-initiated entries\nOnly calls that originate outside the department measure public demand. Officer-initiated CFS rows are mostly self-logged activity, and the CFS T - Traffic Stop subset gives an independent count of traffic stops to sanity-check against the Stop Data.\n\n\nCode\nOFFICER = {\"Officer Initiated\", \"On View\", \"Traffic Stop\"}\ncfs[\"origin\"] = np.where(cfs[\"Source\"].isin(OFFICER), \"officer\", \"community\")\ncommunity = cfs[cfs[\"origin\"] == \"community\"]\nofficer_cfs = cfs[cfs[\"origin\"] == \"officer\"]\n\ncfs_traffic = officer_cfs[officer_cfs[\"Call_Type\"].str.contains(\"Traffic Stop\", na=False)]\nveh_stops = stops[stops[\"stop_type\"] == \"Vehicle\"]\nprint(f\"community calls: {len(community):,}   officer-initiated CFS rows: {len(officer_cfs):,}\")\nprint(f\"CFS 'Traffic Stop' rows: {len(cfs_traffic):,}   vehicle stops in Stop Data: {len(veh_stops):,}\")\ncommunity[\"Call_Type\"].value_counts().head(10)\n\n\ncommunity calls: 248,990   officer-initiated CFS rows: 82,127\nCFS 'Traffic Stop' rows: 21,146   vehicle stops in Stop Data: 17,218\n\n\nCall_Type\nCFS 415 - Disturbance           28604\nCFS 1033A - Audible Alarm       20619\nCFS 1042 - Welfare Check        15216\nCFS W911 - Wireless 911         14982\nCFS 415E - Noise Disturbance    12475\nCFS 484 - Theft                 12151\nCFS ADVICE - Advice              9894\nCFS SUSCIR - Susp. Circ.         9206\nCFS 602L - Trespassing           7920\nCFS AID - Aid to Citizen         7449\nName: count, dtype: int64"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#hour-of-day-profiles",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#hour-of-day-profiles",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "3. Hour-of-day profiles",
+    "text": "3. Hour-of-day profiles\nEach series is expressed as a share of its own total so that datasets of very different size sit on the same axis.\n\n\nCode\nseries = {\n    \"Community calls\": community[\"datetime\"],\n    \"All stops\": stops[\"datetime\"],\n    \"Officer-initiated stops\": stops.loc[~stops[\"call_for_service\"], \"datetime\"],\n    \"Stops responding to a call\": stops.loc[stops[\"call_for_service\"], \"datetime\"],\n}\nhourly = pd.DataFrame({k: v.dt.hour.value_counts(normalize=True).sort_index() for k, v in series.items()})\nhourly.index.name = \"hour\"\nhourly.to_csv(PROC / \"hourly_shares.csv\")\n\nfig, ax = plt.subplots(figsize=(8, 4.2))\nfor col, style in zip(hourly.columns, [\"-\", \"-\", \"--\", \":\"]):\n    ax.plot(hourly.index, hourly[col] * 100, style, lw=2, label=col)\nax.set(xlabel=\"Hour of day\", ylabel=\"Share of events (%)\", xticks=range(0, 24, 2),\n       title=\"Hour-of-day profile: community calls vs police stops\")\nax.legend(); ax.grid(alpha=0.3)\nfig.tight_layout(); fig.savefig(FIG / \"q2_hourly_profiles.png\"); plt.show()\n\n\n\n\n\n\n\n\n\n\n\nCode\npeak = hourly.idxmax().rename(\"peak_hour\").to_frame()\npeak[\"night_share_22_to_04\"] = [hourly.loc[list(range(22, 24)) + list(range(0, 4)), c].sum() for c in hourly.columns]\npeak.round(3)\n\n\n\n\n\n\n\n\n\npeak_hour\nnight_share_22_to_04\n\n\n\n\nCommunity calls\n16\n0.177\n\n\nAll stops\n13\n0.232\n\n\nOfficer-initiated stops\n22\n0.243\n\n\nStops responding to a call\n13\n0.206"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#weekly-heatmaps",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#weekly-heatmaps",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "4. Weekly heatmaps",
+    "text": "4. Weekly heatmaps\nhour_weekday_table tabulates each dataset into a 7 x 24 grid of shares. The third panel shows the log2 ratio of stop share to call share: blue cells are hours when police stop people far more than residents are calling; red cells are the reverse.\n\n\nCode\nt_calls = hour_weekday_table(community[\"datetime\"], normalize=True)\nt_stops = hour_weekday_table(stops[\"datetime\"], normalize=True)\nt_calls.to_csv(PROC / \"heatmap_community_calls.csv\")\nt_stops.to_csv(PROC / \"heatmap_stops.csv\")\nratio = np.log2((t_stops + 1e-6) / (t_calls + 1e-6))\n\nfig, axes = plt.subplots(3, 1, figsize=(11, 9.5))\nsns.heatmap(t_calls * 100, ax=axes[0], cmap=\"Oranges\", cbar_kws={\"label\": \"% of calls\"})\naxes[0].set_title(\"Community calls for service\")\nsns.heatmap(t_stops * 100, ax=axes[1], cmap=\"Blues\", cbar_kws={\"label\": \"% of stops\"})\naxes[1].set_title(\"Police stops\")\nsns.heatmap(ratio, ax=axes[2], cmap=\"RdBu\", center=0, vmin=-2, vmax=2,\n            cbar_kws={\"label\": \"log2(stop share / call share)\"})\naxes[2].set_title(\"Stops relative to calls (blue = stops over-represented)\")\nfor ax in axes:\n    ax.set(xlabel=\"Hour of day\", ylabel=\"\")\nfig.tight_layout(); fig.savefig(FIG / \"q2_heatmaps.png\"); plt.show()"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#how-closely-do-the-two-clocks-agree",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#how-closely-do-the-two-clocks-agree",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "5. How closely do the two clocks agree?",
+    "text": "5. How closely do the two clocks agree?\nSpearman correlation across the 168 weekday-hour cells. Stops that respond to a call should track calls closely; proactive stops may follow a different schedule (shift patterns, traffic volume).\n\n\nCode\nrows = []\nfor label, s in series.items():\n    t = hour_weekday_table(s, normalize=True)\n    rho, p = stats.spearmanr(t.to_numpy().ravel(), t_calls.to_numpy().ravel())\n    rows.append({\"series\": label, \"n\": len(s), \"spearman_vs_community_calls\": round(rho, 3)})\nagree = pd.DataFrame(rows)\nagree.to_csv(PROC / \"weekly_clock_correlation.csv\", index=False)\nagree\n\n\n\n\n\n\n\n\n\nseries\nn\nspearman_vs_community_calls\n\n\n\n\n0\nCommunity calls\n248990\n1.000\n\n\n1\nAll stops\n26227\n0.746\n\n\n2\nOfficer-initiated stops\n18387\n0.696\n\n\n3\nStops responding to a call\n7840\n0.784"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#day-of-week-totals-and-call-urgency",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#day-of-week-totals-and-call-urgency",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "6. Day-of-week totals and call urgency",
+    "text": "6. Day-of-week totals and call urgency\nFinally, two simpler cuts: weekday totals for each series, and the hourly profile of 911 calls versus non-emergency phone calls, since the two should differ if night-time demand is dominated by emergencies.\n\n\nCode\ndow = pd.DataFrame({k: v.dt.day_of_week.value_counts(normalize=True).sort_index() for k, v in series.items()})\ndow.index = WEEKDAYS\ndow.to_csv(PROC / \"weekday_shares.csv\")\n\nby_src = community[community[\"Source\"].isin([\"911 Call\", \"Telephone\"])]\nsrc_hourly = (by_src.groupby(\"Source\")[\"datetime\"].apply(lambda s: s.dt.hour.value_counts(normalize=True))\n              .unstack(0).sort_index())\n\nfig, axes = plt.subplots(1, 2, figsize=(12, 4.2))\n(dow * 100).plot.bar(ax=axes[0], width=0.8)\naxes[0].set(ylabel=\"Share of events (%)\", title=\"Day of week\", ylim=(0, 21))\naxes[0].tick_params(axis=\"x\", rotation=0)\naxes[0].legend(ncol=2, fontsize=8, loc=\"upper left\")\n(src_hourly * 100).plot(ax=axes[1], lw=2)\naxes[1].set(xlabel=\"Hour of day\", ylabel=\"Share of calls (%)\", xticks=range(0, 24, 2),\n            title=\"911 vs non-emergency phone calls\")\nfor ax in axes:\n    ax.grid(alpha=0.3)\nfig.tight_layout(); fig.savefig(FIG / \"q2_weekday_and_urgency.png\"); plt.show()"
+  },
+  {
+    "objectID": "notebooks/02_calls_vs_stops_by_time.html#summary",
+    "href": "notebooks/02_calls_vs_stops_by_time.html#summary",
+    "title": "When do people call the police, and when do police stop people?",
+    "section": "7. Summary",
+    "text": "7. Summary\nKey numbers are in the tables above and in data/processed/hourly_shares.csv, weekly_clock_correlation.csv and weekday_shares.csv. The main report discusses how the daytime peak of community calls compares with the timing of stops, how much more night-time weight stops carry, and whether call-driven stops track calls more closely than proactive stops.\nCaveats. CFS timestamps are call-creation times, not incident times. Officer-initiated CFS rows are excluded from “demand” by Source, but that classification is the dispatcher’s. Stop times for 2024+ are recorded to the minute; both datasets are reported in local time after conversion."
+  }
+]

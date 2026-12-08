@@ -6,6 +6,7 @@ dependencies:
   - pandas
   - numpy
   - scipy
+  - statsmodels
   - geopandas
   - shapely
   - matplotlib

@@ -276,3 +276,41 @@ def classify_stop_outcome(result_of_stop: pd.Series) -> pd.Series:
         index=result_of_stop.index,
         name="stop_outcome",
     )
+
+
+# Offenses where the person stopped was impaired: DUI (incl. under 21),
+# public intoxication, and being under the influence of a controlled substance.
+IMPAIRMENT_OFFENSE_PATTERN = (
+    r"\bVC 2315[234]\b|\bVC 23140\b|\bVC 23136\b|\bPC 647\(F\)|\bHS 11550\b"
+)
+OFFENSE_COLUMNS = ["arrest_offense", "citation_offense", "cite_release_offense"]
+
+
+def flag_impairment(stops: pd.DataFrame) -> pd.DataFrame:
+    """Flag person-stops with signs of alcohol or drug impairment.
+
+    Parameters
+    ----------
+    stops : pandas.DataFrame
+        Output of ``harmonize_stop_persons``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Boolean columns ``sobriety_test``, ``impairment_offense`` and
+        ``impairment_related`` (either), indexed like ``stops``.
+    """
+    offenses = stops[OFFENSE_COLUMNS].fillna("").agg(" | ".join, axis=1)
+    flags = pd.DataFrame(
+        {
+            "sobriety_test": stops["actions_taken"].str.contains(
+                "Field sobriety test", case=False, na=False
+            ),
+            "impairment_offense": offenses.str.contains(
+                IMPAIRMENT_OFFENSE_PATTERN, case=False, regex=True
+            ),
+        },
+        index=stops.index,
+    )
+    flags["impairment_related"] = flags["sobriety_test"] | flags["impairment_offense"]
+    return flags

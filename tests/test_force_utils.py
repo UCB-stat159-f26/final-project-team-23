@@ -11,6 +11,7 @@ from force_utils import (  # noqa: E402
     classify_stop_outcome,
     clean_use_of_force,
     collapse_force_to_subject,
+    flag_impairment,
     harmonize_stop_persons,
     stop_force_flags,
 )
@@ -219,3 +220,39 @@ def test_classify_stop_outcome_takes_most_serious_result():
 def test_classify_stop_outcome_rejects_unknown_result():
     with pytest.raises(ValueError, match="Something new"):
         classify_stop_outcome(pd.Series(["Citation for infraction", "Something new"]))
+
+
+def _harmonized_stops():
+    return pd.DataFrame(
+        {
+            "arrest_offense": [
+                "VC 23152(A) DUI ALCOHOL (M)",
+                "PC 148(A)(1) OBSTRUCT/ETC PUB OFCR/ETC (M),PC 647(F) DISORD CONDUCT:UI/DRUG (M)",
+                None,
+                "VC 14601.2(A) DRIV:SUSP/ETC LIC:DUI:VIO (M)",
+                None,
+            ],
+            "citation_offense": [None, None, None, None, "BP 25620 POSS OPEN ALCOHOL:PUBLIC (I)"],
+            "cite_release_offense": [None, None, "HS 11550 UNDER INFLUENCE CNTL SUB (M)", None, None],
+            "actions_taken": [
+                "Field sobriety test conducted| Handcuffed or flex cuffed",
+                None,
+                None,
+                "Field sobriety test conducted",
+                "Curbside detention",
+            ],
+        }
+    )
+
+
+def test_flag_impairment_reads_offenses_and_sobriety_tests():
+    flags = flag_impairment(_harmonized_stops())
+    assert list(flags["sobriety_test"]) == [True, False, False, True, False]
+    assert list(flags["impairment_offense"]) == [True, True, True, False, False]
+    assert list(flags["impairment_related"]) == [True, True, True, True, False]
+
+
+def test_flag_impairment_ignores_lookalike_offenses():
+    flags = flag_impairment(_harmonized_stops())
+    assert not flags.loc[3, "impairment_offense"]
+    assert not flags.loc[4, "impairment_related"]

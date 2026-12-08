@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
+from scipy import stats
 
 # The source spells alcohol two ways ("Alchohol" and "Alcohol").
 ALTERED_STATE_GROUPS = {
@@ -314,3 +316,34 @@ def flag_impairment(stops: pd.DataFrame) -> pd.DataFrame:
     )
     flags["impairment_related"] = flags["sobriety_test"] | flags["impairment_offense"]
     return flags
+
+
+def rate_with_ci(
+    df: pd.DataFrame, flag: str, by: str | list[str], confidence: float = 0.95
+) -> pd.DataFrame:
+    """Rate of a boolean column per group, with a Wilson confidence interval.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Table with the flag and grouping columns.
+    flag : str
+        Boolean column to take the rate of.
+    by : str or list of str
+        Column(s) to group by.
+    confidence : float
+        Confidence level of the interval.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per group with ``n``, ``events``, ``rate``, ``ci_low`` and
+        ``ci_high``.
+    """
+    out = df.groupby(by, observed=True)[flag].agg(n="size", events="sum")
+    n, p = out["n"], out["events"] / out["n"]
+    z = stats.norm.ppf(0.5 + confidence / 2)
+    # Wilson interval: stays within [0, 1] and is accurate for rare events.
+    center = (p + z**2 / (2 * n)) / (1 + z**2 / n)
+    half_width = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    return out.assign(rate=p, ci_low=center - half_width, ci_high=center + half_width)

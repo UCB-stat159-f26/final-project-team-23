@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from force_utils import (  # noqa: E402
@@ -13,6 +14,7 @@ from force_utils import (  # noqa: E402
     collapse_force_to_subject,
     flag_impairment,
     harmonize_stop_persons,
+    rate_with_ci,
     stop_force_flags,
 )
 
@@ -256,3 +258,21 @@ def test_flag_impairment_ignores_lookalike_offenses():
     flags = flag_impairment(_harmonized_stops())
     assert not flags.loc[3, "impairment_offense"]
     assert not flags.loc[4, "impairment_related"]
+
+
+def test_rate_with_ci_counts_and_matches_scipy():
+    df = pd.DataFrame({"group": ["a"] * 40 + ["b"] * 10, "force": [True] * 4 + [False] * 36 + [False] * 10})
+    out = rate_with_ci(df, "force", "group")
+    assert list(out["n"]) == [40, 10]
+    assert list(out["events"]) == [4, 0]
+    assert out.loc["a", "rate"] == pytest.approx(0.1)
+    for group, k, n in [("a", 4, 40), ("b", 0, 10)]:
+        expected = stats.binomtest(k, n).proportion_ci(method="wilson")
+        assert out.loc[group, "ci_low"] == pytest.approx(expected.low)
+        assert out.loc[group, "ci_high"] == pytest.approx(expected.high)
+
+
+def test_rate_with_ci_keeps_category_order():
+    groups = pd.Categorical(["low", "high", "low"], categories=["high", "low"], ordered=True)
+    out = rate_with_ci(pd.DataFrame({"g": groups, "f": [True, False, False]}), "f", "g")
+    assert list(out.index) == ["high", "low"]

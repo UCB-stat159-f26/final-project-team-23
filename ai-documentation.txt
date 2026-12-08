@@ -77,9 +77,7 @@ those changes and log each request and its output below.
     explaining the grouping, re-ran the notebook, and updated the group
     counts and interpretation. Nothing was committed.
 
-[4] Request: "draft section 3" of notebooks/04_force_by_encounter_type.ipynb,
-    "Is it just arrests?": compare force within arrested and non-arrested
-    people and fit the planned logistic regression controlling for arrest.
+[4] Request: "the ratios for both groups are near 1 is this nromal"
     Output: Fit the planned model on all stops (force ~ encounter + arrested
     + source). It gave odds ratios near 1 (1.06 and 0.70, neither
     significant) because the encounter effect runs in opposite directions
@@ -88,9 +86,4 @@ those changes and log each request and its output below.
     non-arrested impairment-related encounter involved force (0 of 206), so
     that group's estimate runs off to infinity. Recommended fitting the model
     to arrested person-stops only and showing the non-arrested group in the
-    stratified rate table. Added section 3 with that table, a two-series
-    figure, and the arrests-only model (impairment and other pedestrian
-    stops both have odds ratio 0.27 vs. vehicle or bicycle stops), saved
-    q4_force_by_encounter_arrest.csv, q4_logit_arrested.csv, and
-    figures/q4_force_by_encounter_arrest.png, and re-ran the notebook.
-    Nothing was committed.
+    stratified rate table. 

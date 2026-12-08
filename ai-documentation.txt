@@ -62,3 +62,35 @@ those changes and log each request and its output below.
     (5) robustness checks using only the sobriety-test flag and each data
     release separately; (6) a use-of-force view by altered state;
     (7) a summary in Edward's format. Nothing was written or committed.
+
+[3] Request: "review section 1. i grouped bicycle stops with ped stops since
+    that is what you recommended in the outline, but isn't it a traffic
+    violation? please double check my work and make necessary edits"
+    Output: Re-checked the 2020-2023 stop reasons (the 2024 file does not
+    record them): 92% of vehicle stops, 76% of bicycle stops, and 2% of
+    pedestrian stops were for traffic violations, so the outline's reason
+    for grouping bicycles with pedestrians was wrong. Noted that the choice
+    barely affects results (477 bicycle stops, about 5% of that group, with
+    a force rate of about 1.9%, between the other two groups). Moved bicycle
+    stops into the vehicle group, renamed it "Other vehicle or bicycle stop",
+    added a note to section 1 of notebooks/04_force_by_encounter_type.ipynb
+    explaining the grouping, re-ran the notebook, and updated the group
+    counts and interpretation. Nothing was committed.
+
+[4] Request: "draft section 3" of notebooks/04_force_by_encounter_type.ipynb,
+    "Is it just arrests?": compare force within arrested and non-arrested
+    people and fit the planned logistic regression controlling for arrest.
+    Output: Fit the planned model on all stops (force ~ encounter + arrested
+    + source). It gave odds ratios near 1 (1.06 and 0.70, neither
+    significant) because the encounter effect runs in opposite directions
+    with and without an arrest, so the single model averages it out. A model
+    with an encounter x arrest interaction could not be fit either: no
+    non-arrested impairment-related encounter involved force (0 of 206), so
+    that group's estimate runs off to infinity. Recommended fitting the model
+    to arrested person-stops only and showing the non-arrested group in the
+    stratified rate table. Added section 3 with that table, a two-series
+    figure, and the arrests-only model (impairment and other pedestrian
+    stops both have odds ratio 0.27 vs. vehicle or bicycle stops), saved
+    q4_force_by_encounter_arrest.csv, q4_logit_arrested.csv, and
+    figures/q4_force_by_encounter_arrest.png, and re-ran the notebook.
+    Nothing was committed.

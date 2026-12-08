@@ -45,3 +45,20 @@ those changes and log each request and its output below.
     covering all six points. No code cells or outputs were changed, and the
     notebook was not re-run because the cell is markdown only. Nothing was
     committed.
+
+[2] Request: "ok notebook 3 is done. what is the next step"
+    Output: Confirmed that notebook 03's section 6 Summary was intact (the
+    working tree matched the "add summary of notebook3" commit) and agreed to
+    edit notebook 03 in place from then on instead of rebuilding it from a
+    draft. Proposed notebook 04 for the second question (how force varies
+    across suspected alcohol or drug impairment, vehicle stops, and other
+    stops), built one approved section at a time: (1) load the person-stop
+    file from notebook 03 and add impairment and stop-outcome flags;
+    (2) three non-overlapping encounter groups with their sizes; (3) force
+    rate by group with 95% confidence intervals, a figure, and a chi-square
+    test; (4) "Is it just arrests?": since 71% of impairment-related stops
+    end in custodial arrest, compare force within arrested and non-arrested
+    people and fit a logistic regression controlling for arrest;
+    (5) robustness checks using only the sobriety-test flag and each data
+    release separately; (6) a use-of-force view by altered state;
+    (7) a summary in Edward's format. Nothing was written or committed.

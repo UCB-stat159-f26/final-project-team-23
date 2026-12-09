@@ -29,3 +29,10 @@ tables to main.ipynb, and log each request and its output (a log I later
 replaced with this summary). I made the analysis choices (outcome
 categories, encounter groups, robustness checks, which models to fit) by
 reviewing each proposed step and approving or changing it.
+
+CJ Santos
+---------
+Used Claude Sonnet 5.5 to help with the code for my research questions.
+I gave it project instructions and my two research questions to help with
+a first draft, and gave it images of the outputs to get a second opinion
+on whether they looked correct, if counts were accurate, etc. 

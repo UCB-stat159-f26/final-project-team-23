@@ -16,106 +16,16 @@ in the notebooks.
 
 Alyssa Chiu
 -----------
-I used Claude Code (Anthropic) as a coding assistant for my research question
-(how often force is used in connection with an arrest). One Claude session
-reviewed the project and proposed changes. I had a second session carry out
-those changes and log each request and its output below.
-
-[1] Request: "draft section 6" of notebooks/03_force_and_arrests.ipynb, as
-    proposed by the review session: a "Summary" in Edward's closing format,
-    with 3-4 bullets of headline numbers that each point to a saved file
-    (force concentrated in custody, 9.0% for arrests without a warrant vs.
-    0.2% for citations; about twice as common in arrests without a warrant
-    as in warrant arrests; holds in every subset; 63% of force subjects
-    arrested), and one caveats paragraph covering: the stop data only shows
-    what officers record, the 2024 form change, person-stops in the same stop
-    aren't independent, the use-of-force file pairs every force record with
-    every subject, the arrests log is short and can't be linked, and the
-    results are associations, not causes.
-    Output: Checked each number against the saved files before writing.
-    q3_force_by_outcome.csv gives 9.04% (95% CI 8.15-10.01%) vs 0.17% for
-    citations and 4.12% for warrant arrests (ratio 2.2). q3_robustness.csv
-    shows the same ordering in all four subsets (ratio 2.1-2.6) with every
-    p < 0.001. q3_force_subjects_arrested.csv gives 62.6% (CI 60.3-64.9%).
-    Read the "7. Summary" cells of notebooks 01 and 02 to match the format.
-    Then appended one markdown cell, "## 6. Summary", to the end of notebook
-    03: four bullets (force concentrated in custody; arrest type matters;
-    holds in every subset; most force comes with an arrest), each citing its
-    CSV and figure in data/processed/ and figures/, plus a "Caveats" paragraph
-    covering all six points. No code cells or outputs were changed, and the
-    notebook was not re-run because the cell is markdown only. Nothing was
-    committed.
-
-[2] Request: "ok notebook 3 is done. what is the next step"
-    Output: Confirmed that notebook 03's section 6 Summary was intact (the
-    working tree matched the "add summary of notebook3" commit) and agreed to
-    edit notebook 03 in place from then on instead of rebuilding it from a
-    draft. Proposed notebook 04 for the second question (how force varies
-    across suspected alcohol or drug impairment, vehicle stops, and other
-    stops), built one approved section at a time: (1) load the person-stop
-    file from notebook 03 and add impairment and stop-outcome flags;
-    (2) three non-overlapping encounter groups with their sizes; (3) force
-    rate by group with 95% confidence intervals, a figure, and a chi-square
-    test; (4) "Is it just arrests?": since 71% of impairment-related stops
-    end in custodial arrest, compare force within arrested and non-arrested
-    people and fit a logistic regression controlling for arrest;
-    (5) robustness checks using only the sobriety-test flag and each data
-    release separately; (6) a use-of-force view by altered state;
-    (7) a summary in Edward's format. Nothing was written or committed.
-
-[3] Request: "review section 1. i grouped bicycle stops with ped stops since
-    that is what you recommended in the outline, but isn't it a traffic
-    violation? please double check my work and make necessary edits"
-    Output: Re-checked the 2020-2023 stop reasons (the 2024 file does not
-    record them): 92% of vehicle stops, 76% of bicycle stops, and 2% of
-    pedestrian stops were for traffic violations, so the outline's reason
-    for grouping bicycles with pedestrians was wrong. Noted that the choice
-    barely affects results (477 bicycle stops, about 5% of that group, with
-    a force rate of about 1.9%, between the other two groups). Moved bicycle
-    stops into the vehicle group, renamed it "Other vehicle or bicycle stop",
-    added a note to section 1 of notebooks/04_force_by_encounter_type.ipynb
-    explaining the grouping, re-ran the notebook, and updated the group
-    counts and interpretation. Nothing was committed.
-
-[4] Request: "the ratios for both groups are near 1 is this nromal"
-    Output: Fit the planned model on all stops (force ~ encounter + arrested
-    + source). It gave odds ratios near 1 (1.06 and 0.70, neither
-    significant) because the encounter effect runs in opposite directions
-    with and without an arrest, so the single model averages it out. A model
-    with an encounter x arrest interaction could not be fit either: no
-    non-arrested impairment-related encounter involved force (0 of 206), so
-    that group's estimate runs off to infinity. Recommended fitting the model
-    to arrested person-stops only and showing the non-arrested group in the
-    stratified rate table. 
-[5] Request: "what should the commit message be for section 5"
-    Output: Checked the repo first. Section 5 of notebook 03 (Arrests Log
-    snapshot) was already committed as "add arrests log section", so the
-    request was taken to mean the staged section 5 of
-    notebooks/04_force_by_encounter_type.ipynb ("Use of Force view: is force
-    more severe when someone seems impaired?"). The staged changes are the new
-    section (two code cells, intro and findings markdown), added
-    clean_use_of_force and collapse_force_to_subject imports in the setup
-    cell, data/processed/q4_force_level_by_altered_state.csv and
-    figures/q4_force_level_by_altered_state.png. Suggested, in the style of
-    earlier commits: "add section comparing force severity by suspected
-    altered state, data and figure". No commit was made.
-
-[6] Request: write the summary and caveats of notebook 4, as proposed by the
-    review session: a few sentences of key findings with numbers, then
-    Caveats covering that impairment is flagged from sobriety tests and
-    offenses, not observed directly; person-stops are treated as independent;
-    the 2024 form records force differently; and the Use of Force data covers
-    only encounters with force.
-    Output: Read all of notebooks/04_force_by_encounter_type.ipynb and checked
-    every number against the saved q4 files in data/processed/. Force rates
-    are 4.6% (impairment), 3.7% (other pedestrian) and 1.25% (vehicle or
-    bicycle), with impairment vs pedestrian at p = 0.26. Split by arrest:
-    0 of 206 non-arrested impairment encounters had force; among arrests the
-    rates are 6.4%, 6.1% and 19.6%. Logit odds ratio 0.27 (CI 0.18-0.41), and
-    0.24-0.36 across the robustness variants. Level 2 is 53% for "none
-    detected" vs 20-30% for the other groups, and the armed-reason share is
-    15% vs about 5%. Appended one markdown cell, "## 6. Summary", to the end
-    of notebook 04: one paragraph of key findings and a "Caveats" paragraph
-    covering all four points (plus that the Use of Force altered state is
-    the officer's perception). No code cells or outputs were changed, and
-    nothing was committed.
+I used Claude Code (Anthropic) as a coding assistant for my two research
+questions (how often force is used in connection with an arrest, and whether
+it varies with suspected impairment and the type of stop), working across
+two sessions. I gave the first session the project instructions and my
+questions. It reviewed the project and proposed a step-by-step plan for the
+helper functions in src/force_utils.py and the sections of notebooks 03 and
+04, explained the purpose of each step, helped write the comments for each
+function, and suggested changes as I worked. I used the second session to
+write the summary section at the end of each notebook, add my figures and
+tables to main.ipynb, and log each request and its output (a log I later
+replaced with this summary). I made the analysis choices (outcome
+categories, encounter groups, robustness checks, which models to fit) by
+reviewing each proposed step and approving or changing it.

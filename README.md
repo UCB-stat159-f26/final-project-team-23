@@ -12,8 +12,8 @@ Edward Lu:
 
 Alyssa Chiu:
 
-1. How often is force used in connection with an arrest, and does that frequency vary by the type of arrest? ([notebook](notebooks/03_force_and_arrests.ipynb))
-2. How does the frequency of force vary across encounters involving suspected alcohol or drug impairment, vehicle stops, and other police stops? ([notebook](notebooks/04_force_by_encounter_type.ipynb))
+3. How often is force used in connection with an arrest, and does that frequency vary by the type of arrest? ([notebook](notebooks/03_force_and_arrests.ipynb))
+4. How does the frequency of force vary across encounters involving suspected alcohol or drug impairment, vehicle stops, and other police stops? ([notebook](notebooks/04_force_by_encounter_type.ipynb))
 
 
 ## Layout

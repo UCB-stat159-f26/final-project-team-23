@@ -2,22 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://UCB-stat159-f26.github.io/final-project-team-23/contributions.html</loc>
-    <lastmod>2026-12-08T19:14:45.311Z</lastmod>
+    <lastmod>2026-12-09T02:46:49.437Z</lastmod>
+  </url>
+  <url>
+    <loc>https://UCB-stat159-f26.github.io/final-project-team-23/notebooks/03_force_and_arrests.html</loc>
+    <lastmod>2026-12-09T02:46:49.462Z</lastmod>
   </url>
   <url>
     <loc>https://UCB-stat159-f26.github.io/final-project-team-23/notebooks/01_stops_vs_collisions.html</loc>
-    <lastmod>2026-12-08T19:14:45.323Z</lastmod>
+    <lastmod>2026-12-09T02:46:49.460Z</lastmod>
   </url>
   <url>
     <loc>https://UCB-stat159-f26.github.io/final-project-team-23/index.html</loc>
-    <lastmod>2026-12-08T19:14:45.321Z</lastmod>
+    <lastmod>2026-12-09T02:46:49.457Z</lastmod>
   </url>
   <url>
     <loc>https://UCB-stat159-f26.github.io/final-project-team-23/main.html</loc>
-    <lastmod>2026-12-08T19:14:45.321Z</lastmod>
+    <lastmod>2026-12-09T02:46:49.458Z</lastmod>
   </url>
   <url>
     <loc>https://UCB-stat159-f26.github.io/final-project-team-23/notebooks/02_calls_vs_stops_by_time.html</loc>
-    <lastmod>2026-12-08T19:14:45.324Z</lastmod>
+    <lastmod>2026-12-09T02:46:49.461Z</lastmod>
+  </url>
+  <url>
+    <loc>https://UCB-stat159-f26.github.io/final-project-team-23/notebooks/04_force_by_encounter_type.html</loc>
+    <lastmod>2026-12-09T02:46:49.463Z</lastmod>
   </url>
 </urlset>

@@ -26,10 +26,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -46,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-96e7cdb913fa55cb0816f9e453587b79.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,6 +109,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -115,6 +153,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./notebooks/02_calls_vs_stops_by_time.html">
  <span class="dropdown-text">When do people call the police, and when do police stop people?</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/03_force_and_arrests.html">
+ <span class="dropdown-text">How often is force used in connection with an arrest?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/04_force_by_encounter_type.html">
+ <span class="dropdown-text">Does force vary with suspected impairment and the type of stop?</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -148,7 +194,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#data-and-assumptions" id="toc-data-and-assumptions" class="nav-link active" data-scroll-target="#data-and-assumptions">Data and assumptions</a></li>
   <li><a href="#traffic-stops-and-collisions-edward" id="toc-traffic-stops-and-collisions-edward" class="nav-link" data-scroll-target="#traffic-stops-and-collisions-edward">Traffic stops and collisions (Edward)</a></li>
   <li><a href="#calls-for-service-and-stops-over-the-week-edward" id="toc-calls-for-service-and-stops-over-the-week-edward" class="nav-link" data-scroll-target="#calls-for-service-and-stops-over-the-week-edward">Calls for service and stops over the week (Edward)</a></li>
-  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a></li>
+  <li><a href="#force-and-arrests-alyssa" id="toc-force-and-arrests-alyssa" class="nav-link" data-scroll-target="#force-and-arrests-alyssa">Force and arrests (Alyssa)</a></li>
+  <li><a href="#suspected-impairment-and-type-of-stop-alyssa" id="toc-suspected-impairment-and-type-of-stop-alyssa" class="nav-link" data-scroll-target="#suspected-impairment-and-type-of-stop-alyssa">Suspected impairment and type of stop (Alyssa)</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a>
+  <ul class="collapse">
+  <li><a href="#traffic-stops-collisions-and-calls-for-service-edward" id="toc-traffic-stops-collisions-and-calls-for-service-edward" class="nav-link" data-scroll-target="#traffic-stops-collisions-and-calls-for-service-edward">Traffic stops, collisions, and calls for service (Edward)</a></li>
+  <li><a href="#force-arrests-and-suspected-impairment-alyssa" id="toc-force-arrests-and-suspected-impairment-alyssa" class="nav-link" data-scroll-target="#force-arrests-and-suspected-impairment-alyssa">Force, arrests, and suspected impairment (Alyssa)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -191,11 +243,340 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="figures/q2_hourly_profiles.png" class="img-fluid"></p>
 <p><img src="figures/q2_heatmaps.png" class="img-fluid"></p>
 </section>
+<section id="force-and-arrests-alyssa" class="level2">
+<h2 class="anchored" data-anchor-id="force-and-arrests-alyssa">Force and arrests (Alyssa)</h2>
+<p>Recorded force beyond handcuffing was concentrated in custody: it occurred in 9.0% of person-stops ending in custodial arrest without a warrant and 4.1% of warrant arrests, compared with 1.6% of cite-and-release outcomes, 0.7% of warnings, and 0.2% of citations. Psychiatric holds, which are not arrests, also had a high rate (6.6%), so force tracks custody more than the seriousness of the outcome. We excluded handcuffing because it was recorded in most custodial arrests, allowing the analysis to distinguish other forms of force from this common restraint.</p>
+<p>Force beyond handcuffing by stop outcome, with 95% Wilson intervals (notebook 03, section 2):</p>
+<p><img src="figures/q3_force_by_outcome.png" class="img-fluid"></p>
+<div id="5aac6ecc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-09T00:32:05.219555Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-09T00:32:05.219437Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-09T00:32:05.844235Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-09T00:32:05.843690Z&quot;}}" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>PROC <span class="op">=</span> Path(<span class="st">"data/processed"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> as_percent(df, cols<span class="op">=</span>(<span class="st">"rate"</span>, <span class="st">"ci_low"</span>, <span class="st">"ci_high"</span>)):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Show rate and interval columns as percentages, rounded for display."""</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df.assign(<span class="op">**</span>{c: <span class="dv">100</span> <span class="op">*</span> df[c] <span class="cf">for</span> c <span class="kw">in</span> cols}).<span class="bu">round</span>(<span class="dv">1</span>).rename(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span>{<span class="st">"rate"</span>: <span class="st">"force (%)"</span>, <span class="st">"ci_low"</span>: <span class="st">"95% CI low"</span>, <span class="st">"ci_high"</span>: <span class="st">"95% CI high"</span>})</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>as_percent(pd.read_csv(PROC <span class="op">/</span> <span class="st">"q3_force_by_outcome.csv"</span>, index_col<span class="op">=</span><span class="st">"stop_outcome"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">events</th>
+<th data-quarto-table-cell-role="th">force (%)</th>
+<th data-quarto-table-cell-role="th">95% CI low</th>
+<th data-quarto-table-cell-role="th">95% CI high</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">stop_outcome</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Custodial arrest, no warrant</th>
+<td>3651</td>
+<td>330</td>
+<td>9.0</td>
+<td>8.2</td>
+<td>10.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Custodial arrest, warrant</th>
+<td>874</td>
+<td>36</td>
+<td>4.1</td>
+<td>3.0</td>
+<td>5.6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Psychiatric hold</th>
+<td>1145</td>
+<td>76</td>
+<td>6.6</td>
+<td>5.3</td>
+<td>8.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Cite and release</th>
+<td>936</td>
+<td>15</td>
+<td>1.6</td>
+<td>1.0</td>
+<td>2.6</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Citation</th>
+<td>8878</td>
+<td>15</td>
+<td>0.2</td>
+<td>0.1</td>
+<td>0.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Warning</th>
+<td>10045</td>
+<td>72</td>
+<td>0.7</td>
+<td>0.6</td>
+<td>0.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">No enforcement action</th>
+<td>3492</td>
+<td>73</td>
+<td>2.1</td>
+<td>1.7</td>
+<td>2.6</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Force differed across the three arrest types (χ² = 76.6, p &lt; 0.001), including between arrests with and without a warrant (χ² = 22.3, p &lt; 0.001). However, these associations do not establish whether arrest led to force or whether circumstances surrounding the encounter contributed to both.</p>
+<p>Chi-square tests of force across arrest types:</p>
+<div id="cdb4f95d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-09T00:32:05.846309Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-09T00:32:05.846149Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-09T00:32:05.850760Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-09T00:32:05.850235Z&quot;}}" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pd.read_csv(PROC <span class="op">/</span> <span class="st">"q3_arrest_type_chi_square.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">comparison</th>
+<th data-quarto-table-cell-role="th">chi2</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>all three arrest types</td>
+<td>76.6</td>
+<td>2</td>
+<td>2.362811e-17</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>custodial: no warrant vs warrant</td>
+<td>22.3</td>
+<td>1</td>
+<td>2.330708e-06</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The ordering across arrest types persisted within each Stop Data release and among both officer-initiated and call-related stops, suggesting that it was not confined to one reporting period or stop origin. Nevertheless, the analysis assumes that recorded outcomes and force indicators meaningfully describe the encounters. Differences between reporting forms limit direct comparisons of rates across releases. The tests and confidence intervals also treat person-stops as independent, although people stopped together may share circumstances; this dependence could make the reported uncertainty too narrow.</p>
+<p>The same comparison within each stop-data release and by how the stop began (notebook 03, section 3):</p>
+<p><img src="figures/q3_robustness.png" class="img-fluid"></p>
+<p>The Use of Force data provides a complementary perspective: 62.6% of subjects in single-subject force incidents were recorded as arrested. This estimates the proportion arrested among recorded force incidents, rather than the proportion of arrests involving force. Restricting the analysis to single-subject incidents avoids attributing an incident’s force records to the wrong person, and multi-subject incidents give nearly the same share (61.9%), so the restriction does not drive the result. Together, the findings show a consistent association between arrest outcomes and recorded force, while leaving the reasons for that association unresolved.</p>
+<p>Share of people with force used on them who were arrested, from the Use of Force data (notebook 03, section 4):</p>
+<div id="8a10a51d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-09T00:32:05.852768Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-09T00:32:05.852643Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-09T00:32:05.857416Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-09T00:32:05.856928Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pd.read_csv(PROC <span class="op">/</span> <span class="st">"q3_force_subjects_arrested.csv"</span>, index_col<span class="op">=</span><span class="st">"incident_type"</span>).pipe(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    as_percent).rename(columns<span class="op">=</span>{<span class="st">"force (%)"</span>: <span class="st">"arrested (%)"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">events</th>
+<th data-quarto-table-cell-role="th">arrested (%)</th>
+<th data-quarto-table-cell-role="th">95% CI low</th>
+<th data-quarto-table-cell-role="th">95% CI high</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">incident_type</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Multi-subject</th>
+<td>846</td>
+<td>524</td>
+<td>61.9</td>
+<td>58.6</td>
+<td>65.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Single-subject</th>
+<td>1635</td>
+<td>1024</td>
+<td>62.6</td>
+<td>60.3</td>
+<td>64.9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="suspected-impairment-and-type-of-stop-alyssa" class="level2">
+<h2 class="anchored" data-anchor-id="suspected-impairment-and-type-of-stop-alyssa">Suspected impairment and type of stop (Alyssa)</h2>
+<p>We examined whether recorded force beyond handcuffing varied with suspected impairment and encounter type using BPD’s publicly released Stop Data and Use of Force records. These are administrative records of police encounters, rather than data collected through a randomized study. The Stop Data allows comparisons of force rates because it includes person-stops with and without recorded force; the Use of Force data describes force levels among incidents where force was already recorded. Overall comparisons suggested higher force rates in suspected-impairment encounters than in other vehicle or bicycle stops, but this pattern reversed when comparisons were restricted to custodial arrests. These findings describe associations and do not establish that impairment or encounter type caused force.</p>
+<p><strong>Force by encounter type (notebook 04, section 2):</strong> Recorded force occurred in 4.6% of suspected-impairment encounters, 3.7% of other pedestrian stops, and 1.25% of other vehicle or bicycle stops. Suspected impairment was identified through a recorded sobriety test or impairment-related offense, so it reflects recorded indicators rather than confirmed impairment. Chi-square tests found a difference between suspected-impairment encounters and other vehicle or bicycle stops, but not clear evidence of a difference from other pedestrian stops (p = 0.26). The 95% Wilson intervals describe uncertainty in the proportions, assuming independent person-stops; shared encounters and reporting errors may introduce additional uncertainty.</p>
+<p><img src="figures/q4_force_by_encounter.png" class="img-fluid"></p>
+<div id="bb2af1c9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-09T00:32:05.858763Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-09T00:32:05.858663Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-09T00:32:05.862809Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-09T00:32:05.862143Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pd.read_csv(PROC <span class="op">/</span> <span class="st">"q4_encounter_chi_square.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">comparison</th>
+<th data-quarto-table-cell-role="th">chi2</th>
+<th data-quarto-table-cell-role="th">dof</th>
+<th data-quarto-table-cell-role="th">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>all three groups</td>
+<td>200.2</td>
+<td>2</td>
+<td>3.319371e-44</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>impairment vs other pedestrian</td>
+<td>1.3</td>
+<td>1</td>
+<td>2.578034e-01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>impairment vs other vehicle or bicycle</td>
+<td>54.6</td>
+<td>1</td>
+<td>1.501384e-13</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The same groups split by whether the person was arrested (notebook 04, section 3):</p>
+<p>We separated encounters by custodial arrest status because arrest frequency differed substantially between the groups. Among custodial arrests, force was recorded in 6.4% of suspected-impairment encounters and 6.1% of other pedestrian stops, compared with 19.6% of other vehicle or bicycle stops. This reverses the overall comparison with vehicle or bicycle stops and shows how group composition can affect the results. None of the 206 suspected-impairment encounters without a custodial arrest had recorded force, although this does not establish that the underlying rate is zero. Because arrest is itself an encounter outcome, these comparisons cannot establish causation.</p>
+<p><img src="figures/q4_force_by_encounter_arrest.png" class="img-fluid"></p>
+<p>Logistic regression of force among arrests, relative to vehicle or bicycle stops and adjusted for data release:</p>
+<p>We used logistic regression to model the binary outcome of recorded force among custodial arrests, adjusting for data release because the reporting forms changed. Suspected-impairment encounters had approximately 0.27 times the odds of force found in other vehicle or bicycle stops ending in arrest (95% CI 0.18–0.41), with a similar estimate for other pedestrian stops. The model assumes independent observations and a common encounter-group association across releases. It does not account for other encounter circumstances that might explain these differences.</p>
+<div id="8235c340" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-09T00:32:05.864460Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-09T00:32:05.864352Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-09T00:32:05.868983Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-09T00:32:05.868486Z&quot;}}" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pd.read_csv(PROC <span class="op">/</span> <span class="st">"q4_logit_arrested.csv"</span>, index_col<span class="op">=</span><span class="dv">0</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">odds ratio</th>
+<th data-quarto-table-cell-role="th">95% CI low</th>
+<th data-quarto-table-cell-role="th">95% CI high</th>
+<th data-quarto-table-cell-role="th">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Suspected impairment</th>
+<td>0.274</td>
+<td>0.183</td>
+<td>0.410</td>
+<td>0.000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other pedestrian stop</th>
+<td>0.274</td>
+<td>0.215</td>
+<td>0.348</td>
+<td>0.000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2024+</th>
+<td>0.696</td>
+<td>0.550</td>
+<td>0.882</td>
+<td>0.003</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Odds ratios under a sobriety-test-only definition and within each release (notebook 04, section 4):</p>
+<p>We repeated the analysis using a sobriety-test-only impairment definition and separately within each data release. Suspected-impairment encounters and other pedestrian stops consistently had lower estimated odds of recorded force than other vehicle or bicycle stops ending in arrest, with all confidence intervals below 1. This suggests the pattern was not limited to one definition or release. However, these checks cannot eliminate misclassification, differences in officers’ testing decisions, or changes in force reporting.</p>
+<p><img src="figures/q4_robustness.png" class="img-fluid"></p>
+<p>Highest force level by the officer’s view of the person’s altered state, from the Use of Force data (notebook 04, section 5):</p>
+<p>We examined maximum recorded force levels in single-subject incidents with a known officer-recorded altered state, avoiding uncertain attribution in multi-subject incidents. Levels 3 and 4 were combined because Level 4 incidents were rare. Level 2 accounted for 53.1% of records with no altered state detected, compared with approximately 20-30% in the other groups; Level 3-4 shares ranged from 7.1% to 13.6%. The results do not show a consistent increase in force level with suspected impairment. These comparisons reflect officers’ assessments and exclude unknown altered states; because all included incidents involved force, they describe force levels rather than the likelihood of force.</p>
+<p><img src="figures/q4_force_level_by_altered_state.png" class="img-fluid"></p>
+</section>
 <section id="conclusions" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions">Conclusions</h2>
+<p>Each team member’s conclusions are listed under their own heading, in the order of the sections above.</p>
+<section id="traffic-stops-collisions-and-calls-for-service-edward" class="level3">
+<h3 class="anchored" data-anchor-id="traffic-stops-collisions-and-calls-for-service-edward">Traffic stops, collisions, and calls for service (Edward)</h3>
 <p><em>TODO.</em></p>
+</section>
+<section id="force-arrests-and-suspected-impairment-alyssa" class="level3">
+<h3 class="anchored" data-anchor-id="force-arrests-and-suspected-impairment-alyssa">Force, arrests, and suspected impairment (Alyssa)</h3>
+<p>Force beyond handcuffing was concentrated in custody. It occurred in 9.0% of person-stops ending in custodial arrest without a warrant and 4.1% of warrant arrests, against 1.6% of cite-and-release outcomes and 0.2% of citations, and this ordering held across reporting releases and stop origins. From the other direction, 62.6% of people who had force used on them were arrested. Suspected impairment was not linked to more force. Impairment-related encounters had a higher overall force rate than other vehicle or bicycle stops (4.6% vs 1.25%), but only because 71% of them ended in arrest: among both arrested and non-arrested person-stops, they involved force less often than vehicle or bicycle stops, and no more often than other pedestrian stops. This held under a stricter sobriety-test definition and within each release. Instead, vehicle stops that ended in arrest stood out, with force in 19.6% of them. Once force was used, it was not more severe for people who seemed impaired; people with no altered state detected most often reached Level 2, usually a pointed firearm.</p>
+<p>These findings describe associations rather than causal effects. Officer-reported classifications, changes in reporting forms, and dependence among people stopped together limit interpretation. Future analyses could use linked incident records and more consistent measures of impairment and encounter circumstances to investigate why these differences arise. The results underscore the importance of examining comparable encounter groups and accounting for how police data are recorded before drawing conclusions about patterns of force.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

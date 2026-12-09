@@ -15,12 +15,19 @@ Alyssa Chiu:
 3. How often is force used in connection with an arrest, and does that frequency vary by the type of arrest? ([notebook](notebooks/03_force_and_arrests.ipynb))
 4. How does the frequency of force vary across encounters involving suspected alcohol or drug impairment, vehicle stops, and other police stops? ([notebook](notebooks/04_force_by_encounter_type.ipynb))
 
+CJ Santos:
+
+5.  Have the number of collisions decreased since 2011? ([notebook](notebooks/05_collision_frequency.ipynb))
+6.  Which intersections have the most unsafe speed / unsafe turn collisions? ([notebook](notebooks/06_unsafe_speed_or_turn.ipynb))
+
+
 
 ## Layout
 
 ```
 src/bpd_utils.py       helper functions (download, harmonize stops, grid counts, weekly tables)
 src/force_utils.py     helper functions (clean use of force, harmonize stop persons, force flags, stop outcomes, impairment flags, rates with CIs)
+src/collision_utils.py helper functions (clean intersection data for collision dataset)
 src/download_data.py   downloads raw data into data/raw/
 tests/                 pytest unit tests for src/bpd_utils.py and src/force_utils.py
 notebooks/             analysis notebooks, numbered in execution order

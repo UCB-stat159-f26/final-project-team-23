@@ -622,3 +622,122 @@ def match_force_to_beats(
     ]
 
     return df
+
+
+# Temporal and demographic analysis of use-of-force levels.
+
+FORCE_LEVELS = [1, 2, 3, 4]
+
+
+def prepare_force_level_data(
+    subjects: pd.DataFrame,
+    single_subject_only: bool = True,
+) -> pd.DataFrame:
+    """Prepare subject-incident records for force-level analysis.
+
+    Parameters
+    ----------
+    subjects : pandas.DataFrame
+        Output of collapse_force_to_subject.
+    single_subject_only : bool, default True
+        Restrict the analysis to identified single-subject incidents
+        to avoid attributing incident-level force to individual
+        subjects in multi-subject incidents.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Eligible subject-incident records with valid dates and force
+        levels, a calendar year, and a boolean high_force indicator
+        for incidents involving Level 3 or Level 4 force.
+        Missing race values are retained as a separate category.
+
+    Raises
+    ------
+    ValueError
+        If a nonmissing incident force level is outside Levels 1-4.
+    """
+    df = subjects.copy()
+
+    levels = df["incident_max_force_level"].dropna()
+    if not levels.isin(FORCE_LEVELS).all():
+        raise ValueError("Unexpected incident force level.")
+
+    if single_subject_only:
+        df = df.loc[
+            df["n_subjects"].eq(1)
+            & df["subject_incident_number"].notna()
+        ].copy()
+
+    df = df.dropna(
+        subset=["occurred_date", "incident_max_force_level"]
+    ).copy()
+
+    df["year"] = df["occurred_date"].dt.year
+    df["race"] = df["race"].fillna("Missing")
+    df["high_force"] = df["incident_max_force_level"].ge(3).astype(bool)
+
+    return df
+
+
+def summarize_force_levels(
+    df: pd.DataFrame,
+    by: str | list[str],
+) -> pd.DataFrame:
+    """Calculate force-level distributions within specified groups.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Prepared force data containing incident_max_force_level.
+    by : str or list of str
+        Columns defining the comparison groups, such as race,
+        year, or a combination of both.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Long-format table containing grouping columns, force_level,
+        count, n and proportion. All four force levels are retained
+        within each observed group, including levels with zero counts.
+
+    Raises
+    ------
+    ValueError
+        If the input is empty or contains missing or invalid
+        incident force levels.
+    """
+    if df.empty:
+        raise ValueError("Cannot summarize an empty dataset.")
+
+    if not df["incident_max_force_level"].isin(FORCE_LEVELS).all():
+        raise ValueError("Missing or invalid incident force level.")
+
+    groups = [by] if isinstance(by, str) else list(by)
+
+    counts = (
+        df.groupby(
+            groups + ["incident_max_force_level"],
+            observed=True,
+            dropna=False,
+        )
+        .size()
+        .unstack(fill_value=0)
+        .reindex(columns=FORCE_LEVELS, fill_value=0)
+    )
+
+    counts["n"] = counts.sum(axis=1)
+
+    summary = counts.reset_index().melt(
+        id_vars=groups + ["n"],
+        value_vars=FORCE_LEVELS,
+        var_name="force_level",
+        value_name="count",
+    )
+
+    summary["force_level"] = summary["force_level"].astype(int)
+    summary["proportion"] = summary["count"] / summary["n"]
+
+    return summary.sort_values(
+        groups + ["force_level"]
+    ).reset_index(drop=True)

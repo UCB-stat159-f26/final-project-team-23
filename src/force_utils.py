@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -347,3 +349,115 @@ def rate_with_ci(
     center = (p + z**2 / (2 * n)) / (1 + z**2 / n)
     half_width = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
     return out.assign(rate=p, ci_low=center - half_width, ci_high=center + half_width)
+
+
+# Geographic processing for use-of-force records.
+STREET_SUFFIXES = {
+    "STREET": "ST",
+    "AVENUE": "AVE",
+    "ROAD": "RD",
+    "BOULEVARD": "BLVD",
+    "DRIVE": "DR",
+    "PLACE": "PL",
+    "COURT": "CT",
+    "LANE": "LN",
+    "TERRACE": "TER",
+    "CRESCENT": "CRES",
+    "CIRCLE": "CIR",
+    "HIGHWAY": "HWY",
+    "SQUARE": "SQ",
+}
+
+STREET_ALIASES = {
+    "MARTIN LUTHER KING JR": "M L KING JR",
+    "MARTIN LUTHER KING": "M L KING JR",
+    "MLK": "M L KING JR",
+    "MLK JR": "M L KING JR",
+}
+
+
+def normalize_street_name(name: str | None) -> str | None:
+    """Standardize a street name for geographic matching.
+
+    Parameters
+    ----------
+    name : str or None
+        Street name, optionally including a street suffix.
+
+    Returns
+    -------
+    str or None
+        Normalized street name with standardized capitalization,
+        whitespace, suffixes and known aliases. Missing or empty
+        names return None.
+    """
+    if pd.isna(name):
+        return None
+
+    name = re.sub(r"\s+", " ", name.upper().replace(".", "")).strip()
+
+    if not name:
+        return None
+
+    words = name.split()
+    suffix = ""
+
+    valid_suffixes = set(STREET_SUFFIXES.values()) | {"WAY", "WALK", "PATH"}
+
+    last_word = STREET_SUFFIXES.get(words[-1], words[-1])
+    if len(words) > 1 and last_word in valid_suffixes:
+        suffix = last_word
+        words = words[:-1]
+
+    street = " ".join(words)
+    street = STREET_ALIASES.get(street, street)
+
+    return f"{street} {suffix}".strip()
+
+
+def parse_block_address(address: str | None) -> tuple[int, str] | None:
+    """Extract a block number and normalized street name.
+
+    Parameters
+    ----------
+    address : str or None
+        Reported use-of-force location, such as
+        "2100 Block of Shattuck".
+
+    Returns
+    -------
+    tuple of int and str, or None
+        Block number and normalized street name. Missing locations
+        and locations not in block-address format return None.
+    """
+    if pd.isna(address):
+        return None
+
+    match = re.fullmatch(
+        r"\s*(\d+)\s+(?:block of\s+)+(.+?)\s*",
+        address,
+        flags=re.IGNORECASE,
+    )
+
+    if match is None:
+        return None
+
+    block = int(match.group(1))
+    street = match.group(2)
+
+    # Remove location annotations that are not part of the street name.
+    street = re.sub(r"\s*#\s*\d+$", "", street)
+    street = re.sub(r"\s*-?\s*\(IFO\)$", "", street, flags=re.IGNORECASE)
+    street = re.sub(
+        r",\s*California(?:,\s*United(?: States)?)?$",
+        "",
+        street,
+        flags=re.IGNORECASE,
+    )
+
+    street = normalize_street_name(street)
+
+    if street is None:
+        return None
+
+    return block, street

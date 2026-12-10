@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+import geopandas as gpd
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -461,3 +462,163 @@ def parse_block_address(address: str | None) -> tuple[int, str] | None:
         return None
 
     return block, street
+
+
+def build_block_beat_lookup(
+    addresses: pd.DataFrame,
+    beats: gpd.GeoDataFrame,
+) -> pd.DataFrame:
+    """Identify candidate police beats for each street block.
+
+    Parameters
+    ----------
+    addresses : pandas.DataFrame
+        Official Berkeley GIS address records containing OBJECTID,
+        StreetNumber, StreetName, StreetSuffix, lon and lat.
+    beats : geopandas.GeoDataFrame
+        Police beat boundaries containing Sector and geometry.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per block number and normalized street name, with
+        candidate beats, number of address points, and number of
+        address points outside all beat boundaries.
+        Street names are indexed both with and without suffixes.
+    """
+    points = gpd.GeoDataFrame(
+        addresses.copy(),
+        geometry=gpd.points_from_xy(
+            addresses["lon"], addresses["lat"]
+        ),
+        crs="EPSG:4326",
+    )
+
+    joined = gpd.sjoin(
+        points,
+        beats[["Sector", "geometry"]].to_crs(points.crs),
+        how="left",
+        predicate="intersects",
+    )
+
+    joined["block_number"] = joined["StreetNumber"] // 100 * 100
+    joined["street_name"] = joined["StreetName"].map(
+        normalize_street_name
+    )
+    joined["outside_beat"] = joined["Sector"].isna()
+
+    # Index full street names separately to preserve suffix distinctions.
+    full_names = joined.copy()
+    full_names["street_name"] = (
+        joined["StreetName"] + " "
+        + joined["StreetSuffix"].fillna("")
+    ).map(normalize_street_name)
+
+    # Avoid duplicating entries for streets without suffixes.
+    full_names = full_names.loc[
+        full_names["street_name"].ne(joined["street_name"])
+    ]
+
+    indexed = pd.concat([joined, full_names], ignore_index=True)
+
+    return (
+        indexed.groupby(["block_number", "street_name"])
+        .agg(
+            candidate_beats=(
+                "Sector",
+                lambda s: tuple(sorted(s.dropna().astype(str).unique())),
+            ),
+            n_address_points=("OBJECTID", "nunique"),
+            n_outside_points=("outside_beat", "sum"),
+        )
+        .reset_index()
+    )
+
+
+def match_force_to_beats(
+    subjects: pd.DataFrame,
+    lookup: pd.DataFrame,
+) -> pd.DataFrame:
+    """Match reported use-of-force block addresses to police beats.
+
+    Parameters
+    ----------
+    subjects : pandas.DataFrame
+        Subject-incident records containing block_address.
+    lookup : pandas.DataFrame
+        Output of build_block_beat_lookup.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Original subject-incident records with normalized address
+        components, candidate beats, address point counts,
+        match status and assigned beat. A beat is assigned only
+        when all matching address points fall within one beat.
+    """
+    df = subjects.copy()
+
+    parsed = df["block_address"].map(parse_block_address)
+
+    df["block_number"] = pd.array(
+        [p[0] if p is not None else None for p in parsed],
+        dtype="Int64",
+    )
+    df["street_name"] = [
+        p[1] if p is not None else None for p in parsed
+    ]
+
+    df = df.merge(
+        lookup,
+        on=["block_number", "street_name"],
+        how="left",
+        validate="many_to_one",
+    )
+
+    df["candidate_beats"] = df["candidate_beats"].map(
+        lambda x: x if isinstance(x, tuple) else ()
+    )
+    df["n_candidate_beats"] = df["candidate_beats"].map(len)
+
+    for col in ["n_address_points", "n_outside_points"]:
+        df[col] = df[col].fillna(0).astype(int)
+
+    df["match_status"] = "Unmatched block"
+
+    df.loc[df["block_number"].isna(),
+           "match_status"] = "Nonstandard address"
+
+    df.loc[df["block_address"].isna(),
+           "match_status"] = "Missing address"
+
+    df.loc[
+        df["n_address_points"].gt(0)
+        & df["n_candidate_beats"].eq(0),
+        "match_status",
+    ] = "Outside beats"
+
+    df.loc[
+        df["n_candidate_beats"].eq(1)
+        & df["n_outside_points"].gt(0),
+        "match_status",
+    ] = "Partial coverage"
+
+    df.loc[
+        df["n_candidate_beats"].gt(1),
+        "match_status",
+    ] = "Multiple beats"
+
+    df.loc[
+        df["n_candidate_beats"].eq(1)
+        & df["n_outside_points"].eq(0),
+        "match_status",
+    ] = "Unique beat"
+
+    df["beat"] = [
+        candidates[0] if status == "Unique beat" else None
+        for candidates, status in zip(
+            df["candidate_beats"], df["match_status"]
+        )
+    ]
+
+    return df

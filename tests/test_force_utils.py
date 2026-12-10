@@ -20,8 +20,10 @@ from force_utils import (  # noqa: E402
     match_force_to_beats,
     normalize_street_name,
     parse_block_address,
+    prepare_force_level_data,
     rate_with_ci,
     stop_force_flags,
+    summarize_force_levels,
 )
 
 
@@ -458,3 +460,138 @@ def test_match_force_to_beats_preserves_subject_records(synthetic_geography):
     pd.testing.assert_frame_equal(matched[subjects.columns], subjects)
     assert list(matched["beat"]) == ["1", "1", "1"]
     assert "beat" not in subjects.columns
+
+
+# Tests for temporal and demographic force-level analysis.
+
+@pytest.fixture
+def synthetic_force_levels():
+    """Subject records with multiple force levels and missing values."""
+    return pd.DataFrame({
+        "incident_number": [1, 2, 3, 4, 4, 5, 6, 7, 8],
+        "subject_incident_number": [1, 1, 1, 1, 2, None, 1, 1, 1],
+        "n_subjects": [1, 1, 1, 2, 2, 1, 1, 1, 1],
+        "race": [
+            "Black", "Black", "White", "Black", "White",
+            "Unknown", None, "White", "Black",
+        ],
+        "occurred_date": pd.to_datetime([
+            "2022-01-01", "2022-06-01", "2023-01-01",
+            "2023-02-01", "2023-02-01", "2023-03-01",
+            "2024-01-01", None, "2024-02-01",
+        ]),
+        "incident_max_force_level": pd.array(
+            [1, 3, 2, 4, 4, 2, 4, 1, None],
+            dtype="Int64",
+        ),
+    })
+
+
+def test_prepare_force_level_data_single_subject(synthetic_force_levels):
+    out = prepare_force_level_data(synthetic_force_levels)
+
+    assert list(out["incident_number"]) == [1, 2, 3, 6]
+    assert out["n_subjects"].eq(1).all()
+    assert out["subject_incident_number"].notna().all()
+
+
+def test_prepare_force_level_data_all_subjects(synthetic_force_levels):
+    out = prepare_force_level_data(
+        synthetic_force_levels,
+        single_subject_only=False,
+    )
+
+    assert list(out["incident_number"]) == [1, 2, 3, 4, 4, 5, 6]
+    assert len(out) == 7
+
+
+def test_prepare_force_level_data_year_and_high_force(synthetic_force_levels):
+    out = prepare_force_level_data(synthetic_force_levels)
+
+    assert list(out["year"]) == [2022, 2022, 2023, 2024]
+    assert list(out["high_force"]) == [False, True, False, True]
+    assert out["high_force"].dtype == bool
+
+
+def test_prepare_force_level_data_missing_values(synthetic_force_levels):
+    out = prepare_force_level_data(
+        synthetic_force_levels,
+        single_subject_only=False,
+    )
+
+    assert out["occurred_date"].notna().all()
+    assert out["incident_max_force_level"].notna().all()
+    assert out["race"].notna().all()
+
+    assert out.loc[
+        out["incident_number"].eq(5), "race"
+    ].iloc[0] == "Unknown"
+
+    assert out.loc[
+        out["incident_number"].eq(6), "race"
+    ].iloc[0] == "Missing"
+
+
+def test_prepare_force_level_data_invalid_level(synthetic_force_levels):
+    raw = synthetic_force_levels.copy()
+    raw.loc[0, "incident_max_force_level"] = 5
+
+    with pytest.raises(ValueError, match="Unexpected incident force level"):
+        prepare_force_level_data(raw)
+
+
+def test_prepare_force_level_data_preserves_input(synthetic_force_levels):
+    original = synthetic_force_levels.copy(deep=True)
+
+    prepare_force_level_data(synthetic_force_levels)
+
+    pd.testing.assert_frame_equal(synthetic_force_levels, original)
+
+
+def test_summarize_force_levels_counts(synthetic_force_levels):
+    prepared = prepare_force_level_data(synthetic_force_levels)
+    summary = summarize_force_levels(prepared, "race")
+
+    black = summary.loc[summary["race"].eq("Black")]
+
+    assert list(black["force_level"]) == [1, 2, 3, 4]
+    assert list(black["count"]) == [1, 0, 1, 0]
+    assert list(black["n"]) == [2, 2, 2, 2]
+
+    assert list(black["proportion"]) == pytest.approx(
+        [0.5, 0.0, 0.5, 0.0]
+    )
+
+
+def test_summarize_force_levels_multiple_groups(synthetic_force_levels):
+    prepared = prepare_force_level_data(synthetic_force_levels)
+    summary = summarize_force_levels(prepared, ["race", "year"])
+
+    groups = summary.groupby(["race", "year"])
+
+    assert groups.ngroups == 3
+    assert groups.size().eq(4).all()
+    assert summary["count"].sum() == len(prepared)
+
+    assert list(groups["proportion"].sum()) == pytest.approx(
+        [1.0, 1.0, 1.0]
+    )
+
+
+def test_summarize_force_levels_empty_data(synthetic_force_levels):
+    with pytest.raises(ValueError, match="empty dataset"):
+        summarize_force_levels(
+            synthetic_force_levels.iloc[:0],
+            "race",
+        )
+
+
+@pytest.mark.parametrize("level", [0, 5, None])
+def test_summarize_force_levels_invalid_levels(level):
+    data = pd.DataFrame({
+        "race": ["Black", "White"],
+        "incident_max_force_level": [1, level],
+    })
+
+    with pytest.raises(ValueError, match="Missing or invalid"):
+        summarize_force_levels(data, "race")

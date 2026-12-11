@@ -70,7 +70,7 @@ figures/               figures written by the notebooks
 make env          # create or update the conda environment (bpd-final)
 conda activate bpd-final
 make test         # run unit tests
-make all          # acquire missing supported datasets and execute analysis notebooks
+make all          # acquire missing supported datasets and execute all notebooks
 ```
 
 The repository includes raw data snapshots used in the analyses. The data acquisition script downloads supported datasets that are missing locally, including the supplemental GIS address points required for Q7.

@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>How have reported use-of-force levels changed over time across racial groups? – Berkeley Police Transparency Data: Team 23</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Berkeley Police Transparency Data: Team 23</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../main.html"> 
+<span class="menu-text">Main Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="../notebooks/01_stops_vs_collisions.html">
+ <span class="dropdown-text">Are traffic stops concentrated where collisions happen?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/02_calls_vs_stops_by_time.html">
+ <span class="dropdown-text">When do people call the police, and when do police stop people?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/03_force_and_arrests.html">
+ <span class="dropdown-text">How often is force used in connection with an arrest?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/04_force_by_encounter_type.html">
+ <span class="dropdown-text">Does force vary with suspected impairment and the type of stop?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/05_collision_frequency.html">
+ <span class="dropdown-text">Have the number of collisions decreased since 2011?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/06_unsafe_speed_or_turn.html">
+ <span class="dropdown-text">Which intersections have the most unsafe speed / unsafe turn collisions?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/07_force_influences_by_beat.html">
+ <span class="dropdown-text">How do reported altered states vary across Berkeley police beats?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notebooks/08_force_level_by_race.html">
+ <span class="dropdown-text">How have reported use-of-force levels changed over time across racial groups?</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../contributions.html"> 
+<span class="menu-text">Contributions</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UCB-stat159-f26/final-project-team-23"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link active" data-scroll-target="#data-preparation">1. Data preparation</a>
+  <ul class="collapse">
+  <li><a href="#temporal-coverage-and-reporting-requirements" id="toc-temporal-coverage-and-reporting-requirements" class="nav-link" data-scroll-target="#temporal-coverage-and-reporting-requirements">Temporal coverage and reporting requirements</a></li>
+  </ul></li>
+  <li><a href="#overall-temporal-changes-in-force-levels" id="toc-overall-temporal-changes-in-force-levels" class="nav-link" data-scroll-target="#overall-temporal-changes-in-force-levels">2. Overall temporal changes in force levels</a></li>
+  <li><a href="#force-level-distributions-by-race-and-year" id="toc-force-level-distributions-by-race-and-year" class="nav-link" data-scroll-target="#force-level-distributions-by-race-and-year">3. Force-level distributions by race and year</a></li>
+  <li><a href="#temporal-trends-in-higher-level-force" id="toc-temporal-trends-in-higher-level-force" class="nav-link" data-scroll-target="#temporal-trends-in-higher-level-force">4. Temporal trends in higher-level force</a></li>
+  <li><a href="#pooled-force-level-distributions-across-racial-groups" id="toc-pooled-force-level-distributions-across-racial-groups" class="nav-link" data-scroll-target="#pooled-force-level-distributions-across-racial-groups">5. Pooled force-level distributions across racial groups</a></li>
+  <li><a href="#sensitivity-analysis" id="toc-sensitivity-analysis" class="nav-link" data-scroll-target="#sensitivity-analysis">6. Sensitivity analysis</a>
+  <ul class="collapse">
+  <li><a href="#changes-across-the-primary-comparison-period" id="toc-changes-across-the-primary-comparison-period" class="nav-link" data-scroll-target="#changes-across-the-primary-comparison-period">Changes across the primary comparison period</a></li>
+  <li><a href="#comparison-with-2026" id="toc-comparison-with-2026" class="nav-link" data-scroll-target="#comparison-with-2026">Comparison with 2026</a></li>
+  </ul></li>
+  <li><a href="#summary-and-limitations" id="toc-summary-and-limitations" class="nav-link" data-scroll-target="#summary-and-limitations">7. Summary and limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How have reported use-of-force levels changed over time across racial groups?</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Author:</strong> Jeffrey Ding</p>
+<p>This notebook examines temporal changes in the distribution of reported use-of-force levels and whether these changes differ across racial groups.</p>
+<p>We use the same <a href="https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/use-of-force">BPD Use of Force dataset</a> as notebooks 03, 04 and 07, covering January 2, 2021 through December 6, 2026.</p>
+<p>Unlike an analysis of the frequency of force relative to arrests or stops, this analysis examines the severity of recorded force conditional on a use-of-force incident having been reported.</p>
+<p>Intermediate results and figures are saved in <code>data/processed/</code> and <code>figures/</code> for use in the main report.</p>
+<div id="ae449122" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:27.895691Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:27.895575Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.323362Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.322850Z&quot;}}" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.ticker <span class="im">import</span> PercentFormatter</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(Path(<span class="st">".."</span>) <span class="op">/</span> <span class="st">"src"</span>))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> force_utils <span class="im">import</span> (</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    FORCE_LEVELS,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    clean_use_of_force,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    collapse_force_to_subject,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    prepare_force_level_data,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    rate_with_ci,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    summarize_force_levels,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>RAW, PROC, FIG <span class="op">=</span> Path(<span class="st">"../data/raw"</span>), Path(<span class="st">"../data/processed"</span>), Path(<span class="st">"../figures"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>PROC.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>FIG.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">"figure.dpi"</span>] <span class="op">=</span> <span class="dv">110</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>RACES <span class="op">=</span> [<span class="st">"Black"</span>, <span class="st">"White"</span>, <span class="st">"Hispanic"</span>]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>YEARS <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2021</span>, <span class="dv">2027</span>))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>PRIMARY_YEARS <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2022</span>, <span class="dv">2026</span>))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>YEAR_LABELS <span class="op">=</span> [</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">str</span>(year) <span class="cf">if</span> year <span class="kw">in</span> PRIMARY_YEARS <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">*"</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> year <span class="kw">in</span> YEARS</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>LEVEL_COLORS <span class="op">=</span> [</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"#c6dbef"</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"#6baed6"</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"#2171b5"</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"#08306b"</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>RACE_COLORS <span class="op">=</span> {</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Black"</span>: <span class="st">"#0072b2"</span>,</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"White"</span>: <span class="st">"#e69f00"</span>,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Hispanic"</span>: <span class="st">"#009e73"</span>,</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Overall"</span>: <span class="st">"#555555"</span>,</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="data-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation">1. Data preparation</h2>
+<p>The raw use-of-force dataset contains repeated records associated with different officers, force actions and subjects. We collapse these records using the existing functions in <code>src/force_utils.py</code>.</p>
+<p>Because every force action is paired with every subject in an incident, the dataset does not reliably identify which force actions were directed toward individual subjects in multi-subject incidents.</p>
+<p>We therefore restrict the primary analysis to incidents with one identified subject and use the maximum recorded force level within each incident. Even under this restriction, the available records do not establish that every recorded force action was directed toward that subject.</p>
+<p>We retain the original racial categories and distinguish missing race values from those explicitly recorded as unknown.</p>
+<div id="ed47f876" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.324666Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.324582Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.374157Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.373759Z&quot;}}" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>raw <span class="op">=</span> pd.read_csv(RAW <span class="op">/</span> <span class="st">"use_of_force.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>subjects <span class="op">=</span> collapse_force_to_subject(clean_use_of_force(raw))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>single <span class="op">=</span> prepare_force_level_data(subjects)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> single[<span class="st">"incident_number"</span>].is_unique</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(raw)<span class="sc">:,}</span><span class="ss"> raw records"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(subjects)<span class="sc">:,}</span><span class="ss"> subject-incident records"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>subjects[<span class="st">'incident_number'</span>]<span class="sc">.</span>nunique()<span class="sc">:,}</span><span class="ss"> unique incidents"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(single)<span class="sc">:,}</span><span class="ss"> eligible single-subject incidents"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Proportion of incidents retained: "</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(single) <span class="op">/</span> subjects[<span class="st">'incident_number'</span>]<span class="sc">.</span>nunique()<span class="sc">:.1%}</span><span class="ss">"</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>single[<span class="st">"race"</span>].value_counts().rename(<span class="st">"n"</span>).to_frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>9,990 raw records
+2,481 subject-incident records
+1,978 unique incidents
+1,623 eligible single-subject incidents
+Proportion of incidents retained: 82.1%</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>758</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>483</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>236</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>68</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>35</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>18</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unknown</th>
+<td>10</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Missing</th>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="temporal-coverage-and-reporting-requirements" class="level3">
+<h3 class="anchored" data-anchor-id="temporal-coverage-and-reporting-requirements">Temporal coverage and reporting requirements</h3>
+<p>According to the <a href="https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force">City of Berkeley’s use-of-force documentation</a>, BPD adopted a revised use-of-force policy in February 2021 that expanded reporting requirements to include lower-level uses of force.</p>
+<p>The beginning of 2021 may therefore not be directly comparable with subsequent years. The 2026 data are also incomplete because the available snapshot ends on December 6.</p>
+<p>We use 2022–2025 as the primary full-calendar-year comparison period, while displaying 2021 and 2026 for additional context. This restriction does not guarantee that reporting practices remained unchanged throughout the primary period.</p>
+<div id="d37a12b8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.375294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.375243Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.381694Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.381358Z&quot;}}" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>complete <span class="op">=</span> single.loc[</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    single[<span class="st">"year"</span>].isin(PRIMARY_YEARS)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>].copy()</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>annual_counts <span class="op">=</span> pd.crosstab(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    single[<span class="st">"year"</span>],</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    single[<span class="st">"occurred_date"</span>].dt.month,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>annual_counts.index.name <span class="op">=</span> <span class="st">"Year"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>annual_counts.columns.name <span class="op">=</span> <span class="st">"Month"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>annual_counts.assign(Total<span class="op">=</span>annual_counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Month</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+<th data-quarto-table-cell-role="th">5</th>
+<th data-quarto-table-cell-role="th">6</th>
+<th data-quarto-table-cell-role="th">7</th>
+<th data-quarto-table-cell-role="th">8</th>
+<th data-quarto-table-cell-role="th">9</th>
+<th data-quarto-table-cell-role="th">10</th>
+<th data-quarto-table-cell-role="th">11</th>
+<th data-quarto-table-cell-role="th">12</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>1</td>
+<td>14</td>
+<td>32</td>
+<td>34</td>
+<td>29</td>
+<td>27</td>
+<td>23</td>
+<td>27</td>
+<td>18</td>
+<td>27</td>
+<td>21</td>
+<td>26</td>
+<td>279</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>32</td>
+<td>21</td>
+<td>30</td>
+<td>21</td>
+<td>27</td>
+<td>33</td>
+<td>23</td>
+<td>18</td>
+<td>30</td>
+<td>32</td>
+<td>20</td>
+<td>32</td>
+<td>319</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>27</td>
+<td>14</td>
+<td>29</td>
+<td>22</td>
+<td>27</td>
+<td>21</td>
+<td>29</td>
+<td>29</td>
+<td>19</td>
+<td>30</td>
+<td>19</td>
+<td>19</td>
+<td>285</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>17</td>
+<td>16</td>
+<td>30</td>
+<td>22</td>
+<td>24</td>
+<td>18</td>
+<td>17</td>
+<td>23</td>
+<td>18</td>
+<td>14</td>
+<td>24</td>
+<td>13</td>
+<td>236</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>15</td>
+<td>20</td>
+<td>15</td>
+<td>34</td>
+<td>20</td>
+<td>20</td>
+<td>17</td>
+<td>25</td>
+<td>16</td>
+<td>23</td>
+<td>14</td>
+<td>8</td>
+<td>227</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>16</td>
+<td>18</td>
+<td>26</td>
+<td>20</td>
+<td>20</td>
+<td>30</td>
+<td>34</td>
+<td>38</td>
+<td>27</td>
+<td>31</td>
+<td>11</td>
+<td>6</td>
+<td>277</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="overall-temporal-changes-in-force-levels" class="level2">
+<h2 class="anchored" data-anchor-id="overall-temporal-changes-in-force-levels">2. Overall temporal changes in force levels</h2>
+<p>Before comparing racial groups, we examine the overall distribution of maximum incident force levels.</p>
+<p>Force levels are ordinal categories. Rather than calculating their arithmetic mean, which would implicitly treat the difference between successive levels as equal, we compare the proportion of incidents associated with each level.</p>
+<div id="dfd027db" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.382828Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.382777Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.391317Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.391024Z&quot;}}" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>annual <span class="op">=</span> summarize_force_levels(single, <span class="st">"year"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>annual.to_csv(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_annual_force_level_distribution.csv"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>annual_shares <span class="op">=</span> annual.pivot(</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">"year"</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">"force_level"</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">"proportion"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>).reindex(index<span class="op">=</span>YEARS, columns<span class="op">=</span>FORCE_LEVELS)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>annual_shares.mul(<span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">force_level</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2021</th>
+<td>58.4</td>
+<td>32.3</td>
+<td>9.0</td>
+<td>0.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>59.2</td>
+<td>33.5</td>
+<td>7.2</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>57.2</td>
+<td>33.3</td>
+<td>9.1</td>
+<td>0.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>56.8</td>
+<td>34.3</td>
+<td>8.9</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>52.9</td>
+<td>31.3</td>
+<td>15.4</td>
+<td>0.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>58.1</td>
+<td>30.3</td>
+<td>11.6</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="45db413d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.392490Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.392445Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.506207Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.505807Z&quot;}}" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="fl">4.8</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>annual_shares.set_axis(YEAR_LABELS).plot.bar(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    stacked<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span>LEVEL_COLORS,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="fl">0.75</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Proportion of incidents"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Annual distribution of maximum recorded force levels"</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>ax.yaxis.set_major_formatter(PercentFormatter(<span class="dv">1</span>))</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>ax.tick_params(axis<span class="op">=</span><span class="st">"x"</span>, rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>ax.legend(</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    [<span class="ss">f"Level </span><span class="sc">{</span>level<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> level <span class="kw">in</span> FORCE_LEVELS],</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    loc<span class="op">=</span><span class="st">"upper center"</span>,</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.17</span>),</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    ncol<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>fig.text(</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.5</span>, <span class="fl">0.01</span>,</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"* 2021: reporting transition; 2026: incomplete year"</span>,</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    ha<span class="op">=</span><span class="st">"center"</span>,</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    fontsize<span class="op">=</span><span class="dv">9</span>,</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">0.05</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>fig.savefig(FIG <span class="op">/</span> <span class="st">"q8_annual_force_level_distribution.png"</span>)</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="08_force_level_by_race_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Level 1 constitutes the largest proportion of recorded incidents in every year. Level 4 is extremely uncommon.</p>
+<p>Within the primary comparison period, the proportion of incidents associated with Level 3 or Level 4 force increases from 7.2% in 2022 to 15.9% in 2025.</p>
+<p>The increase in 2025 motivates an examination of whether this pattern is shared across racial groups or concentrated within particular groups.</p>
+</section>
+<section id="force-level-distributions-by-race-and-year" class="level2">
+<h2 class="anchored" data-anchor-id="force-level-distributions-by-race-and-year">3. Force-level distributions by race and year</h2>
+<p>We calculate the distribution of maximum recorded force levels for every observed race-year combination.</p>
+<p>Black, White and Hispanic subjects constitute the three largest racial categories in the dataset. We focus the annual visual comparisons on these groups because smaller categories have relatively few observations per year.</p>
+<p>The complete race-year table retains the remaining categories.</p>
+<div id="51cc674a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.507351Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.507298Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.513946Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.513588Z&quot;}}" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>race_year <span class="op">=</span> summarize_force_levels(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    single,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"race"</span>, <span class="st">"year"</span>],</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>race_year.to_csv(</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_force_level_by_race_year.csv"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>sample_sizes <span class="op">=</span> (</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    race_year[[<span class="st">"race"</span>, <span class="st">"year"</span>, <span class="st">"n"</span>]]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    .drop_duplicates()</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    .pivot(index<span class="op">=</span><span class="st">"race"</span>, columns<span class="op">=</span><span class="st">"year"</span>, values<span class="op">=</span><span class="st">"n"</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    .reindex(columns<span class="op">=</span>YEARS)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    .fillna(<span class="dv">0</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    .astype(<span class="bu">int</span>)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>sample_sizes.assign(Total<span class="op">=</span>sample_sizes.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">2021</th>
+<th data-quarto-table-cell-role="th">2022</th>
+<th data-quarto-table-cell-role="th">2023</th>
+<th data-quarto-table-cell-role="th">2024</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">2026</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>8</td>
+<td>8</td>
+<td>7</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>2</td>
+<td>7</td>
+<td>2</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>122</td>
+<td>149</td>
+<td>144</td>
+<td>108</td>
+<td>105</td>
+<td>130</td>
+<td>758</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>35</td>
+<td>43</td>
+<td>32</td>
+<td>37</td>
+<td>35</td>
+<td>54</td>
+<td>236</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>5</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Missing</th>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>5</td>
+<td>17</td>
+<td>12</td>
+<td>10</td>
+<td>10</td>
+<td>14</td>
+<td>68</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unknown</th>
+<td>5</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>95</td>
+<td>91</td>
+<td>84</td>
+<td>72</td>
+<td>70</td>
+<td>71</td>
+<td>483</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="832f1448" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.514800Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.514756Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.518000Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.517679Z&quot;}}" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>major <span class="op">=</span> race_year.loc[</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    race_year[<span class="st">"race"</span>].isin(RACES)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>major.pivot(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>[<span class="st">"race"</span>, <span class="st">"year"</span>],</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">"force_level"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">"proportion"</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>).mul(<span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">force_level</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="6" data-quarto-table-cell-role="th" data-valign="top">Black</th>
+<th data-quarto-table-cell-role="th">2021</th>
+<td>51.6</td>
+<td>33.6</td>
+<td>13.9</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>64.4</td>
+<td>30.9</td>
+<td>4.7</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>54.9</td>
+<td>35.4</td>
+<td>9.7</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>56.5</td>
+<td>36.1</td>
+<td>7.4</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>57.1</td>
+<td>28.6</td>
+<td>14.3</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>55.4</td>
+<td>33.8</td>
+<td>10.8</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th rowspan="6" data-quarto-table-cell-role="th" data-valign="top">Hispanic</th>
+<th data-quarto-table-cell-role="th">2021</th>
+<td>51.4</td>
+<td>42.9</td>
+<td>5.7</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>46.5</td>
+<td>41.9</td>
+<td>11.6</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>56.2</td>
+<td>40.6</td>
+<td>3.1</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>59.5</td>
+<td>32.4</td>
+<td>8.1</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>48.6</td>
+<td>34.3</td>
+<td>14.3</td>
+<td>2.9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>57.4</td>
+<td>31.5</td>
+<td>11.1</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th rowspan="6" data-quarto-table-cell-role="th" data-valign="top">White</th>
+<th data-quarto-table-cell-role="th">2021</th>
+<td>67.4</td>
+<td>28.4</td>
+<td>4.2</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2022</th>
+<td>61.5</td>
+<td>28.6</td>
+<td>9.9</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2023</th>
+<td>63.1</td>
+<td>27.4</td>
+<td>9.5</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2024</th>
+<td>59.7</td>
+<td>26.4</td>
+<td>13.9</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2025</th>
+<td>52.9</td>
+<td>28.6</td>
+<td>18.6</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2026</th>
+<td>62.0</td>
+<td>26.8</td>
+<td>11.3</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="e8b74429" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.519325Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.519272Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.669085Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.668722Z&quot;}}" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span>, <span class="dv">3</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    sharey<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, race <span class="kw">in</span> <span class="bu">zip</span>(axes, RACES):</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    distribution <span class="op">=</span> (</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        race_year.loc[race_year[<span class="st">"race"</span>].eq(race)]</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        .pivot(</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            index<span class="op">=</span><span class="st">"year"</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            columns<span class="op">=</span><span class="st">"force_level"</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>            values<span class="op">=</span><span class="st">"proportion"</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        .reindex(index<span class="op">=</span>YEARS, columns<span class="op">=</span>FORCE_LEVELS)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    distribution.set_axis(YEAR_LABELS).plot.bar(</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        stacked<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>LEVEL_COLORS,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        width<span class="op">=</span><span class="fl">0.75</span>,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        legend<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>ax,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>        xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span>race,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">"x"</span>, rotation<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    ax.yaxis.set_major_formatter(PercentFormatter(<span class="dv">1</span>))</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Proportion of incidents"</span>)</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>handles, _ <span class="op">=</span> axes[<span class="dv">0</span>].get_legend_handles_labels()</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>fig.legend(</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    handles,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    [<span class="ss">f"Level </span><span class="sc">{</span>level<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> level <span class="kw">in</span> FORCE_LEVELS],</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    loc<span class="op">=</span><span class="st">"lower center"</span>,</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>    bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">0.055</span>),</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    ncol<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Force-level distributions by race and year"</span>)</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>fig.text(</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.5</span>, <span class="fl">0.015</span>,</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">"* 2021: reporting transition; 2026: incomplete year"</span>,</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>    ha<span class="op">=</span><span class="st">"center"</span>,</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>    fontsize<span class="op">=</span><span class="dv">9</span>,</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">0.13</span>, <span class="dv">1</span>, <span class="fl">0.93</span>))</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>fig.savefig(FIG <span class="op">/</span> <span class="st">"q8_force_level_by_race_year.png"</span>)</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="08_force_level_by_race_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Level 1 remains the most frequently recorded maximum force level across the three largest racial groups and all years.</p>
+<p>Within the primary comparison period, Black subjects exhibit a decline in the proportion of Level 1 incidents from 64.4% in 2022 to 57.1% in 2025. The corresponding proportion for White subjects declines from 61.5% to 52.9%.</p>
+<p>The Hispanic category exhibits greater year-to-year variability, which should be interpreted in light of its smaller annual sample sizes.</p>
+<p>The distributions motivate a more focused examination of higher-level force incidents.</p>
+</section>
+<section id="temporal-trends-in-higher-level-force" class="level2">
+<h2 class="anchored" data-anchor-id="temporal-trends-in-higher-level-force">4. Temporal trends in higher-level force</h2>
+<p>Because Level 4 incidents are extremely rare, we combine Levels 3 and 4 into a higher-level force category for this part of the analysis. The original four-level distributions remain available in the preceding sections.</p>
+<p>We calculate the proportion of incidents associated with higher-level force using the existing <code>rate_with_ci</code> function.</p>
+<p>The 95% Wilson confidence intervals provide an indication of statistical precision under a binomial sampling model with independent observations. Restricting the analysis to single-subject incidents avoids duplicating incident-level outcomes across subjects, but does not establish independence between incidents.</p>
+<p>These intervals do not account for changes in reporting practices, repeated encounters involving the same individuals, or systematic selection into the dataset.</p>
+<div id="25564777" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.670348Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.670284Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.680022Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.679656Z&quot;}}" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>race_rates <span class="op">=</span> rate_with_ci(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    single,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"high_force"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"race"</span>, <span class="st">"year"</span>],</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>).reset_index()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>overall_rates <span class="op">=</span> rate_with_ci(</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    single,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"high_force"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"year"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>).reset_index()</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>overall_rates[<span class="st">"race"</span>] <span class="op">=</span> <span class="st">"Overall"</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>rates <span class="op">=</span> pd.concat(</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    [race_rates, overall_rates],</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    ignore_index<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>rates.to_csv(</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_high_force_by_race_year.csv"</span>,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>rates.loc[</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    rates[<span class="st">"race"</span>].isin(RACES <span class="op">+</span> [<span class="st">"Overall"</span>])</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>].sort_values([<span class="st">"race"</span>, <span class="st">"year"</span>]).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">events</th>
+<th data-quarto-table-cell-role="th">rate</th>
+<th data-quarto-table-cell-role="th">ci_low</th>
+<th data-quarto-table-cell-role="th">ci_high</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>Black</td>
+<td>2021</td>
+<td>122</td>
+<td>18</td>
+<td>0.148</td>
+<td>0.095</td>
+<td>0.221</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Black</td>
+<td>2022</td>
+<td>149</td>
+<td>7</td>
+<td>0.047</td>
+<td>0.023</td>
+<td>0.094</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>Black</td>
+<td>2023</td>
+<td>144</td>
+<td>14</td>
+<td>0.097</td>
+<td>0.059</td>
+<td>0.157</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>Black</td>
+<td>2024</td>
+<td>108</td>
+<td>8</td>
+<td>0.074</td>
+<td>0.038</td>
+<td>0.139</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>Black</td>
+<td>2025</td>
+<td>105</td>
+<td>15</td>
+<td>0.143</td>
+<td>0.089</td>
+<td>0.222</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>Black</td>
+<td>2026</td>
+<td>130</td>
+<td>14</td>
+<td>0.108</td>
+<td>0.065</td>
+<td>0.173</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>Hispanic</td>
+<td>2021</td>
+<td>35</td>
+<td>2</td>
+<td>0.057</td>
+<td>0.016</td>
+<td>0.186</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>Hispanic</td>
+<td>2022</td>
+<td>43</td>
+<td>5</td>
+<td>0.116</td>
+<td>0.051</td>
+<td>0.245</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>Hispanic</td>
+<td>2023</td>
+<td>32</td>
+<td>1</td>
+<td>0.031</td>
+<td>0.006</td>
+<td>0.157</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>Hispanic</td>
+<td>2024</td>
+<td>37</td>
+<td>3</td>
+<td>0.081</td>
+<td>0.028</td>
+<td>0.213</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>Hispanic</td>
+<td>2025</td>
+<td>35</td>
+<td>6</td>
+<td>0.171</td>
+<td>0.081</td>
+<td>0.327</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>Hispanic</td>
+<td>2026</td>
+<td>54</td>
+<td>6</td>
+<td>0.111</td>
+<td>0.052</td>
+<td>0.222</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">49</th>
+<td>Overall</td>
+<td>2021</td>
+<td>279</td>
+<td>26</td>
+<td>0.093</td>
+<td>0.064</td>
+<td>0.133</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">50</th>
+<td>Overall</td>
+<td>2022</td>
+<td>319</td>
+<td>23</td>
+<td>0.072</td>
+<td>0.049</td>
+<td>0.106</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">51</th>
+<td>Overall</td>
+<td>2023</td>
+<td>285</td>
+<td>27</td>
+<td>0.095</td>
+<td>0.066</td>
+<td>0.134</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">52</th>
+<td>Overall</td>
+<td>2024</td>
+<td>236</td>
+<td>21</td>
+<td>0.089</td>
+<td>0.059</td>
+<td>0.132</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">53</th>
+<td>Overall</td>
+<td>2025</td>
+<td>227</td>
+<td>36</td>
+<td>0.159</td>
+<td>0.117</td>
+<td>0.212</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">54</th>
+<td>Overall</td>
+<td>2026</td>
+<td>277</td>
+<td>32</td>
+<td>0.116</td>
+<td>0.083</td>
+<td>0.159</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">43</th>
+<td>White</td>
+<td>2021</td>
+<td>95</td>
+<td>4</td>
+<td>0.042</td>
+<td>0.016</td>
+<td>0.103</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">44</th>
+<td>White</td>
+<td>2022</td>
+<td>91</td>
+<td>9</td>
+<td>0.099</td>
+<td>0.053</td>
+<td>0.177</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">45</th>
+<td>White</td>
+<td>2023</td>
+<td>84</td>
+<td>8</td>
+<td>0.095</td>
+<td>0.049</td>
+<td>0.177</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">46</th>
+<td>White</td>
+<td>2024</td>
+<td>72</td>
+<td>10</td>
+<td>0.139</td>
+<td>0.077</td>
+<td>0.237</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">47</th>
+<td>White</td>
+<td>2025</td>
+<td>70</td>
+<td>13</td>
+<td>0.186</td>
+<td>0.112</td>
+<td>0.292</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">48</th>
+<td>White</td>
+<td>2026</td>
+<td>71</td>
+<td>8</td>
+<td>0.113</td>
+<td>0.058</td>
+<td>0.207</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="1e84a279" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.681036Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.680990Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.853356Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.852995Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span>, <span class="dv">2</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    figsize<span class="op">=</span>(<span class="fl">10.5</span>, <span class="fl">7.5</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    sharex<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    sharey<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, race <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, RACES <span class="op">+</span> [<span class="st">"Overall"</span>]):</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    group <span class="op">=</span> (</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        rates.loc[rates[<span class="st">"race"</span>].eq(race)]</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        .sort_values(<span class="st">"year"</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    primary_group <span class="op">=</span> group.loc[</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        group[<span class="st">"year"</span>].isin(PRIMARY_YEARS)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    ax.axvspan(<span class="fl">2020.5</span>, <span class="fl">2021.5</span>, color<span class="op">=</span><span class="st">"gray"</span>, alpha<span class="op">=</span><span class="fl">0.12</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    ax.axvspan(<span class="fl">2025.5</span>, <span class="fl">2026.5</span>, color<span class="op">=</span><span class="st">"gray"</span>, alpha<span class="op">=</span><span class="fl">0.12</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    ax.plot(</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        group[<span class="st">"year"</span>],</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        group[<span class="st">"rate"</span>],</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>RACE_COLORS[race],</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>        linestyle<span class="op">=</span><span class="st">"--"</span>,</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.5</span>,</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    ax.plot(</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>        primary_group[<span class="st">"year"</span>],</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>        primary_group[<span class="st">"rate"</span>],</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>RACE_COLORS[race],</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="fl">1.8</span>,</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>    ax.errorbar(</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>        group[<span class="st">"year"</span>],</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>        group[<span class="st">"rate"</span>],</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>        yerr<span class="op">=</span>np.vstack([</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>            group[<span class="st">"rate"</span>] <span class="op">-</span> group[<span class="st">"ci_low"</span>],</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>            group[<span class="st">"ci_high"</span>] <span class="op">-</span> group[<span class="st">"rate"</span>],</span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>        ]),</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>        fmt<span class="op">=</span><span class="st">"o"</span>,</span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>RACE_COLORS[race],</span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>        capsize<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>        markersize<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(</span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span>race,</span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>        xticks<span class="op">=</span>YEARS,</span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>        xlim<span class="op">=</span>(<span class="fl">2020.5</span>, <span class="fl">2026.5</span>),</span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>        ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">0.40</span>),</span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>    ax.yaxis.set_major_formatter(PercentFormatter(<span class="dv">1</span>))</span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">"y"</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>fig.supxlabel(<span class="st">"Year"</span>, y<span class="op">=</span><span class="fl">0.045</span>)</span>
+<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>fig.supylabel(<span class="st">"Proportion involving Level 3 or 4 force"</span>)</span>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>fig.suptitle(<span class="st">"Higher-level force trends with 95% Wilson confidence intervals"</span>)</span>
+<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>fig.text(</span>
+<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.5</span>, <span class="fl">0.012</span>,</span>
+<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Shaded years indicate the 2021 reporting transition and incomplete 2026 data."</span>,</span>
+<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a>    ha<span class="op">=</span><span class="st">"center"</span>,</span>
+<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a>    fontsize<span class="op">=</span><span class="dv">9</span>,</span>
+<span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="dv">1</span>, <span class="fl">0.95</span>))</span>
+<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a>fig.savefig(FIG <span class="op">/</span> <span class="st">"q8_high_force_trends.png"</span>)</span>
+<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="08_force_level_by_race_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="664e1c93" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.854859Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.854782Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.859280Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.859003Z&quot;}}" data-execution_count="11">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>endpoint_rates <span class="op">=</span> (</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    rates.loc[</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        rates[<span class="st">"race"</span>].isin(RACES <span class="op">+</span> [<span class="st">"Overall"</span>])</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">&amp;</span> rates[<span class="st">"year"</span>].isin([<span class="dv">2022</span>, <span class="dv">2025</span>])</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    .pivot(</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        index<span class="op">=</span><span class="st">"race"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span><span class="st">"year"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        values<span class="op">=</span><span class="st">"rate"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    .reindex(RACES <span class="op">+</span> [<span class="st">"Overall"</span>])</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>endpoint_changes <span class="op">=</span> endpoint_rates.rename(</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="dv">2022</span>: <span class="st">"rate_2022"</span>, <span class="dv">2025</span>: <span class="st">"rate_2025"</span>}</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>endpoint_changes[<span class="st">"change_pp"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    endpoint_changes[<span class="st">"rate_2025"</span>]</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span> endpoint_changes[<span class="st">"rate_2022"</span>]</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>endpoint_changes.to_csv(</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_high_force_changes.csv"</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>endpoint_changes.assign(</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    rate_2022<span class="op">=</span><span class="dv">100</span> <span class="op">*</span> endpoint_changes[<span class="st">"rate_2022"</span>],</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    rate_2025<span class="op">=</span><span class="dv">100</span> <span class="op">*</span> endpoint_changes[<span class="st">"rate_2025"</span>],</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">rate_2022</th>
+<th data-quarto-table-cell-role="th">rate_2025</th>
+<th data-quarto-table-cell-role="th">change_pp</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>4.7</td>
+<td>14.3</td>
+<td>9.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>9.9</td>
+<td>18.6</td>
+<td>8.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>11.6</td>
+<td>17.1</td>
+<td>5.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>7.2</td>
+<td>15.9</td>
+<td>8.6</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>All three major racial categories exhibit their highest observed higher-level force proportions within the primary comparison period in 2025.</p>
+<p>Between 2022 and 2025, these proportions increase from 4.7% to 14.3% for Black subjects, 9.9% to 18.6% for White subjects, and 11.6% to 17.1% for Hispanic subjects.</p>
+<p>This suggests that the overall increase in higher-level force is not confined to a single racial group. However, the annual patterns are not uniformly increasing, and the relative ordering of racial groups changes across years.</p>
+<p>The confidence intervals are particularly wide for Hispanic subjects because relatively few higher-level force incidents are observed in each year. We should therefore be cautious about interpreting differences between groups or years as evidence of systematic differences in treatment.</p>
+<p>The endpoint comparisons are descriptive; they do not establish statistically significant changes or differences in trends.</p>
+</section>
+<section id="pooled-force-level-distributions-across-racial-groups" class="level2">
+<h2 class="anchored" data-anchor-id="pooled-force-level-distributions-across-racial-groups">5. Pooled force-level distributions across racial groups</h2>
+<p>Annual comparisons are particularly unstable for racial categories with small sample sizes. To provide additional context, we pool incidents from 2022 through 2025 and summarize the force-level distributions for all observed racial categories.</p>
+<p>This increases the available sample sizes without combining distinct racial categories, although it no longer captures within-period temporal changes.</p>
+<div id="82bd2389" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.860433Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.860373Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.865099Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.864733Z&quot;}}" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pooled <span class="op">=</span> summarize_force_levels(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    complete,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"race"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>pooled.to_csv(</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_pooled_force_levels_by_race.csv"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>pooled_counts <span class="op">=</span> pooled.pivot(</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="st">"race"</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">"force_level"</span>,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">"count"</span>,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>pooled_counts.assign(</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    Total<span class="op">=</span>pooled_counts.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">force_level</th>
+<th data-quarto-table-cell-role="th">1</th>
+<th data-quarto-table-cell-role="th">2</th>
+<th data-quarto-table-cell-role="th">3</th>
+<th data-quarto-table-cell-role="th">4</th>
+<th data-quarto-table-cell-role="th">Total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>9</td>
+<td>11</td>
+<td>1</td>
+<td>1</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>8</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>296</td>
+<td>166</td>
+<td>44</td>
+<td>0</td>
+<td>506</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>77</td>
+<td>55</td>
+<td>14</td>
+<td>1</td>
+<td>147</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Missing</th>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>24</td>
+<td>23</td>
+<td>2</td>
+<td>0</td>
+<td>49</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unknown</th>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>189</td>
+<td>88</td>
+<td>40</td>
+<td>0</td>
+<td>317</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="a5b838a2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.865931Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.865889Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.869332Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.868892Z&quot;}}" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pooled_rates <span class="op">=</span> rate_with_ci(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    complete,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"high_force"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"race"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>pooled_rates.to_csv(</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_pooled_high_force_by_race.csv"</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>pooled_rates.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+<th data-quarto-table-cell-role="th">events</th>
+<th data-quarto-table-cell-role="th">rate</th>
+<th data-quarto-table-cell-role="th">ci_low</th>
+<th data-quarto-table-cell-role="th">ci_high</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Asian</th>
+<td>22</td>
+<td>2</td>
+<td>0.091</td>
+<td>0.025</td>
+<td>0.278</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bi-Racial</th>
+<td>15</td>
+<td>2</td>
+<td>0.133</td>
+<td>0.037</td>
+<td>0.379</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Black</th>
+<td>506</td>
+<td>44</td>
+<td>0.087</td>
+<td>0.065</td>
+<td>0.115</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>147</td>
+<td>15</td>
+<td>0.102</td>
+<td>0.063</td>
+<td>0.162</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Indian</th>
+<td>4</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.490</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Missing</th>
+<td>1</td>
+<td>1</td>
+<td>1.000</td>
+<td>0.207</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Native American</th>
+<td>3</td>
+<td>1</td>
+<td>0.333</td>
+<td>0.061</td>
+<td>0.792</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Other</th>
+<td>49</td>
+<td>2</td>
+<td>0.041</td>
+<td>0.011</td>
+<td>0.137</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Unknown</th>
+<td>3</td>
+<td>0</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>0.561</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>317</td>
+<td>40</td>
+<td>0.126</td>
+<td>0.094</td>
+<td>0.167</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Across the four primary comparison years, higher-level force accounts for 8.7% of eligible incidents involving Black subjects, 10.2% involving Hispanic subjects and 12.6% involving White subjects.</p>
+<p>Some racial categories have fewer than 25 observations even after pooling four years of data. Their estimated proportions are correspondingly imprecise.</p>
+<p>For example, the Native American category contains only three eligible incidents during this period, one of which involves higher-level force. Its relatively large observed proportion should not be interpreted as reliable evidence of a higher underlying rate.</p>
+<p>These comparisons describe the severity distribution among recorded use-of-force incidents. They cannot establish racial differences in the probability of experiencing force, since the analysis does not account for the number or characteristics of police encounters that did not involve force.</p>
+</section>
+<section id="sensitivity-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-analysis">6. Sensitivity analysis</h2>
+<p>We examine whether the temporal patterns identified in the primary analysis persist under alternative observation criteria, time windows and definitions of force severity.</p>
+<p>We consider five alternative specifications:</p>
+<ol type="1">
+<li><strong>All subject records:</strong> Include all eligible subject-incident records, including those from multi-subject incidents and those without identified subjects.</li>
+<li><strong>Berkeley only:</strong> Restrict the primary sample to incidents occurring within Berkeley.</li>
+<li><strong>Arrested or suspect:</strong> Restrict the primary sample to subjects classified as arrested or suspects.</li>
+<li><strong>January-October:</strong> Restrict each year to the same ten-month observation period to examine the influence of incomplete 2026 data.</li>
+<li><strong>Levels 2-4:</strong> Use a broader definition of force severity, including incidents with a maximum recorded force level of at least 2.</li>
+</ol>
+<p>For the first specification, the maximum incident force level is associated with each subject in the incident. This does not establish which force actions were directed toward each subject, and incidents with multiple subjects receive greater representation.</p>
+<p>Because these sensitivity analyses are intended as descriptive comparisons, we report proportions without confidence intervals. In particular, ordinary binomial confidence intervals would not account for dependence between subjects within the same incident.</p>
+<div id="5540b47d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.870931Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.870876Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.875992Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.875639Z&quot;}}" data-execution_count="14">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>all_subjects <span class="op">=</span> prepare_force_level_data(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    subjects,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    single_subject_only<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>berkeley_only <span class="op">=</span> single.loc[</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    single[<span class="st">"city"</span>].eq(<span class="st">"Berkeley"</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">&amp;</span> <span class="op">~</span>single[<span class="st">"nonberkeley_address"</span>]</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>suspects <span class="op">=</span> single.loc[</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    single[<span class="st">"subject_role"</span>].isin([<span class="st">"Arrested"</span>, <span class="st">"Suspect"</span>])</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>common_months <span class="op">=</span> single.loc[</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    single[<span class="st">"occurred_date"</span>].dt.month.le(<span class="dv">10</span>)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>alternative_threshold <span class="op">=</span> single.assign(</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    high_force<span class="op">=</span>single[<span class="st">"incident_max_force_level"</span>].ge(<span class="dv">2</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> {</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Primary"</span>: single,</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"All subject records"</span>: all_subjects,</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Berkeley only"</span>: berkeley_only,</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Arrested or suspect"</span>: suspects,</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"January-October"</span>: common_months,</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Levels 2-4"</span>: alternative_threshold,</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>sample_sizes <span class="op">=</span> pd.Series(</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>    {name: <span class="bu">len</span>(data) <span class="cf">for</span> name, data <span class="kw">in</span> scenarios.items()},</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"n"</span>,</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>sample_sizes.to_frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Primary</th>
+<td>1623</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All subject records</th>
+<td>2481</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Berkeley only</th>
+<td>1483</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Arrested or suspect</th>
+<td>1352</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">January-October</th>
+<td>1410</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Levels 2-4</th>
+<td>1623</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="4cf878f6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.876925Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.876869Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.889204Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.888781Z&quot;}}" data-execution_count="15">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>robustness_tables <span class="op">=</span> []</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, data <span class="kw">in</span> scenarios.items():</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    racial <span class="op">=</span> (</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        data.groupby([<span class="st">"race"</span>, <span class="st">"year"</span>])[<span class="st">"high_force"</span>]</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        .agg(n<span class="op">=</span><span class="st">"size"</span>, events<span class="op">=</span><span class="st">"sum"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        .reset_index()</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    overall <span class="op">=</span> (</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        data.groupby(<span class="st">"year"</span>)[<span class="st">"high_force"</span>]</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>        .agg(n<span class="op">=</span><span class="st">"size"</span>, events<span class="op">=</span><span class="st">"sum"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>        .reset_index()</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        .assign(race<span class="op">=</span><span class="st">"Overall"</span>)</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> racial[<span class="st">"n"</span>].<span class="bu">sum</span>() <span class="op">==</span> <span class="bu">len</span>(data)</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> overall[<span class="st">"n"</span>].<span class="bu">sum</span>() <span class="op">==</span> <span class="bu">len</span>(data)</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    summary <span class="op">=</span> pd.concat(</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>        [racial, overall],</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>        ignore_index<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>    summary[<span class="st">"rate"</span>] <span class="op">=</span> summary[<span class="st">"events"</span>] <span class="op">/</span> summary[<span class="st">"n"</span>]</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    summary[<span class="st">"scenario"</span>] <span class="op">=</span> name</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    summary[<span class="st">"minimum_force_level"</span>] <span class="op">=</span> (</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2</span> <span class="cf">if</span> name <span class="op">==</span> <span class="st">"Levels 2-4"</span> <span class="cf">else</span> <span class="dv">3</span></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>    robustness_tables.append(summary)</span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>robustness <span class="op">=</span> pd.concat(</span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>    robustness_tables,</span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>    ignore_index<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>robustness.to_csv(</span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_robustness.csv"</span>,</span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>comparison_races <span class="op">=</span> RACES <span class="op">+</span> [<span class="st">"Overall"</span>]</span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> robustness.loc[</span>
+<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a>    robustness[<span class="st">"race"</span>].isin(comparison_races)</span>
+<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a>].pivot(</span>
+<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>[<span class="st">"scenario"</span>, <span class="st">"race"</span>],</span>
+<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span><span class="st">"year"</span>,</span>
+<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>    values<span class="op">=</span><span class="st">"rate"</span>,</span>
+<span id="cb16-51"><a href="#cb16-51" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-52"><a href="#cb16-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-53"><a href="#cb16-53" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> comparison.reindex(</span>
+<span id="cb16-54"><a href="#cb16-54" aria-hidden="true" tabindex="-1"></a>    pd.MultiIndex.from_product(</span>
+<span id="cb16-55"><a href="#cb16-55" aria-hidden="true" tabindex="-1"></a>        [scenarios.keys(), comparison_races],</span>
+<span id="cb16-56"><a href="#cb16-56" aria-hidden="true" tabindex="-1"></a>        names<span class="op">=</span>[<span class="st">"scenario"</span>, <span class="st">"race"</span>],</span>
+<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-60"><a href="#cb16-60" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> comparison[YEARS].notna().<span class="bu">all</span>().<span class="bu">all</span>()</span>
+<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a>comparison.mul(<span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th">2021</th>
+<th data-quarto-table-cell-role="th">2022</th>
+<th data-quarto-table-cell-role="th">2023</th>
+<th data-quarto-table-cell-role="th">2024</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">2026</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">Primary</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<td>14.8</td>
+<td>4.7</td>
+<td>9.7</td>
+<td>7.4</td>
+<td>14.3</td>
+<td>10.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>4.2</td>
+<td>9.9</td>
+<td>9.5</td>
+<td>13.9</td>
+<td>18.6</td>
+<td>11.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>5.7</td>
+<td>11.6</td>
+<td>3.1</td>
+<td>8.1</td>
+<td>17.1</td>
+<td>11.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>9.3</td>
+<td>7.2</td>
+<td>9.5</td>
+<td>8.9</td>
+<td>15.9</td>
+<td>11.6</td>
+</tr>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">All subject records</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<td>11.8</td>
+<td>5.4</td>
+<td>10.1</td>
+<td>6.1</td>
+<td>13.2</td>
+<td>14.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>5.9</td>
+<td>12.8</td>
+<td>11.2</td>
+<td>15.2</td>
+<td>22.7</td>
+<td>22.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>2.5</td>
+<td>10.0</td>
+<td>9.2</td>
+<td>11.5</td>
+<td>20.0</td>
+<td>15.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>7.8</td>
+<td>7.9</td>
+<td>10.8</td>
+<td>10.5</td>
+<td>17.3</td>
+<td>17.7</td>
+</tr>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">Berkeley only</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<td>14.5</td>
+<td>5.2</td>
+<td>11.3</td>
+<td>7.9</td>
+<td>14.4</td>
+<td>11.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>4.4</td>
+<td>10.1</td>
+<td>8.6</td>
+<td>14.5</td>
+<td>18.8</td>
+<td>12.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>5.9</td>
+<td>13.5</td>
+<td>3.7</td>
+<td>8.6</td>
+<td>16.1</td>
+<td>11.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>9.2</td>
+<td>7.8</td>
+<td>10.2</td>
+<td>9.4</td>
+<td>15.8</td>
+<td>12.2</td>
+</tr>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">Arrested or suspect</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<td>15.5</td>
+<td>5.4</td>
+<td>11.2</td>
+<td>9.3</td>
+<td>16.3</td>
+<td>11.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>4.1</td>
+<td>11.4</td>
+<td>11.3</td>
+<td>14.8</td>
+<td>18.3</td>
+<td>11.7</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>6.9</td>
+<td>11.1</td>
+<td>3.8</td>
+<td>9.7</td>
+<td>16.1</td>
+<td>11.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>9.9</td>
+<td>8.0</td>
+<td>10.9</td>
+<td>10.5</td>
+<td>16.5</td>
+<td>11.7</td>
+</tr>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">January-October</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<td>14.9</td>
+<td>5.5</td>
+<td>9.8</td>
+<td>8.0</td>
+<td>14.4</td>
+<td>10.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>2.6</td>
+<td>12.0</td>
+<td>9.3</td>
+<td>15.9</td>
+<td>17.2</td>
+<td>10.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>6.9</td>
+<td>8.6</td>
+<td>3.4</td>
+<td>9.4</td>
+<td>19.4</td>
+<td>12.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>8.6</td>
+<td>7.9</td>
+<td>8.9</td>
+<td>10.1</td>
+<td>16.1</td>
+<td>11.5</td>
+</tr>
+<tr class="odd">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">Levels 2-4</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<td>48.4</td>
+<td>35.6</td>
+<td>45.1</td>
+<td>43.5</td>
+<td>42.9</td>
+<td>44.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">White</th>
+<td>32.6</td>
+<td>38.5</td>
+<td>36.9</td>
+<td>40.3</td>
+<td>47.1</td>
+<td>38.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<td>48.6</td>
+<td>53.5</td>
+<td>43.8</td>
+<td>40.5</td>
+<td>51.4</td>
+<td>42.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Overall</th>
+<td>41.6</td>
+<td>40.8</td>
+<td>42.8</td>
+<td>43.2</td>
+<td>47.1</td>
+<td>41.9</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="changes-across-the-primary-comparison-period" class="level3">
+<h3 class="anchored" data-anchor-id="changes-across-the-primary-comparison-period">Changes across the primary comparison period</h3>
+<p>We first compare the percentage-point changes between 2022 and 2025 under each specification. We also calculate the changes between 2025 and 2026 to examine the apparent decline in the most recent year.</p>
+<div id="89c77112" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.890141Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.890091Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.893692Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.893339Z&quot;}}" data-execution_count="16">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>changes <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"change_2022_2025_pp"</span>: <span class="dv">100</span> <span class="op">*</span> (</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        comparison[<span class="dv">2025</span>] <span class="op">-</span> comparison[<span class="dv">2022</span>]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"change_2025_2026_pp"</span>: <span class="dv">100</span> <span class="op">*</span> (</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        comparison[<span class="dv">2026</span>] <span class="op">-</span> comparison[<span class="dv">2025</span>]</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>changes.to_csv(</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    PROC <span class="op">/</span> <span class="st">"q8_robustness_changes.csv"</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>changes[<span class="st">"change_2022_2025_pp"</span>].unstack(<span class="st">"race"</span>).reindex(</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>scenarios.keys(),</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>comparison_races,</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<th data-quarto-table-cell-role="th">White</th>
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<th data-quarto-table-cell-role="th">Overall</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Primary</th>
+<td>9.6</td>
+<td>8.7</td>
+<td>5.5</td>
+<td>8.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All subject records</th>
+<td>7.8</td>
+<td>9.9</td>
+<td>10.0</td>
+<td>9.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Berkeley only</th>
+<td>9.2</td>
+<td>8.6</td>
+<td>2.6</td>
+<td>8.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Arrested or suspect</th>
+<td>10.9</td>
+<td>6.9</td>
+<td>5.0</td>
+<td>8.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">January-October</th>
+<td>9.0</td>
+<td>5.2</td>
+<td>10.8</td>
+<td>8.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Levels 2-4</th>
+<td>7.3</td>
+<td>8.7</td>
+<td>-2.1</td>
+<td>6.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The increase in the proportion of Level 3-4 force between 2022 and 2025 persists across all four alternative sample specifications for Black, White and Hispanic subjects.</p>
+<p>The overall increase ranges from 8.0 to 9.3 percentage points across the specifications using the Level 3-4 threshold.</p>
+<p>The broader Level 2-4 threshold produces increases for Black and White subjects but a decrease of 2.1 percentage points for Hispanic subjects. Consequently, the increase observed across all three groups applies specifically to higher-level force and does not necessarily extend to every definition of severity.</p>
+<p>These results suggest that the direction of the higher-level force increase is relatively robust, although its magnitude depends on the observations included in the analysis.</p>
+</section>
+<section id="comparison-with-2026" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-with-2026">Comparison with 2026</h3>
+<p>The 2026 data are incomplete, so we examine whether the apparent decline in higher-level force persists when comparing equivalent observation windows and alternative samples.</p>
+<div id="b39296d7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.894842Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.894797Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:29.897409Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:29.897091Z&quot;}}" data-execution_count="17">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>changes[<span class="st">"change_2025_2026_pp"</span>].unstack(<span class="st">"race"</span>).reindex(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>scenarios.keys(),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>comparison_races,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">race</th>
+<th data-quarto-table-cell-role="th">Black</th>
+<th data-quarto-table-cell-role="th">White</th>
+<th data-quarto-table-cell-role="th">Hispanic</th>
+<th data-quarto-table-cell-role="th">Overall</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">scenario</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Primary</th>
+<td>-3.5</td>
+<td>-7.3</td>
+<td>-6.0</td>
+<td>-4.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">All subject records</th>
+<td>1.2</td>
+<td>-0.3</td>
+<td>-4.9</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Berkeley only</th>
+<td>-3.1</td>
+<td>-6.6</td>
+<td>-4.4</td>
+<td>-3.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Arrested or suspect</th>
+<td>-5.2</td>
+<td>-6.7</td>
+<td>-4.8</td>
+<td>-4.8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">January-October</th>
+<td>-3.7</td>
+<td>-6.9</td>
+<td>-7.4</td>
+<td>-4.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Levels 2-4</th>
+<td>1.8</td>
+<td>-9.1</td>
+<td>-8.8</td>
+<td>-5.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="5b38c6d5" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-10T23:48:29.898391Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-10T23:48:29.898320Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-10T23:48:30.003256Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-10T23:48:30.002852Z&quot;}}" data-execution_count="18">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare sample specifications using the same Level 3-4 outcome.</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>plot_scenarios <span class="op">=</span> [</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    name <span class="cf">for</span> name <span class="kw">in</span> scenarios</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> name <span class="op">!=</span> <span class="st">"Levels 2-4"</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span>, <span class="dv">2</span>,</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">5</span>),</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    sharey<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>positions <span class="op">=</span> np.arange(<span class="bu">len</span>(plot_scenarios))</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>offsets <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">0.24</span>, <span class="fl">0.24</span>, <span class="bu">len</span>(comparison_races))</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, column, title <span class="kw">in</span> <span class="bu">zip</span>(</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    axes,</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"change_2022_2025_pp"</span>, <span class="st">"change_2025_2026_pp"</span>],</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"2022 to 2025"</span>, <span class="st">"2025 to 2026"</span>],</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> changes[column].unstack(<span class="st">"race"</span>).reindex(</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>        index<span class="op">=</span>plot_scenarios,</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span>comparison_races,</span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> race, offset <span class="kw">in</span> <span class="bu">zip</span>(comparison_races, offsets):</span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>        ax.scatter(</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>            table[race],</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a>            positions <span class="op">+</span> offset,</span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>            color<span class="op">=</span>RACE_COLORS[race],</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>            marker<span class="op">=</span><span class="st">"D"</span> <span class="cf">if</span> race <span class="op">==</span> <span class="st">"Overall"</span> <span class="cf">else</span> <span class="st">"o"</span>,</span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>            s<span class="op">=</span><span class="dv">38</span>,</span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span>race,</span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a>    ax.axvline(</span>
+<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a>        <span class="dv">0</span>,</span>
+<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span><span class="st">"black"</span>,</span>
+<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a>        linestyle<span class="op">=</span><span class="st">"--"</span>,</span>
+<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a>        linewidth<span class="op">=</span><span class="fl">0.8</span>,</span>
+<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(</span>
+<span id="cb19-44"><a href="#cb19-44" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span>title,</span>
+<span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a>        xlabel<span class="op">=</span><span class="st">"Percentage-point change"</span>,</span>
+<span id="cb19-46"><a href="#cb19-46" aria-hidden="true" tabindex="-1"></a>        xlim<span class="op">=</span>(<span class="op">-</span><span class="dv">12</span>, <span class="dv">12</span>),</span>
+<span id="cb19-47"><a href="#cb19-47" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb19-48"><a href="#cb19-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-49"><a href="#cb19-49" aria-hidden="true" tabindex="-1"></a>    ax.grid(axis<span class="op">=</span><span class="st">"x"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-51"><a href="#cb19-51" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_yticks(positions)</span>
+<span id="cb19-52"><a href="#cb19-52" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_yticklabels(plot_scenarios)</span>
+<span id="cb19-53"><a href="#cb19-53" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].invert_yaxis()</span>
+<span id="cb19-54"><a href="#cb19-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-55"><a href="#cb19-55" aria-hidden="true" tabindex="-1"></a>handles, labels <span class="op">=</span> axes[<span class="dv">0</span>].get_legend_handles_labels()</span>
+<span id="cb19-56"><a href="#cb19-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-57"><a href="#cb19-57" aria-hidden="true" tabindex="-1"></a>fig.legend(</span>
+<span id="cb19-58"><a href="#cb19-58" aria-hidden="true" tabindex="-1"></a>    handles,</span>
+<span id="cb19-59"><a href="#cb19-59" aria-hidden="true" tabindex="-1"></a>    labels,</span>
+<span id="cb19-60"><a href="#cb19-60" aria-hidden="true" tabindex="-1"></a>    loc<span class="op">=</span><span class="st">"lower center"</span>,</span>
+<span id="cb19-61"><a href="#cb19-61" aria-hidden="true" tabindex="-1"></a>    ncol<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb19-62"><a href="#cb19-62" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-63"><a href="#cb19-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-64"><a href="#cb19-64" aria-hidden="true" tabindex="-1"></a>fig.suptitle(</span>
+<span id="cb19-65"><a href="#cb19-65" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Sensitivity of changes in higher-level force proportions"</span></span>
+<span id="cb19-66"><a href="#cb19-66" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-67"><a href="#cb19-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-68"><a href="#cb19-68" aria-hidden="true" tabindex="-1"></a>fig.tight_layout(rect<span class="op">=</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="dv">1</span>, <span class="fl">0.94</span>))</span>
+<span id="cb19-69"><a href="#cb19-69" aria-hidden="true" tabindex="-1"></a>fig.savefig(FIG <span class="op">/</span> <span class="st">"q8_robustness.png"</span>)</span>
+<span id="cb19-70"><a href="#cb19-70" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="08_force_level_by_race_files/figure-html/cell-19-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The overall proportion of Level 3-4 force declines from 15.9% in 2025 to 11.6% in 2026 under the primary specification.</p>
+<p>Restricting both years to January through October produces a similar decline of 4.6 percentage points, suggesting that unequal observation windows alone do not explain the difference.</p>
+<p>However, including all subject-incident records produces a slight increase of 0.5 percentage points rather than a decline. Under this specification, the proportion increases for Black subjects, remains approximately unchanged for White subjects, and decreases for Hispanic subjects.</p>
+<p>The apparent decline in 2026 is therefore less robust than the increase observed between 2022 and 2025. The difference between the single-subject and all-subject specifications highlights the importance of the observation unit and the limitations of attributing incident-level force to individual subjects.</p>
+<p>Because 2026 is incomplete and may also be affected by reporting delays, we treat these comparisons as preliminary.</p>
+</section>
+</section>
+<section id="summary-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="summary-and-limitations">7. Summary and limitations</h2>
+<p>The distribution of maximum recorded incident force levels changes over time across racial groups. Within the primary comparison period of 2022-2025, the proportion of incidents involving Level 3-4 force increases from 7.2% to 15.9% overall.</p>
+<p>Black, White and Hispanic subjects all exhibit their highest observed higher-level force proportions within this period in 2025. The increase persists under alternative geographic restrictions, subject inclusion criteria and equivalent observation windows.</p>
+<p>The results suggest a broad increase in the proportion of higher-level force incidents rather than an increase concentrated within one racial group. However, the relative ordering of racial groups changes across years, and the available observations do not establish whether the underlying temporal trends differ systematically between groups.</p>
+<p>Several limitations remain:</p>
+<ul>
+<li><strong>Force attribution:</strong> Force actions cannot reliably be attributed to individual subjects in multi-subject incidents. The primary analysis restricts attention to identified single-subject incidents, which may not be representative of all use-of-force encounters.</li>
+<li><strong>Reporting practices:</strong> Changes in reporting requirements and implementation may affect the observed force-level distributions. The primary comparison excludes the 2021 reporting transition but cannot rule out other changes in reporting practices.</li>
+<li><strong>Incomplete observation period:</strong> The 2026 data do not cover the full calendar year. Comparisons involving 2026 remain preliminary even when equivalent months are examined.</li>
+<li><strong>Sample sizes:</strong> Annual observations are limited for some racial categories, and higher-level force incidents are relatively uncommon. Confidence intervals reflect binomial sampling uncertainty under independence assumptions but do not account for systematic reporting or selection effects.</li>
+<li><strong>Encounter characteristics:</strong> The analysis does not adjust for differences in the circumstances, locations or types of encounters across racial groups and years.</li>
+<li><strong>Selection:</strong> The analysis describes force severity conditional on a recorded use-of-force incident. It cannot establish racial differences in the probability of experiencing force or whether race influences officers’ decisions.</li>
+</ul>
+<p>Overall, the increase in higher-level force proportions between 2022 and 2025 is relatively robust to our alternative analytical specifications. In contrast, the apparent decline in 2026 is sensitive to the inclusion of multi-subject incidents and warrants further investigation as more complete data become available.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/UCB-stat159-f26\.github\.io\/final-project-team-23\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

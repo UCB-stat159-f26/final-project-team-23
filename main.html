@@ -169,6 +169,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="./notebooks/06_unsafe_speed_or_turn.html">
  <span class="dropdown-text">Which intersections have the most unsafe speed / unsafe turn collisions?</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/07_force_influences_by_beat.html">
+ <span class="dropdown-text">How do reported altered states vary across Berkeley police beats?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/08_force_level_by_race.html">
+ <span class="dropdown-text">How have reported use-of-force levels changed over time across racial groups?</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -206,11 +214,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#suspected-impairment-and-type-of-stop-alyssa" id="toc-suspected-impairment-and-type-of-stop-alyssa" class="nav-link" data-scroll-target="#suspected-impairment-and-type-of-stop-alyssa">Suspected impairment and type of stop (Alyssa)</a></li>
   <li><a href="#collision-frequency-history-cj" id="toc-collision-frequency-history-cj" class="nav-link" data-scroll-target="#collision-frequency-history-cj">Collision frequency history (CJ)</a></li>
   <li><a href="#which-intersections-have-the-most-unsafe-speed-turn-collisions-cj" id="toc-which-intersections-have-the-most-unsafe-speed-turn-collisions-cj" class="nav-link" data-scroll-target="#which-intersections-have-the-most-unsafe-speed-turn-collisions-cj">Which intersections have the most unsafe speed / turn collisions? (CJ)</a></li>
+  <li><a href="#reported-altered-states-across-police-beats-jeffrey" id="toc-reported-altered-states-across-police-beats-jeffrey" class="nav-link" data-scroll-target="#reported-altered-states-across-police-beats-jeffrey">Reported altered states across police beats (Jeffrey)</a></li>
+  <li><a href="#force-levels-by-race-over-time-jeffrey" id="toc-force-levels-by-race-over-time-jeffrey" class="nav-link" data-scroll-target="#force-levels-by-race-over-time-jeffrey">Force levels by race over time (Jeffrey)</a></li>
   <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a>
   <ul class="collapse">
   <li><a href="#traffic-stops-collisions-and-calls-for-service-edward" id="toc-traffic-stops-collisions-and-calls-for-service-edward" class="nav-link" data-scroll-target="#traffic-stops-collisions-and-calls-for-service-edward">Traffic stops, collisions, and calls for service (Edward)</a></li>
   <li><a href="#force-arrests-and-suspected-impairment-alyssa" id="toc-force-arrests-and-suspected-impairment-alyssa" class="nav-link" data-scroll-target="#force-arrests-and-suspected-impairment-alyssa">Force, arrests, and suspected impairment (Alyssa)</a></li>
   <li><a href="#collision-frequency-history-and-intersections-with-unsafe-speedsturns-cj" id="toc-collision-frequency-history-and-intersections-with-unsafe-speedsturns-cj" class="nav-link" data-scroll-target="#collision-frequency-history-and-intersections-with-unsafe-speedsturns-cj">Collision frequency history and intersections with unsafe speeds/turns (CJ)</a></li>
+  <li><a href="#geographic-and-temporal-patterns-in-use-of-force-jeffrey" id="toc-geographic-and-temporal-patterns-in-use-of-force-jeffrey" class="nav-link" data-scroll-target="#geographic-and-temporal-patterns-in-use-of-force-jeffrey">Geographic and temporal patterns in use of force (Jeffrey)</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -241,6 +252,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="data-and-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-assumptions">Data and assumptions</h2>
 <p><em>TODO: describe the datasets used, the time windows, and the assumptions that justify the analysis.</em></p>
+<p><strong>Use of Force data (Q7 and Q8):</strong> We use the repository’s BPD Use of Force dataset covering January 2, 2021 through December 6, 2026. The 9,990 raw records are collapsed into 2,481 subject-incident records representing 1,978 unique incidents. For the geographic analysis, we supplement these records with official City of Berkeley GIS address points and police beat boundaries. We assume that reported block addresses provide useful approximations of incident locations and apply a fixed set of beat boundaries across the observation period. For the force-level analysis, we restrict the primary sample to identified single-subject incidents because individual force actions cannot reliably be attributed to particular subjects in multi-subject incidents.</p>
+<p>Both analyses rely on administrative records rather than randomly sampled observations. Reported altered states reflect officers’ assessments, and changes in force reporting practices may affect temporal comparisons. Our findings are descriptive and conditional on recorded use-of-force incidents.</p>
 </section>
 <section id="traffic-stops-and-collisions-edward" class="level2">
 <h2 class="anchored" data-anchor-id="traffic-stops-and-collisions-edward">Traffic stops and collisions (Edward)</h2>
@@ -586,6 +599,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The top intersection was Ashby Avenue &amp; San Pablo Avenue (almost 100 collisions), followed by San Pablo Avenue &amp; University Avenue (about 83). Ashby Avenue appears in five of the top 10 intersections. The hotspots are concentrated along a few major corridors, especially Ashby Avenue, San Pablo Avenue, and University Avenue. These are busy streets, so high counts are partly expected. Without traffic volume data, this ranking shows where collisions happen most, not which intersections are the most dangerous per vehicle.</p>
 <p><img src="figures/q6_top_intersections.png" class="img-fluid"></p>
 </section>
+<section id="reported-altered-states-across-police-beats-jeffrey" class="level2">
+<h2 class="anchored" data-anchor-id="reported-altered-states-across-police-beats-jeffrey">Reported altered states across police beats (Jeffrey)</h2>
+<p>We examined how the distribution of reported subject altered states varies geographically using police beats, which are administrative areas defined by the police department for organizing patrol operations. Unlike informally defined neighborhoods, these areas have explicit geographic boundaries.</p>
+<p>Using official GIS address points, we matched reported street blocks to police beat polygons. We assigned a beat only when all corresponding address points fell within the same beat. Of the 2,238 Berkeley subject-incident records, 1,613 (72.1%) could be uniquely assigned to one of the 14 beats.</p>
+<p><strong>Distribution of reported altered states by police beat (notebook 07, section 3):</strong></p>
+<p><img src="figures/q7_altered_state_by_beat.png" class="img-fluid"></p>
+<p>The distribution of reported altered states varies across beats. Drugs account for 26.4% of records in Beat 7, compared with 14.3% citywide. Reported mental health conditions account for 27.3% of records in Beat 8 but only 12.3% in Beat 7. Reporting completeness also varies geographically: unknown altered states account for 32.5% of records in Beat 11 compared with 17.3% in Beat 12.</p>
+<p><strong>Geographic differences relative to citywide proportions (notebook 07, section 5):</strong></p>
+<p><img src="figures/q7_altered_state_maps.png" class="img-fluid"></p>
+<p>To examine the sensitivity of these findings to geographic assignment, we included observations associated with multiple candidate beats by allocating equal weight to each candidate. This increased geographic coverage to 83.9%, while the proportion of drug-related records in Beat 7 changed only from 26.4% to 25.2%.</p>
+<p>The higher proportion of reported mental health conditions in Beat 8 relative to Beat 7 persisted across all alternative specifications. However, restricting the analysis to identified single-subject incidents reduced this difference from 15.0 to 6.6 percentage points.</p>
+<p>These findings describe the composition of recorded use-of-force encounters, not the prevalence of substance use or mental health conditions among neighborhood residents. Unmatched addresses, officer-reported classifications, differences in reporting completeness, and dependence among subjects within incidents limit interpretation. Additionally, police beats are administrative areas rather than actual neighborhood boundaries.</p>
+</section>
+<section id="force-levels-by-race-over-time-jeffrey" class="level2">
+<h2 class="anchored" data-anchor-id="force-levels-by-race-over-time-jeffrey">Force levels by race over time (Jeffrey)</h2>
+<p>We examined temporal changes in the distribution of maximum recorded incident force levels across racial groups. The primary sample contains 1,623 identified single-subject incidents, avoiding uncertain attribution of force actions in incidents involving multiple subjects.</p>
+<p>We focus on 2022-2025 because BPD expanded its force reporting requirements in February 2021 and the available 2026 data are incomplete. Both years are displayed for additional context.</p>
+<p><strong>Annual force-level distributions across the three largest racial categories (notebook 08, section 3):</strong></p>
+<p><img src="figures/q8_force_level_by_race_year.png" class="img-fluid"></p>
+<p>Level 1 constitutes the largest proportion of recorded incidents across Black, White and Hispanic subjects in every year. However, the proportion of incidents involving higher-level force (Levels 3-4) increased across all three groups between 2022 and 2025. Overall, this proportion more than doubled, from 7.2% to 15.9%.</p>
+<p><strong>Higher-level force proportions with 95% Wilson confidence intervals (notebook 08, section 4):</strong></p>
+<p><img src="figures/q8_high_force_trends.png" class="img-fluid"></p>
+<p>Between 2022 and 2025, the proportion of higher-level force incidents increased from 4.7% to 14.3% for Black subjects, 9.9% to 18.6% for White subjects, and 11.6% to 17.1% for Hispanic subjects. These increases persisted under alternative geographic restrictions, subject inclusion criteria and equivalent observation windows.</p>
+<p>The apparent decline in 2026 was less robust. Comparing January through October of both years produced a similar decline, but including all subject-incident records instead of restricting the analysis to single-subject incidents resulted in a slight overall increase.</p>
+<p>The relative ordering of racial groups changes across years, and the confidence intervals are relatively wide, particularly for Hispanic subjects. These intervals assume independent observations and do not account for systematic reporting or selection effects. The analysis also does not adjust for differences in encounter circumstances. Consequently, the results cannot establish systematic differences in treatment or racial differences in the probability of experiencing force.</p>
+</section>
 <section id="conclusions" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions">Conclusions</h2>
 <p>Each team member’s conclusions are listed under their own heading, in the order of the sections above.</p>
@@ -602,6 +641,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="collision-frequency-history-and-intersections-with-unsafe-speedsturns-cj">Collision frequency history and intersections with unsafe speeds/turns (CJ)</h3>
 <p>Collisions have decreased since 2011, but not steadily. Yearly collisions counts rose to a peak near 1,400 in 2016-2017, dropped sharply to about 590 in 2020, and have since stayed fairly flat at around 800-900 per year. The 2020 low reflects the COVID-19 quarantine, but the decrease started before, in 2018. We cannot tell whether the decrease reflects safer streets, changes in traffic, or changes in how collisions are recorded.</p>
 <p>Unsafe speed and turn collisions are concentrated along a few major corridors. Ashby Avenue &amp; San Pablo Avenue had the most (almost 100), followed by San Pablo Avenue &amp; University Avenue (about 83). Both analyses use raw counts without traffic volume or population data, so we can show where and when collisions happen most, but not which places are riskiest per vehicle.</p>
+</section>
+<section id="geographic-and-temporal-patterns-in-use-of-force-jeffrey" class="level3">
+<h3 class="anchored" data-anchor-id="geographic-and-temporal-patterns-in-use-of-force-jeffrey">Geographic and temporal patterns in use of force (Jeffrey)</h3>
+<p>The distribution of reported altered states differs across Berkeley police beats. Beat 7 consistently exhibits a relatively large proportion of drug-related records, while Beat 8 has a greater proportion of reported mental health conditions than Beat 7. These patterns persist under alternative geographic assignment and subject inclusion criteria, although their magnitudes vary.</p>
+<p>The proportion of incidents involving Level 3-4 force increased across Black, White and Hispanic subjects between 2022 and 2025, suggesting that the overall increase was not confined to one racial group. In contrast, the apparent decline in 2026 depends on whether multi-subject incidents are included.</p>
+<p>Both analyses demonstrate the importance of accounting for how police records are constructed, including incomplete location information, uncertain subject-level force attribution and changes in reporting practices. Future analyses could benefit from more precise incident locations, clearer links between subjects and force actions, and information about encounter circumstances. The observed patterns describe reported use-of-force incidents rather than causal relationships or population-level disparities.</p>
 
 
 </section>

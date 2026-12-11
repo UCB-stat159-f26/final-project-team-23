@@ -131,6 +131,14 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./notebooks/06_unsafe_speed_or_turn.html">
  <span class="dropdown-text">Which intersections have the most unsafe speed / unsafe turn collisions?</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/07_force_influences_by_beat.html">
+ <span class="dropdown-text">How do reported altered states vary across Berkeley police beats?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./notebooks/08_force_level_by_race.html">
+ <span class="dropdown-text">How have reported use-of-force levels changed over time across racial groups?</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -193,13 +201,13 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Edward Lu:</strong> research questions 1 and 2 (stops vs collisions; calls for service vs stops by time), <code>src/bpd_utils.py</code> and its tests, data download script, project scaffolding (environment, Makefile, website).</p>
 <p><strong>Alyssa Chiu:</strong> Developed research questions 3 and 4 (force and arrests; force by encounter type), examining force in connection with arrests and across encounter types; created <code>src/force_utils.py</code> and tests in <code>tests/test_force_utils.py</code>; updated environment, README, and Quarto configuration.</p>
 <p><strong>CJ Santos:</strong> completed research questions 5 and 6 (collision frequency trends; intersections with unsafe speed/turn frequency). created one helper function in <code>src/collision_utils.py</code> and unit tests in <code>tests/test_collision_utils.py</code>.</p>
-<p><em>TODO: other members.</em></p>
+<p><strong>Jeffrey Ding:</strong> Developed research questions 7 and 8 (reported altered states across police beats; temporal changes in force levels across racial groups). Extended the data acquisition script, developed reusable functions and corresponding unit tests in <code>src/force_utils.py</code> and <code>tests/test_force_utils.py</code>, and contributed to the main report, README, and website configuration.</p>
 </section>
 <section id="reflections" class="level2">
 <h2 class="anchored" data-anchor-id="reflections">Reflections</h2>
 <p><strong>Edward Lu:</strong> <em>TODO.</em></p>
 <p><strong>Alyssa Chiu:</strong> I learned how much a dataset’s structure can affect an analysis: the Use of Force file pairs every force record with every person in an incident, and the two Stop Data releases record force differently. My second question also taught me to look beyond an overall comparison: impairment-related encounters initially appeared to involve more force, but the pattern reversed when I separated encounters by arrest status. If I did the project again, I would examine the datasets and plan my helper functions before writing the notebooks. I also became more comfortable using branches and rebasing my branch onto my teammate’s work in Git.</p>
-<p><strong>Jeffery Dang:</strong> <em>TODO.</em></p>
+<p><strong>Jeffrey Ding:</strong> This project taught me how the structure and limitations of real-world data can shape the questions we ask and the conclusions we draw. Matching reported block addresses to police beats required me to account for geographic uncertainty, while analyzing force levels required me to distinguish between what was recorded for an incident and what could reasonably be attributed to an individual. I also gained experience developing reusable functions within a shared codebase and organizing my work so that others could independently reproduce and review my analyses.</p>
 <p><strong>CJ:</strong> Working on collision data taught me how the results of an analysis can depend on how the initial data is cleaned and sorted. My initial intersection ranking included entries that listed only one street, or the counts were much higher than expected. The project itself was good practice in using branches, working with a team, and properly merging the work together.</p>
 
 

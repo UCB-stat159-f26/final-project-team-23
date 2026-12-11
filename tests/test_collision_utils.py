@@ -1,7 +1,7 @@
 """Unit tests for src/collision_utils.py """
 
 
-from collision_helpers import clean_intersection
+from collision_utils import clean_intersection
  
  
 def test_street_order_does_not_matter():

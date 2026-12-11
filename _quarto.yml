@@ -27,8 +27,8 @@ website:
           - notebooks/04_force_by_encounter_type.ipynb
           - notebooks/05_collision_frequency.ipynb
           - notebooks/06_unsafe_speed_or_turn.ipynb
-        - notebooks/07_force_influences_by_beat.ipynb
-        - notebooks/08_force_level_by_race.ipynb
+          - notebooks/07_force_influences_by_beat.ipynb
+          - notebooks/08_force_level_by_race.ipynb
       - href: contributions.ipynb
         text: Contributions
     right:

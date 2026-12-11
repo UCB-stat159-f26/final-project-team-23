@@ -36,6 +36,20 @@ Q7 uses official City of Berkeley GIS data to match reported street blocks to po
 
 The analysis applies a fixed set of police beat boundaries across the observation period. Address normalization, geographic matching, coverage diagnostics, and sensitivity analyses are documented in notebook 07.
 
+### GIS snapshot provenance
+
+The address-point dataset used for the submitted analysis was retrieved
+on December 10, 2026, from the City of Berkeley GIS service.
+
+- Records: 68,846
+- Fields: OBJECTID, StreetNumber, StreetName, StreetSuffix, lon, lat
+- SHA-256 (uncompressed CSV): `c4ee8ccca4820624d52a149dfcf4d42958c5e1fb0f4caf6f00e5b771971058f5`
+
+The address-point file is maintained as a local download rather than
+redistributed through this repository. Notebook 07 automatically downloads
+it if it is missing. Because the source is a live GIS service, subsequent
+downloads may differ from the original snapshot.
+
 ## Layout
 
 ```

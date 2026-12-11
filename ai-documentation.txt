@@ -36,3 +36,14 @@ Used Claude Sonnet 5.5 to help with the code for my research questions.
 I gave it project instructions and my two research questions to help with
 a first draft, and gave it images of the outputs to get a second opinion
 on whether they looked correct, if counts were accurate, etc. 
+
+Jeffrey Ding
+------------
+I used ChatGPT (OpenAI) as an assistant throughout the development
+of my two research questions, particularly for implementing reusable
+functions, writing unit tests, debugging geographic matching, and
+customizing visualizations. I also used it to review analytical
+results and refine documentation. I directed the research and
+analytical decisions, reviewed proposed changes, and executed and
+validated the code and tests locally before committing changes to
+the repository.

@@ -8,3 +8,6 @@ _book/
 .quarto/
 .DS_Store
 .claude/
+
+# Locally downloaded GIS data
+data/raw/berkeley_address_points.csv.gz

@@ -24,6 +24,10 @@ from bpd_utils import (  # noqa: E402
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 
+ADDRESS_LAYER = (
+    "https://gis.cityofberkeley.info/arcgis3/rest/"
+    "services/Public/Catalis/MapServer/41"
+)
 
 def _save(df: pd.DataFrame, name: str) -> None:
     path = RAW / name
@@ -46,6 +50,40 @@ def main() -> None:
 
     if not (RAW / "calls_for_service.csv.gz").exists():
         _save(fetch_arcgis_layer(CFS_LAYER), "calls_for_service.csv.gz")
+
+    if not (RAW / "berkeley_address_points.csv.gz").exists():
+        # Retrieve object IDs to verify download completeness.
+        r = requests.get(
+            f"{ADDRESS_LAYER}/query",
+            params={
+                "where": "1=1",
+                "returnIdsOnly": "true",
+                "f": "json",
+            },
+            timeout=120,
+        )
+        r.raise_for_status()
+        ids = r.json()
+
+        if "error" in ids:
+            raise RuntimeError(f"ArcGIS error: {ids['error']}")
+
+        id_field = ids["objectIdFieldName"]
+        expected_ids = set(ids["objectIds"])
+
+        addresses = fetch_arcgis_layer(
+            ADDRESS_LAYER,
+            out_fields=f"{id_field},StreetNumber,StreetName,StreetSuffix",
+            return_geometry=True,
+        )
+
+        if (
+            not addresses[id_field].is_unique
+            or set(addresses[id_field]) != expected_ids
+        ):
+            raise RuntimeError("Incomplete or duplicated address records.")
+
+        _save(addresses, "berkeley_address_points.csv.gz")
 
     beats = RAW / "police_beats.geojson"
     if not beats.exists():

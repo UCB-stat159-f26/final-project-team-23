@@ -1,5 +1,5 @@
 ENV_NAME = bpd-final
-NOTEBOOKS = $(wildcard notebooks/*.ipynb)
+NOTEBOOKS = $(sort $(wildcard notebooks/*.ipynb)) main.ipynb contributions.ipynb
 
 .PHONY: env data test all clean
 

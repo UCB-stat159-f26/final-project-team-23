@@ -1,0 +1,333 @@
+race,year,n,events,rate,scenario,minimum_force_level
+Asian,2021,8,0,0.0,Primary,3
+Asian,2022,8,0,0.0,Primary,3
+Asian,2023,7,2,0.2857142857142857,Primary,3
+Asian,2024,3,0,0.0,Primary,3
+Asian,2025,4,0,0.0,Primary,3
+Asian,2026,5,1,0.2,Primary,3
+Bi-Racial,2021,2,1,0.5,Primary,3
+Bi-Racial,2022,7,1,0.14285714285714285,Primary,3
+Bi-Racial,2023,2,0,0.0,Primary,3
+Bi-Racial,2024,5,0,0.0,Primary,3
+Bi-Racial,2025,1,1,1.0,Primary,3
+Bi-Racial,2026,1,1,1.0,Primary,3
+Black,2021,122,18,0.14754098360655737,Primary,3
+Black,2022,149,7,0.04697986577181208,Primary,3
+Black,2023,144,14,0.09722222222222222,Primary,3
+Black,2024,108,8,0.07407407407407407,Primary,3
+Black,2025,105,15,0.14285714285714285,Primary,3
+Black,2026,130,14,0.1076923076923077,Primary,3
+Hispanic,2021,35,2,0.05714285714285714,Primary,3
+Hispanic,2022,43,5,0.11627906976744186,Primary,3
+Hispanic,2023,32,1,0.03125,Primary,3
+Hispanic,2024,37,3,0.08108108108108109,Primary,3
+Hispanic,2025,35,6,0.17142857142857143,Primary,3
+Hispanic,2026,54,6,0.1111111111111111,Primary,3
+Indian,2021,5,0,0.0,Primary,3
+Indian,2022,2,0,0.0,Primary,3
+Indian,2023,1,0,0.0,Primary,3
+Indian,2025,1,0,0.0,Primary,3
+Missing,2023,1,1,1.0,Primary,3
+Native American,2021,2,1,0.5,Primary,3
+Native American,2022,1,1,1.0,Primary,3
+Native American,2024,1,0,0.0,Primary,3
+Native American,2025,1,0,0.0,Primary,3
+Other,2021,5,0,0.0,Primary,3
+Other,2022,17,0,0.0,Primary,3
+Other,2023,12,1,0.08333333333333333,Primary,3
+Other,2024,10,0,0.0,Primary,3
+Other,2025,10,1,0.1,Primary,3
+Other,2026,14,2,0.14285714285714285,Primary,3
+Unknown,2021,5,0,0.0,Primary,3
+Unknown,2022,1,0,0.0,Primary,3
+Unknown,2023,2,0,0.0,Primary,3
+Unknown,2026,2,0,0.0,Primary,3
+White,2021,95,4,0.042105263157894736,Primary,3
+White,2022,91,9,0.0989010989010989,Primary,3
+White,2023,84,8,0.09523809523809523,Primary,3
+White,2024,72,10,0.1388888888888889,Primary,3
+White,2025,70,13,0.18571428571428572,Primary,3
+White,2026,71,8,0.11267605633802817,Primary,3
+Overall,2021,279,26,0.0931899641577061,Primary,3
+Overall,2022,319,23,0.07210031347962383,Primary,3
+Overall,2023,285,27,0.09473684210526316,Primary,3
+Overall,2024,236,21,0.08898305084745763,Primary,3
+Overall,2025,227,36,0.15859030837004406,Primary,3
+Overall,2026,277,32,0.11552346570397112,Primary,3
+Asian,2021,18,0,0.0,All subject records,3
+Asian,2022,16,0,0.0,All subject records,3
+Asian,2023,14,3,0.21428571428571427,All subject records,3
+Asian,2024,4,0,0.0,All subject records,3
+Asian,2025,6,0,0.0,All subject records,3
+Asian,2026,16,4,0.25,All subject records,3
+Bi-Racial,2021,5,1,0.2,All subject records,3
+Bi-Racial,2022,9,2,0.2222222222222222,All subject records,3
+Bi-Racial,2023,6,0,0.0,All subject records,3
+Bi-Racial,2024,6,0,0.0,All subject records,3
+Bi-Racial,2025,1,1,1.0,All subject records,3
+Bi-Racial,2026,1,1,1.0,All subject records,3
+Black,2021,186,22,0.11827956989247312,All subject records,3
+Black,2022,205,11,0.05365853658536585,All subject records,3
+Black,2023,228,23,0.10087719298245613,All subject records,3
+Black,2024,165,10,0.06060606060606061,All subject records,3
+Black,2025,159,21,0.1320754716981132,All subject records,3
+Black,2026,181,26,0.143646408839779,All subject records,3
+Hispanic,2021,79,2,0.02531645569620253,All subject records,3
+Hispanic,2022,60,6,0.1,All subject records,3
+Hispanic,2023,65,6,0.09230769230769231,All subject records,3
+Hispanic,2024,52,6,0.11538461538461539,All subject records,3
+Hispanic,2025,55,11,0.2,All subject records,3
+Hispanic,2026,73,11,0.1506849315068493,All subject records,3
+Indian,2021,8,0,0.0,All subject records,3
+Indian,2022,6,0,0.0,All subject records,3
+Indian,2023,1,0,0.0,All subject records,3
+Indian,2024,3,0,0.0,All subject records,3
+Indian,2025,1,0,0.0,All subject records,3
+Missing,2023,2,2,1.0,All subject records,3
+Missing,2024,9,3,0.3333333333333333,All subject records,3
+Missing,2025,3,2,0.6666666666666666,All subject records,3
+Missing,2026,3,0,0.0,All subject records,3
+Native American,2021,2,1,0.5,All subject records,3
+Native American,2022,1,1,1.0,All subject records,3
+Native American,2024,1,0,0.0,All subject records,3
+Native American,2025,1,0,0.0,All subject records,3
+Other,2021,17,2,0.11764705882352941,All subject records,3
+Other,2022,26,0,0.0,All subject records,3
+Other,2023,19,2,0.10526315789473684,All subject records,3
+Other,2024,14,3,0.21428571428571427,All subject records,3
+Other,2025,18,2,0.1111111111111111,All subject records,3
+Other,2026,26,5,0.19230769230769232,All subject records,3
+Unknown,2021,12,0,0.0,All subject records,3
+Unknown,2022,2,0,0.0,All subject records,3
+Unknown,2023,3,0,0.0,All subject records,3
+Unknown,2024,2,0,0.0,All subject records,3
+Unknown,2025,1,0,0.0,All subject records,3
+Unknown,2026,4,1,0.25,All subject records,3
+White,2021,135,8,0.05925925925925926,All subject records,3
+White,2022,117,15,0.1282051282051282,All subject records,3
+White,2023,107,12,0.11214953271028037,All subject records,3
+White,2024,105,16,0.1523809523809524,All subject records,3
+White,2025,97,22,0.2268041237113402,All subject records,3
+White,2026,125,28,0.224,All subject records,3
+Overall,2021,462,36,0.07792207792207792,All subject records,3
+Overall,2022,442,35,0.07918552036199095,All subject records,3
+Overall,2023,445,48,0.10786516853932585,All subject records,3
+Overall,2024,361,38,0.10526315789473684,All subject records,3
+Overall,2025,342,59,0.17251461988304093,All subject records,3
+Overall,2026,429,76,0.17715617715617715,All subject records,3
+Asian,2021,8,0,0.0,Berkeley only,3
+Asian,2022,6,0,0.0,Berkeley only,3
+Asian,2023,7,2,0.2857142857142857,Berkeley only,3
+Asian,2024,3,0,0.0,Berkeley only,3
+Asian,2025,4,0,0.0,Berkeley only,3
+Asian,2026,5,1,0.2,Berkeley only,3
+Bi-Racial,2021,1,1,1.0,Berkeley only,3
+Bi-Racial,2022,6,1,0.16666666666666666,Berkeley only,3
+Bi-Racial,2023,2,0,0.0,Berkeley only,3
+Bi-Racial,2024,5,0,0.0,Berkeley only,3
+Bi-Racial,2025,1,1,1.0,Berkeley only,3
+Bi-Racial,2026,1,1,1.0,Berkeley only,3
+Black,2021,110,16,0.14545454545454545,Berkeley only,3
+Black,2022,135,7,0.05185185185185185,Berkeley only,3
+Black,2023,124,14,0.11290322580645161,Berkeley only,3
+Black,2024,101,8,0.07920792079207921,Berkeley only,3
+Black,2025,97,14,0.14432989690721648,Berkeley only,3
+Black,2026,124,14,0.11290322580645161,Berkeley only,3
+Hispanic,2021,34,2,0.058823529411764705,Berkeley only,3
+Hispanic,2022,37,5,0.13513513513513514,Berkeley only,3
+Hispanic,2023,27,1,0.037037037037037035,Berkeley only,3
+Hispanic,2024,35,3,0.08571428571428572,Berkeley only,3
+Hispanic,2025,31,5,0.16129032258064516,Berkeley only,3
+Hispanic,2026,51,6,0.11764705882352941,Berkeley only,3
+Indian,2021,5,0,0.0,Berkeley only,3
+Indian,2022,2,0,0.0,Berkeley only,3
+Indian,2023,1,0,0.0,Berkeley only,3
+Indian,2025,1,0,0.0,Berkeley only,3
+Missing,2023,1,1,1.0,Berkeley only,3
+Native American,2021,2,1,0.5,Berkeley only,3
+Native American,2022,1,1,1.0,Berkeley only,3
+Native American,2024,1,0,0.0,Berkeley only,3
+Native American,2025,1,0,0.0,Berkeley only,3
+Other,2021,5,0,0.0,Berkeley only,3
+Other,2022,16,0,0.0,Berkeley only,3
+Other,2023,12,1,0.08333333333333333,Berkeley only,3
+Other,2024,10,0,0.0,Berkeley only,3
+Other,2025,10,1,0.1,Berkeley only,3
+Other,2026,14,2,0.14285714285714285,Berkeley only,3
+Unknown,2021,4,0,0.0,Berkeley only,3
+Unknown,2023,1,0,0.0,Berkeley only,3
+Unknown,2026,2,0,0.0,Berkeley only,3
+White,2021,91,4,0.04395604395604396,Berkeley only,3
+White,2022,79,8,0.10126582278481013,Berkeley only,3
+White,2023,70,6,0.08571428571428572,Berkeley only,3
+White,2024,69,10,0.14492753623188406,Berkeley only,3
+White,2025,64,12,0.1875,Berkeley only,3
+White,2026,66,8,0.12121212121212122,Berkeley only,3
+Overall,2021,260,24,0.09230769230769231,Berkeley only,3
+Overall,2022,282,22,0.07801418439716312,Berkeley only,3
+Overall,2023,245,25,0.10204081632653061,Berkeley only,3
+Overall,2024,224,21,0.09375,Berkeley only,3
+Overall,2025,209,33,0.15789473684210525,Berkeley only,3
+Overall,2026,263,32,0.12167300380228137,Berkeley only,3
+Asian,2021,6,0,0.0,Arrested or suspect,3
+Asian,2022,5,0,0.0,Arrested or suspect,3
+Asian,2023,3,1,0.3333333333333333,Arrested or suspect,3
+Asian,2024,1,0,0.0,Arrested or suspect,3
+Asian,2025,4,0,0.0,Arrested or suspect,3
+Asian,2026,4,1,0.25,Arrested or suspect,3
+Bi-Racial,2021,2,1,0.5,Arrested or suspect,3
+Bi-Racial,2022,5,1,0.2,Arrested or suspect,3
+Bi-Racial,2024,2,0,0.0,Arrested or suspect,3
+Bi-Racial,2025,1,1,1.0,Arrested or suspect,3
+Bi-Racial,2026,1,1,1.0,Arrested or suspect,3
+Black,2021,97,15,0.15463917525773196,Arrested or suspect,3
+Black,2022,129,7,0.05426356589147287,Arrested or suspect,3
+Black,2023,125,14,0.112,Arrested or suspect,3
+Black,2024,86,8,0.09302325581395349,Arrested or suspect,3
+Black,2025,92,15,0.16304347826086957,Arrested or suspect,3
+Black,2026,117,13,0.1111111111111111,Arrested or suspect,3
+Hispanic,2021,29,2,0.06896551724137931,Arrested or suspect,3
+Hispanic,2022,36,4,0.1111111111111111,Arrested or suspect,3
+Hispanic,2023,26,1,0.038461538461538464,Arrested or suspect,3
+Hispanic,2024,31,3,0.0967741935483871,Arrested or suspect,3
+Hispanic,2025,31,5,0.16129032258064516,Arrested or suspect,3
+Hispanic,2026,44,5,0.11363636363636363,Arrested or suspect,3
+Indian,2021,5,0,0.0,Arrested or suspect,3
+Indian,2022,1,0,0.0,Arrested or suspect,3
+Indian,2023,1,0,0.0,Arrested or suspect,3
+Indian,2025,1,0,0.0,Arrested or suspect,3
+Missing,2023,1,1,1.0,Arrested or suspect,3
+Native American,2021,2,1,0.5,Arrested or suspect,3
+Native American,2022,1,1,1.0,Arrested or suspect,3
+Native American,2024,1,0,0.0,Arrested or suspect,3
+Native American,2025,1,0,0.0,Arrested or suspect,3
+Other,2021,3,0,0.0,Arrested or suspect,3
+Other,2022,14,0,0.0,Arrested or suspect,3
+Other,2023,9,1,0.1111111111111111,Arrested or suspect,3
+Other,2024,9,0,0.0,Arrested or suspect,3
+Other,2025,10,1,0.1,Arrested or suspect,3
+Other,2026,11,1,0.09090909090909091,Arrested or suspect,3
+Unknown,2021,4,0,0.0,Arrested or suspect,3
+Unknown,2022,1,0,0.0,Arrested or suspect,3
+Unknown,2023,2,0,0.0,Arrested or suspect,3
+Unknown,2026,2,0,0.0,Arrested or suspect,3
+White,2021,74,3,0.04054054054054054,Arrested or suspect,3
+White,2022,70,8,0.11428571428571428,Arrested or suspect,3
+White,2023,71,8,0.11267605633802817,Arrested or suspect,3
+White,2024,61,9,0.14754098360655737,Arrested or suspect,3
+White,2025,60,11,0.18333333333333332,Arrested or suspect,3
+White,2026,60,7,0.11666666666666667,Arrested or suspect,3
+Overall,2021,222,22,0.0990990990990991,Arrested or suspect,3
+Overall,2022,262,21,0.08015267175572519,Arrested or suspect,3
+Overall,2023,238,26,0.1092436974789916,Arrested or suspect,3
+Overall,2024,191,20,0.10471204188481675,Arrested or suspect,3
+Overall,2025,200,33,0.165,Arrested or suspect,3
+Overall,2026,239,28,0.11715481171548117,Arrested or suspect,3
+Asian,2021,8,0,0.0,January-October,3
+Asian,2022,8,0,0.0,January-October,3
+Asian,2023,5,1,0.2,January-October,3
+Asian,2024,3,0,0.0,January-October,3
+Asian,2025,2,0,0.0,January-October,3
+Asian,2026,5,1,0.2,January-October,3
+Bi-Racial,2021,1,0,0.0,January-October,3
+Bi-Racial,2022,7,1,0.14285714285714285,January-October,3
+Bi-Racial,2023,2,0,0.0,January-October,3
+Bi-Racial,2024,5,0,0.0,January-October,3
+Bi-Racial,2025,1,1,1.0,January-October,3
+Bi-Racial,2026,1,1,1.0,January-October,3
+Black,2021,101,15,0.1485148514851485,January-October,3
+Black,2022,128,7,0.0546875,January-October,3
+Black,2023,123,12,0.0975609756097561,January-October,3
+Black,2024,88,7,0.07954545454545454,January-October,3
+Black,2025,97,14,0.14432989690721648,January-October,3
+Black,2026,121,13,0.10743801652892562,January-October,3
+Hispanic,2021,29,2,0.06896551724137931,January-October,3
+Hispanic,2022,35,3,0.08571428571428572,January-October,3
+Hispanic,2023,29,1,0.034482758620689655,January-October,3
+Hispanic,2024,32,3,0.09375,January-October,3
+Hispanic,2025,31,6,0.1935483870967742,January-October,3
+Hispanic,2026,50,6,0.12,January-October,3
+Indian,2021,4,0,0.0,January-October,3
+Indian,2022,1,0,0.0,January-October,3
+Indian,2023,1,0,0.0,January-October,3
+Indian,2025,1,0,0.0,January-October,3
+Missing,2023,1,1,1.0,January-October,3
+Native American,2021,1,1,1.0,January-October,3
+Native American,2022,1,1,1.0,January-October,3
+Native American,2025,1,0,0.0,January-October,3
+Other,2021,5,0,0.0,January-October,3
+Other,2022,12,0,0.0,January-October,3
+Other,2023,9,0,0.0,January-October,3
+Other,2024,8,0,0.0,January-October,3
+Other,2025,8,1,0.125,January-October,3
+Other,2026,13,2,0.15384615384615385,January-October,3
+Unknown,2021,5,0,0.0,January-October,3
+Unknown,2023,2,0,0.0,January-October,3
+Unknown,2026,2,0,0.0,January-October,3
+White,2021,78,2,0.02564102564102564,January-October,3
+White,2022,75,9,0.12,January-October,3
+White,2023,75,7,0.09333333333333334,January-October,3
+White,2024,63,10,0.15873015873015872,January-October,3
+White,2025,64,11,0.171875,January-October,3
+White,2026,68,7,0.10294117647058823,January-October,3
+Overall,2021,232,20,0.08620689655172414,January-October,3
+Overall,2022,267,21,0.07865168539325842,January-October,3
+Overall,2023,247,22,0.08906882591093117,January-October,3
+Overall,2024,199,20,0.10050251256281408,January-October,3
+Overall,2025,205,33,0.16097560975609757,January-October,3
+Overall,2026,260,30,0.11538461538461539,January-October,3
+Asian,2021,8,3,0.375,Levels 2-4,2
+Asian,2022,8,4,0.5,Levels 2-4,2
+Asian,2023,7,5,0.7142857142857143,Levels 2-4,2
+Asian,2024,3,2,0.6666666666666666,Levels 2-4,2
+Asian,2025,4,2,0.5,Levels 2-4,2
+Asian,2026,5,1,0.2,Levels 2-4,2
+Bi-Racial,2021,2,2,1.0,Levels 2-4,2
+Bi-Racial,2022,7,4,0.5714285714285714,Levels 2-4,2
+Bi-Racial,2023,2,0,0.0,Levels 2-4,2
+Bi-Racial,2024,5,2,0.4,Levels 2-4,2
+Bi-Racial,2025,1,1,1.0,Levels 2-4,2
+Bi-Racial,2026,1,1,1.0,Levels 2-4,2
+Black,2021,122,59,0.48360655737704916,Levels 2-4,2
+Black,2022,149,53,0.35570469798657717,Levels 2-4,2
+Black,2023,144,65,0.4513888888888889,Levels 2-4,2
+Black,2024,108,47,0.4351851851851852,Levels 2-4,2
+Black,2025,105,45,0.42857142857142855,Levels 2-4,2
+Black,2026,130,58,0.4461538461538462,Levels 2-4,2
+Hispanic,2021,35,17,0.4857142857142857,Levels 2-4,2
+Hispanic,2022,43,23,0.5348837209302325,Levels 2-4,2
+Hispanic,2023,32,14,0.4375,Levels 2-4,2
+Hispanic,2024,37,15,0.40540540540540543,Levels 2-4,2
+Hispanic,2025,35,18,0.5142857142857142,Levels 2-4,2
+Hispanic,2026,54,23,0.42592592592592593,Levels 2-4,2
+Indian,2021,5,1,0.2,Levels 2-4,2
+Indian,2022,2,2,1.0,Levels 2-4,2
+Indian,2023,1,0,0.0,Levels 2-4,2
+Indian,2025,1,1,1.0,Levels 2-4,2
+Missing,2023,1,1,1.0,Levels 2-4,2
+Native American,2021,2,1,0.5,Levels 2-4,2
+Native American,2022,1,1,1.0,Levels 2-4,2
+Native American,2024,1,1,1.0,Levels 2-4,2
+Native American,2025,1,0,0.0,Levels 2-4,2
+Other,2021,5,2,0.4,Levels 2-4,2
+Other,2022,17,7,0.4117647058823529,Levels 2-4,2
+Other,2023,12,5,0.4166666666666667,Levels 2-4,2
+Other,2024,10,6,0.6,Levels 2-4,2
+Other,2025,10,7,0.7,Levels 2-4,2
+Other,2026,14,6,0.42857142857142855,Levels 2-4,2
+Unknown,2021,5,0,0.0,Levels 2-4,2
+Unknown,2022,1,1,1.0,Levels 2-4,2
+Unknown,2023,2,1,0.5,Levels 2-4,2
+Unknown,2026,2,0,0.0,Levels 2-4,2
+White,2021,95,31,0.3263157894736842,Levels 2-4,2
+White,2022,91,35,0.38461538461538464,Levels 2-4,2
+White,2023,84,31,0.36904761904761907,Levels 2-4,2
+White,2024,72,29,0.4027777777777778,Levels 2-4,2
+White,2025,70,33,0.4714285714285714,Levels 2-4,2
+White,2026,71,27,0.38028169014084506,Levels 2-4,2
+Overall,2021,279,116,0.4157706093189964,Levels 2-4,2
+Overall,2022,319,130,0.40752351097178685,Levels 2-4,2
+Overall,2023,285,122,0.4280701754385965,Levels 2-4,2
+Overall,2024,236,102,0.4322033898305085,Levels 2-4,2
+Overall,2025,227,107,0.4713656387665198,Levels 2-4,2
+Overall,2026,277,116,0.4187725631768953,Levels 2-4,2

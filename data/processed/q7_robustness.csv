@@ -1,0 +1,463 @@
+beat,altered_state_group,weighted_count,scenario,total_weight,proportion
+1,Alcohol,1.0,Primary,43.0,0.023255813953488372
+1,Drugs,7.0,Primary,43.0,0.16279069767441862
+1,Alcohol and drugs,2.0,Primary,43.0,0.046511627906976744
+1,Mental health,8.0,Primary,43.0,0.18604651162790697
+1,None detected,10.0,Primary,43.0,0.23255813953488372
+1,Unknown,13.0,Primary,43.0,0.3023255813953488
+1,Not applicable,2.0,Primary,43.0,0.046511627906976744
+2,Alcohol,10.0,Primary,88.0,0.11363636363636363
+2,Drugs,8.0,Primary,88.0,0.09090909090909091
+2,Alcohol and drugs,8.0,Primary,88.0,0.09090909090909091
+2,Mental health,18.0,Primary,88.0,0.20454545454545456
+2,None detected,20.0,Primary,88.0,0.22727272727272727
+2,Unknown,23.0,Primary,88.0,0.26136363636363635
+2,Not applicable,1.0,Primary,88.0,0.011363636363636364
+3,Alcohol,22.0,Primary,137.0,0.16058394160583941
+3,Drugs,20.0,Primary,137.0,0.145985401459854
+3,Alcohol and drugs,4.0,Primary,137.0,0.029197080291970802
+3,Mental health,32.0,Primary,137.0,0.23357664233576642
+3,None detected,26.0,Primary,137.0,0.1897810218978102
+3,Unknown,31.0,Primary,137.0,0.22627737226277372
+3,Not applicable,2.0,Primary,137.0,0.014598540145985401
+4,Alcohol,14.0,Primary,154.0,0.09090909090909091
+4,Drugs,29.0,Primary,154.0,0.18831168831168832
+4,Alcohol and drugs,16.0,Primary,154.0,0.1038961038961039
+4,Mental health,29.0,Primary,154.0,0.18831168831168832
+4,None detected,22.0,Primary,154.0,0.14285714285714285
+4,Unknown,44.0,Primary,154.0,0.2857142857142857
+4,Not applicable,0.0,Primary,154.0,0.0
+5,Alcohol,31.0,Primary,192.0,0.16145833333333334
+5,Drugs,30.0,Primary,192.0,0.15625
+5,Alcohol and drugs,7.0,Primary,192.0,0.036458333333333336
+5,Mental health,37.0,Primary,192.0,0.19270833333333334
+5,None detected,33.0,Primary,192.0,0.171875
+5,Unknown,47.0,Primary,192.0,0.24479166666666666
+5,Not applicable,7.0,Primary,192.0,0.036458333333333336
+6,Alcohol,17.0,Primary,139.0,0.1223021582733813
+6,Drugs,22.0,Primary,139.0,0.15827338129496402
+6,Alcohol and drugs,13.0,Primary,139.0,0.09352517985611511
+6,Mental health,31.0,Primary,139.0,0.22302158273381295
+6,None detected,13.0,Primary,139.0,0.09352517985611511
+6,Unknown,38.0,Primary,139.0,0.2733812949640288
+6,Not applicable,5.0,Primary,139.0,0.03597122302158273
+7,Alcohol,19.0,Primary,106.0,0.1792452830188679
+7,Drugs,28.0,Primary,106.0,0.2641509433962264
+7,Alcohol and drugs,3.0,Primary,106.0,0.02830188679245283
+7,Mental health,13.0,Primary,106.0,0.12264150943396226
+7,None detected,20.0,Primary,106.0,0.18867924528301888
+7,Unknown,22.0,Primary,106.0,0.20754716981132076
+7,Not applicable,1.0,Primary,106.0,0.009433962264150943
+8,Alcohol,12.0,Primary,132.0,0.09090909090909091
+8,Drugs,12.0,Primary,132.0,0.09090909090909091
+8,Alcohol and drugs,7.0,Primary,132.0,0.05303030303030303
+8,Mental health,36.0,Primary,132.0,0.2727272727272727
+8,None detected,28.0,Primary,132.0,0.21212121212121213
+8,Unknown,34.0,Primary,132.0,0.25757575757575757
+8,Not applicable,3.0,Primary,132.0,0.022727272727272728
+9,Alcohol,13.0,Primary,140.0,0.09285714285714286
+9,Drugs,14.0,Primary,140.0,0.1
+9,Alcohol and drugs,9.0,Primary,140.0,0.06428571428571428
+9,Mental health,27.0,Primary,140.0,0.19285714285714287
+9,None detected,40.0,Primary,140.0,0.2857142857142857
+9,Unknown,31.0,Primary,140.0,0.22142857142857142
+9,Not applicable,6.0,Primary,140.0,0.04285714285714286
+10,Alcohol,20.0,Primary,123.0,0.16260162601626016
+10,Drugs,11.0,Primary,123.0,0.08943089430894309
+10,Alcohol and drugs,6.0,Primary,123.0,0.04878048780487805
+10,Mental health,17.0,Primary,123.0,0.13821138211382114
+10,None detected,31.0,Primary,123.0,0.25203252032520324
+10,Unknown,32.0,Primary,123.0,0.2601626016260163
+10,Not applicable,6.0,Primary,123.0,0.04878048780487805
+11,Alcohol,7.0,Primary,83.0,0.08433734939759036
+11,Drugs,9.0,Primary,83.0,0.10843373493975904
+11,Alcohol and drugs,3.0,Primary,83.0,0.03614457831325301
+11,Mental health,12.0,Primary,83.0,0.14457831325301204
+11,None detected,21.0,Primary,83.0,0.25301204819277107
+11,Unknown,27.0,Primary,83.0,0.3253012048192771
+11,Not applicable,4.0,Primary,83.0,0.04819277108433735
+12,Alcohol,8.0,Primary,75.0,0.10666666666666667
+12,Drugs,10.0,Primary,75.0,0.13333333333333333
+12,Alcohol and drugs,10.0,Primary,75.0,0.13333333333333333
+12,Mental health,11.0,Primary,75.0,0.14666666666666667
+12,None detected,18.0,Primary,75.0,0.24
+12,Unknown,13.0,Primary,75.0,0.17333333333333334
+12,Not applicable,5.0,Primary,75.0,0.06666666666666667
+13,Alcohol,11.0,Primary,98.0,0.11224489795918367
+13,Drugs,16.0,Primary,98.0,0.16326530612244897
+13,Alcohol and drugs,2.0,Primary,98.0,0.02040816326530612
+13,Mental health,20.0,Primary,98.0,0.20408163265306123
+13,None detected,19.0,Primary,98.0,0.19387755102040816
+13,Unknown,28.0,Primary,98.0,0.2857142857142857
+13,Not applicable,2.0,Primary,98.0,0.02040816326530612
+14,Alcohol,7.0,Primary,103.0,0.06796116504854369
+14,Drugs,16.0,Primary,103.0,0.1553398058252427
+14,Alcohol and drugs,9.0,Primary,103.0,0.08737864077669903
+14,Mental health,23.0,Primary,103.0,0.22330097087378642
+14,None detected,22.0,Primary,103.0,0.21359223300970873
+14,Unknown,20.0,Primary,103.0,0.1941747572815534
+14,Not applicable,6.0,Primary,103.0,0.05825242718446602
+1,Alcohol,1.0,Known states only,28.0,0.03571428571428571
+1,Drugs,7.0,Known states only,28.0,0.25
+1,Alcohol and drugs,2.0,Known states only,28.0,0.07142857142857142
+1,Mental health,8.0,Known states only,28.0,0.2857142857142857
+1,None detected,10.0,Known states only,28.0,0.35714285714285715
+2,Alcohol,10.0,Known states only,64.0,0.15625
+2,Drugs,8.0,Known states only,64.0,0.125
+2,Alcohol and drugs,8.0,Known states only,64.0,0.125
+2,Mental health,18.0,Known states only,64.0,0.28125
+2,None detected,20.0,Known states only,64.0,0.3125
+3,Alcohol,22.0,Known states only,104.0,0.21153846153846154
+3,Drugs,20.0,Known states only,104.0,0.19230769230769232
+3,Alcohol and drugs,4.0,Known states only,104.0,0.038461538461538464
+3,Mental health,32.0,Known states only,104.0,0.3076923076923077
+3,None detected,26.0,Known states only,104.0,0.25
+4,Alcohol,14.0,Known states only,110.0,0.12727272727272726
+4,Drugs,29.0,Known states only,110.0,0.2636363636363636
+4,Alcohol and drugs,16.0,Known states only,110.0,0.14545454545454545
+4,Mental health,29.0,Known states only,110.0,0.2636363636363636
+4,None detected,22.0,Known states only,110.0,0.2
+5,Alcohol,31.0,Known states only,138.0,0.2246376811594203
+5,Drugs,30.0,Known states only,138.0,0.21739130434782608
+5,Alcohol and drugs,7.0,Known states only,138.0,0.050724637681159424
+5,Mental health,37.0,Known states only,138.0,0.26811594202898553
+5,None detected,33.0,Known states only,138.0,0.2391304347826087
+6,Alcohol,17.0,Known states only,96.0,0.17708333333333334
+6,Drugs,22.0,Known states only,96.0,0.22916666666666666
+6,Alcohol and drugs,13.0,Known states only,96.0,0.13541666666666666
+6,Mental health,31.0,Known states only,96.0,0.3229166666666667
+6,None detected,13.0,Known states only,96.0,0.13541666666666666
+7,Alcohol,19.0,Known states only,83.0,0.2289156626506024
+7,Drugs,28.0,Known states only,83.0,0.3373493975903614
+7,Alcohol and drugs,3.0,Known states only,83.0,0.03614457831325301
+7,Mental health,13.0,Known states only,83.0,0.1566265060240964
+7,None detected,20.0,Known states only,83.0,0.24096385542168675
+8,Alcohol,12.0,Known states only,95.0,0.12631578947368421
+8,Drugs,12.0,Known states only,95.0,0.12631578947368421
+8,Alcohol and drugs,7.0,Known states only,95.0,0.07368421052631578
+8,Mental health,36.0,Known states only,95.0,0.37894736842105264
+8,None detected,28.0,Known states only,95.0,0.29473684210526313
+9,Alcohol,13.0,Known states only,103.0,0.1262135922330097
+9,Drugs,14.0,Known states only,103.0,0.13592233009708737
+9,Alcohol and drugs,9.0,Known states only,103.0,0.08737864077669903
+9,Mental health,27.0,Known states only,103.0,0.2621359223300971
+9,None detected,40.0,Known states only,103.0,0.3883495145631068
+10,Alcohol,20.0,Known states only,85.0,0.23529411764705882
+10,Drugs,11.0,Known states only,85.0,0.12941176470588237
+10,Alcohol and drugs,6.0,Known states only,85.0,0.07058823529411765
+10,Mental health,17.0,Known states only,85.0,0.2
+10,None detected,31.0,Known states only,85.0,0.36470588235294116
+11,Alcohol,7.0,Known states only,52.0,0.1346153846153846
+11,Drugs,9.0,Known states only,52.0,0.17307692307692307
+11,Alcohol and drugs,3.0,Known states only,52.0,0.057692307692307696
+11,Mental health,12.0,Known states only,52.0,0.23076923076923078
+11,None detected,21.0,Known states only,52.0,0.40384615384615385
+12,Alcohol,8.0,Known states only,57.0,0.14035087719298245
+12,Drugs,10.0,Known states only,57.0,0.17543859649122806
+12,Alcohol and drugs,10.0,Known states only,57.0,0.17543859649122806
+12,Mental health,11.0,Known states only,57.0,0.19298245614035087
+12,None detected,18.0,Known states only,57.0,0.3157894736842105
+13,Alcohol,11.0,Known states only,68.0,0.16176470588235295
+13,Drugs,16.0,Known states only,68.0,0.23529411764705882
+13,Alcohol and drugs,2.0,Known states only,68.0,0.029411764705882353
+13,Mental health,20.0,Known states only,68.0,0.29411764705882354
+13,None detected,19.0,Known states only,68.0,0.27941176470588236
+14,Alcohol,7.0,Known states only,77.0,0.09090909090909091
+14,Drugs,16.0,Known states only,77.0,0.2077922077922078
+14,Alcohol and drugs,9.0,Known states only,77.0,0.11688311688311688
+14,Mental health,23.0,Known states only,77.0,0.2987012987012987
+14,None detected,22.0,Known states only,77.0,0.2857142857142857
+1,Alcohol,3.0,Fractional allocation,73.5,0.04081632653061224
+1,Drugs,11.5,Fractional allocation,73.5,0.1564625850340136
+1,Alcohol and drugs,3.5,Fractional allocation,73.5,0.047619047619047616
+1,Mental health,16.0,Fractional allocation,73.5,0.21768707482993196
+1,None detected,14.0,Fractional allocation,73.5,0.19047619047619047
+1,Unknown,23.0,Fractional allocation,73.5,0.3129251700680272
+1,Not applicable,2.5,Fractional allocation,73.5,0.034013605442176874
+2,Alcohol,11.5,Fractional allocation,96.0,0.11979166666666667
+2,Drugs,8.5,Fractional allocation,96.0,0.08854166666666667
+2,Alcohol and drugs,8.5,Fractional allocation,96.0,0.08854166666666667
+2,Mental health,20.5,Fractional allocation,96.0,0.21354166666666666
+2,None detected,21.0,Fractional allocation,96.0,0.21875
+2,Unknown,25.0,Fractional allocation,96.0,0.2604166666666667
+2,Not applicable,1.0,Fractional allocation,96.0,0.010416666666666666
+3,Alcohol,26.5,Fractional allocation,162.41666666666666,0.16316059517701387
+3,Drugs,21.5,Fractional allocation,162.41666666666666,0.13237557721908672
+3,Alcohol and drugs,9.0,Fractional allocation,162.41666666666666,0.055413032324268856
+3,Mental health,37.75,Fractional allocation,162.41666666666666,0.23242688558234995
+3,None detected,28.5,Fractional allocation,162.41666666666666,0.17547460236018472
+3,Unknown,36.666666666666664,Fractional allocation,162.41666666666666,0.22575679835813237
+3,Not applicable,2.5,Fractional allocation,162.41666666666666,0.015392508978963573
+4,Alcohol,18.0,Fractional allocation,192.0,0.09375
+4,Drugs,34.5,Fractional allocation,192.0,0.1796875
+4,Alcohol and drugs,18.5,Fractional allocation,192.0,0.09635416666666667
+4,Mental health,39.0,Fractional allocation,192.0,0.203125
+4,None detected,27.0,Fractional allocation,192.0,0.140625
+4,Unknown,54.5,Fractional allocation,192.0,0.2838541666666667
+4,Not applicable,0.5,Fractional allocation,192.0,0.0026041666666666665
+5,Alcohol,34.166666666666664,Fractional allocation,217.5,0.15708812260536398
+5,Drugs,32.833333333333336,Fractional allocation,217.5,0.15095785440613027
+5,Alcohol and drugs,10.0,Fractional allocation,217.5,0.04597701149425287
+5,Mental health,44.0,Fractional allocation,217.5,0.20229885057471264
+5,None detected,37.0,Fractional allocation,217.5,0.17011494252873563
+5,Unknown,52.5,Fractional allocation,217.5,0.2413793103448276
+5,Not applicable,7.0,Fractional allocation,217.5,0.03218390804597701
+6,Alcohol,18.0,Fractional allocation,151.16666666666669,0.11907386990077176
+6,Drugs,24.0,Fractional allocation,151.16666666666669,0.15876515986769568
+6,Alcohol and drugs,13.833333333333334,Fractional allocation,151.16666666666669,0.09151047409040793
+6,Mental health,35.0,Fractional allocation,151.16666666666669,0.2315325248070562
+6,None detected,14.5,Fractional allocation,151.16666666666669,0.09592061742006613
+6,Unknown,40.833333333333336,Fractional allocation,151.16666666666669,0.27012127894156557
+6,Not applicable,5.0,Fractional allocation,151.16666666666669,0.0330760749724366
+7,Alcohol,20.5,Fractional allocation,117.0,0.1752136752136752
+7,Drugs,29.5,Fractional allocation,117.0,0.25213675213675213
+7,Alcohol and drugs,3.8333333333333335,Fractional allocation,117.0,0.03276353276353276
+7,Mental health,17.333333333333332,Fractional allocation,117.0,0.14814814814814814
+7,None detected,21.5,Fractional allocation,117.0,0.18376068376068377
+7,Unknown,23.333333333333332,Fractional allocation,117.0,0.1994301994301994
+7,Not applicable,1.0,Fractional allocation,117.0,0.008547008547008548
+8,Alcohol,13.5,Fractional allocation,148.66666666666669,0.09080717488789236
+8,Drugs,14.5,Fractional allocation,148.66666666666669,0.0975336322869955
+8,Alcohol and drugs,7.333333333333333,Fractional allocation,148.66666666666669,0.049327354260089676
+8,Mental health,42.5,Fractional allocation,148.66666666666669,0.28587443946188335
+8,None detected,29.0,Fractional allocation,148.66666666666669,0.195067264573991
+8,Unknown,38.333333333333336,Fractional allocation,148.66666666666669,0.25784753363228696
+8,Not applicable,3.5,Fractional allocation,148.66666666666669,0.023542600896860985
+9,Alcohol,13.5,Fractional allocation,158.16666666666666,0.08535300316122234
+9,Drugs,17.0,Fractional allocation,158.16666666666666,0.10748155953635406
+9,Alcohol and drugs,10.0,Fractional allocation,158.16666666666666,0.06322444678609063
+9,Mental health,33.666666666666664,Fractional allocation,158.16666666666666,0.21285563751317177
+9,None detected,43.0,Fractional allocation,158.16666666666666,0.2718651211801897
+9,Unknown,34.5,Fractional allocation,158.16666666666666,0.21812434141201265
+9,Not applicable,6.5,Fractional allocation,158.16666666666666,0.04109589041095891
+10,Alcohol,22.166666666666668,Fractional allocation,134.0,0.1654228855721393
+10,Drugs,12.333333333333334,Fractional allocation,134.0,0.09203980099502489
+10,Alcohol and drugs,7.0,Fractional allocation,134.0,0.05223880597014925
+10,Mental health,19.5,Fractional allocation,134.0,0.1455223880597015
+10,None detected,32.0,Fractional allocation,134.0,0.23880597014925373
+10,Unknown,35.0,Fractional allocation,134.0,0.26119402985074625
+10,Not applicable,6.0,Fractional allocation,134.0,0.04477611940298507
+11,Alcohol,12.166666666666666,Fractional allocation,102.66666666666666,0.11850649350649352
+11,Drugs,11.333333333333334,Fractional allocation,102.66666666666666,0.11038961038961041
+11,Alcohol and drugs,4.0,Fractional allocation,102.66666666666666,0.03896103896103897
+11,Mental health,14.0,Fractional allocation,102.66666666666666,0.13636363636363638
+11,None detected,22.5,Fractional allocation,102.66666666666666,0.2191558441558442
+11,Unknown,32.666666666666664,Fractional allocation,102.66666666666666,0.3181818181818182
+11,Not applicable,6.0,Fractional allocation,102.66666666666666,0.05844155844155845
+12,Alcohol,11.0,Fractional allocation,91.41666666666667,0.1203281677301732
+12,Drugs,11.0,Fractional allocation,91.41666666666667,0.1203281677301732
+12,Alcohol and drugs,11.5,Fractional allocation,91.41666666666667,0.1257976298997265
+12,Mental health,16.75,Fractional allocation,91.41666666666667,0.18322698268003645
+12,None detected,18.0,Fractional allocation,91.41666666666667,0.19690063810391978
+12,Unknown,16.666666666666668,Fractional allocation,91.41666666666667,0.1823154056517776
+12,Not applicable,6.5,Fractional allocation,91.41666666666667,0.07110300820419325
+13,Alcohol,12.0,Fractional allocation,115.25,0.10412147505422993
+13,Drugs,17.5,Fractional allocation,115.25,0.15184381778741865
+13,Alcohol and drugs,3.5,Fractional allocation,115.25,0.03036876355748373
+13,Mental health,24.25,Fractional allocation,115.25,0.210412147505423
+13,None detected,23.5,Fractional allocation,115.25,0.2039045553145336
+13,Unknown,31.5,Fractional allocation,115.25,0.27331887201735355
+13,Not applicable,3.0,Fractional allocation,115.25,0.026030368763557483
+14,Alcohol,8.0,Fractional allocation,117.25,0.06823027718550106
+14,Drugs,17.0,Fractional allocation,117.25,0.14498933901918976
+14,Alcohol and drugs,10.5,Fractional allocation,117.25,0.08955223880597014
+14,Mental health,24.75,Fractional allocation,117.25,0.21108742004264391
+14,None detected,26.5,Fractional allocation,117.25,0.2260127931769723
+14,Unknown,23.5,Fractional allocation,117.25,0.20042643923240938
+14,Not applicable,7.0,Fractional allocation,117.25,0.05970149253731343
+1,Alcohol,1.0,Single subject,24.0,0.041666666666666664
+1,Drugs,7.0,Single subject,24.0,0.2916666666666667
+1,Alcohol and drugs,2.0,Single subject,24.0,0.08333333333333333
+1,Mental health,3.0,Single subject,24.0,0.125
+1,None detected,5.0,Single subject,24.0,0.20833333333333334
+1,Unknown,4.0,Single subject,24.0,0.16666666666666666
+1,Not applicable,2.0,Single subject,24.0,0.08333333333333333
+2,Alcohol,5.0,Single subject,54.0,0.09259259259259259
+2,Drugs,5.0,Single subject,54.0,0.09259259259259259
+2,Alcohol and drugs,4.0,Single subject,54.0,0.07407407407407407
+2,Mental health,13.0,Single subject,54.0,0.24074074074074073
+2,None detected,12.0,Single subject,54.0,0.2222222222222222
+2,Unknown,15.0,Single subject,54.0,0.2777777777777778
+2,Not applicable,0.0,Single subject,54.0,0.0
+3,Alcohol,13.0,Single subject,92.0,0.14130434782608695
+3,Drugs,14.0,Single subject,92.0,0.15217391304347827
+3,Alcohol and drugs,2.0,Single subject,92.0,0.021739130434782608
+3,Mental health,26.0,Single subject,92.0,0.2826086956521739
+3,None detected,11.0,Single subject,92.0,0.11956521739130435
+3,Unknown,26.0,Single subject,92.0,0.2826086956521739
+3,Not applicable,0.0,Single subject,92.0,0.0
+4,Alcohol,12.0,Single subject,105.0,0.11428571428571428
+4,Drugs,24.0,Single subject,105.0,0.22857142857142856
+4,Alcohol and drugs,12.0,Single subject,105.0,0.11428571428571428
+4,Mental health,18.0,Single subject,105.0,0.17142857142857143
+4,None detected,9.0,Single subject,105.0,0.08571428571428572
+4,Unknown,30.0,Single subject,105.0,0.2857142857142857
+4,Not applicable,0.0,Single subject,105.0,0.0
+5,Alcohol,16.0,Single subject,144.0,0.1111111111111111
+5,Drugs,27.0,Single subject,144.0,0.1875
+5,Alcohol and drugs,7.0,Single subject,144.0,0.04861111111111111
+5,Mental health,34.0,Single subject,144.0,0.2361111111111111
+5,None detected,29.0,Single subject,144.0,0.2013888888888889
+5,Unknown,29.0,Single subject,144.0,0.2013888888888889
+5,Not applicable,2.0,Single subject,144.0,0.013888888888888888
+6,Alcohol,15.0,Single subject,108.0,0.1388888888888889
+6,Drugs,22.0,Single subject,108.0,0.2037037037037037
+6,Alcohol and drugs,7.0,Single subject,108.0,0.06481481481481481
+6,Mental health,27.0,Single subject,108.0,0.25
+6,None detected,9.0,Single subject,108.0,0.08333333333333333
+6,Unknown,23.0,Single subject,108.0,0.21296296296296297
+6,Not applicable,5.0,Single subject,108.0,0.046296296296296294
+7,Alcohol,8.0,Single subject,59.0,0.13559322033898305
+7,Drugs,15.0,Single subject,59.0,0.2542372881355932
+7,Alcohol and drugs,3.0,Single subject,59.0,0.05084745762711865
+7,Mental health,11.0,Single subject,59.0,0.1864406779661017
+7,None detected,7.0,Single subject,59.0,0.11864406779661017
+7,Unknown,14.0,Single subject,59.0,0.23728813559322035
+7,Not applicable,1.0,Single subject,59.0,0.01694915254237288
+8,Alcohol,10.0,Single subject,91.0,0.10989010989010989
+8,Drugs,9.0,Single subject,91.0,0.0989010989010989
+8,Alcohol and drugs,3.0,Single subject,91.0,0.03296703296703297
+8,Mental health,23.0,Single subject,91.0,0.25274725274725274
+8,None detected,14.0,Single subject,91.0,0.15384615384615385
+8,Unknown,31.0,Single subject,91.0,0.34065934065934067
+8,Not applicable,1.0,Single subject,91.0,0.01098901098901099
+9,Alcohol,5.0,Single subject,79.0,0.06329113924050633
+9,Drugs,8.0,Single subject,79.0,0.10126582278481013
+9,Alcohol and drugs,9.0,Single subject,79.0,0.11392405063291139
+9,Mental health,14.0,Single subject,79.0,0.17721518987341772
+9,None detected,19.0,Single subject,79.0,0.24050632911392406
+9,Unknown,24.0,Single subject,79.0,0.3037974683544304
+9,Not applicable,0.0,Single subject,79.0,0.0
+10,Alcohol,5.0,Single subject,61.0,0.08196721311475409
+10,Drugs,8.0,Single subject,61.0,0.13114754098360656
+10,Alcohol and drugs,4.0,Single subject,61.0,0.06557377049180328
+10,Mental health,11.0,Single subject,61.0,0.18032786885245902
+10,None detected,13.0,Single subject,61.0,0.21311475409836064
+10,Unknown,18.0,Single subject,61.0,0.29508196721311475
+10,Not applicable,2.0,Single subject,61.0,0.03278688524590164
+11,Alcohol,5.0,Single subject,55.0,0.09090909090909091
+11,Drugs,9.0,Single subject,55.0,0.16363636363636364
+11,Alcohol and drugs,3.0,Single subject,55.0,0.05454545454545454
+11,Mental health,8.0,Single subject,55.0,0.14545454545454545
+11,None detected,9.0,Single subject,55.0,0.16363636363636364
+11,Unknown,19.0,Single subject,55.0,0.34545454545454546
+11,Not applicable,2.0,Single subject,55.0,0.03636363636363636
+12,Alcohol,4.0,Single subject,38.0,0.10526315789473684
+12,Drugs,8.0,Single subject,38.0,0.21052631578947367
+12,Alcohol and drugs,1.0,Single subject,38.0,0.02631578947368421
+12,Mental health,9.0,Single subject,38.0,0.23684210526315788
+12,None detected,7.0,Single subject,38.0,0.18421052631578946
+12,Unknown,8.0,Single subject,38.0,0.21052631578947367
+12,Not applicable,1.0,Single subject,38.0,0.02631578947368421
+13,Alcohol,9.0,Single subject,68.0,0.1323529411764706
+13,Drugs,16.0,Single subject,68.0,0.23529411764705882
+13,Alcohol and drugs,2.0,Single subject,68.0,0.029411764705882353
+13,Mental health,14.0,Single subject,68.0,0.20588235294117646
+13,None detected,10.0,Single subject,68.0,0.14705882352941177
+13,Unknown,15.0,Single subject,68.0,0.22058823529411764
+13,Not applicable,2.0,Single subject,68.0,0.029411764705882353
+14,Alcohol,7.0,Single subject,73.0,0.0958904109589041
+14,Drugs,13.0,Single subject,73.0,0.1780821917808219
+14,Alcohol and drugs,6.0,Single subject,73.0,0.0821917808219178
+14,Mental health,17.0,Single subject,73.0,0.2328767123287671
+14,None detected,10.0,Single subject,73.0,0.136986301369863
+14,Unknown,14.0,Single subject,73.0,0.1917808219178082
+14,Not applicable,6.0,Single subject,73.0,0.0821917808219178
+1,Alcohol,1.0,Arrested or suspect,27.0,0.037037037037037035
+1,Drugs,6.0,Arrested or suspect,27.0,0.2222222222222222
+1,Alcohol and drugs,1.0,Arrested or suspect,27.0,0.037037037037037035
+1,Mental health,3.0,Arrested or suspect,27.0,0.1111111111111111
+1,None detected,5.0,Arrested or suspect,27.0,0.18518518518518517
+1,Unknown,10.0,Arrested or suspect,27.0,0.37037037037037035
+1,Not applicable,1.0,Arrested or suspect,27.0,0.037037037037037035
+2,Alcohol,6.0,Arrested or suspect,57.0,0.10526315789473684
+2,Drugs,6.0,Arrested or suspect,57.0,0.10526315789473684
+2,Alcohol and drugs,4.0,Arrested or suspect,57.0,0.07017543859649122
+2,Mental health,9.0,Arrested or suspect,57.0,0.15789473684210525
+2,None detected,12.0,Arrested or suspect,57.0,0.21052631578947367
+2,Unknown,19.0,Arrested or suspect,57.0,0.3333333333333333
+2,Not applicable,1.0,Arrested or suspect,57.0,0.017543859649122806
+3,Alcohol,13.0,Arrested or suspect,103.0,0.1262135922330097
+3,Drugs,17.0,Arrested or suspect,103.0,0.1650485436893204
+3,Alcohol and drugs,3.0,Arrested or suspect,103.0,0.02912621359223301
+3,Mental health,18.0,Arrested or suspect,103.0,0.17475728155339806
+3,None detected,21.0,Arrested or suspect,103.0,0.20388349514563106
+3,Unknown,29.0,Arrested or suspect,103.0,0.2815533980582524
+3,Not applicable,2.0,Arrested or suspect,103.0,0.019417475728155338
+4,Alcohol,13.0,Arrested or suspect,118.0,0.11016949152542373
+4,Drugs,23.0,Arrested or suspect,118.0,0.19491525423728814
+4,Alcohol and drugs,12.0,Arrested or suspect,118.0,0.1016949152542373
+4,Mental health,17.0,Arrested or suspect,118.0,0.1440677966101695
+4,None detected,15.0,Arrested or suspect,118.0,0.1271186440677966
+4,Unknown,38.0,Arrested or suspect,118.0,0.3220338983050847
+4,Not applicable,0.0,Arrested or suspect,118.0,0.0
+5,Alcohol,21.0,Arrested or suspect,143.0,0.14685314685314685
+5,Drugs,25.0,Arrested or suspect,143.0,0.17482517482517482
+5,Alcohol and drugs,7.0,Arrested or suspect,143.0,0.04895104895104895
+5,Mental health,23.0,Arrested or suspect,143.0,0.16083916083916083
+5,None detected,29.0,Arrested or suspect,143.0,0.20279720279720279
+5,Unknown,34.0,Arrested or suspect,143.0,0.23776223776223776
+5,Not applicable,4.0,Arrested or suspect,143.0,0.027972027972027972
+6,Alcohol,15.0,Arrested or suspect,105.0,0.14285714285714285
+6,Drugs,18.0,Arrested or suspect,105.0,0.17142857142857143
+6,Alcohol and drugs,10.0,Arrested or suspect,105.0,0.09523809523809523
+6,Mental health,20.0,Arrested or suspect,105.0,0.19047619047619047
+6,None detected,10.0,Arrested or suspect,105.0,0.09523809523809523
+6,Unknown,28.0,Arrested or suspect,105.0,0.26666666666666666
+6,Not applicable,4.0,Arrested or suspect,105.0,0.0380952380952381
+7,Alcohol,16.0,Arrested or suspect,68.0,0.23529411764705882
+7,Drugs,16.0,Arrested or suspect,68.0,0.23529411764705882
+7,Alcohol and drugs,3.0,Arrested or suspect,68.0,0.04411764705882353
+7,Mental health,6.0,Arrested or suspect,68.0,0.08823529411764706
+7,None detected,10.0,Arrested or suspect,68.0,0.14705882352941177
+7,Unknown,16.0,Arrested or suspect,68.0,0.23529411764705882
+7,Not applicable,1.0,Arrested or suspect,68.0,0.014705882352941176
+8,Alcohol,9.0,Arrested or suspect,86.0,0.10465116279069768
+8,Drugs,8.0,Arrested or suspect,86.0,0.09302325581395349
+8,Alcohol and drugs,3.0,Arrested or suspect,86.0,0.03488372093023256
+8,Mental health,19.0,Arrested or suspect,86.0,0.22093023255813954
+8,None detected,17.0,Arrested or suspect,86.0,0.19767441860465115
+8,Unknown,27.0,Arrested or suspect,86.0,0.313953488372093
+8,Not applicable,3.0,Arrested or suspect,86.0,0.03488372093023256
+9,Alcohol,10.0,Arrested or suspect,92.0,0.10869565217391304
+9,Drugs,9.0,Arrested or suspect,92.0,0.09782608695652174
+9,Alcohol and drugs,6.0,Arrested or suspect,92.0,0.06521739130434782
+9,Mental health,15.0,Arrested or suspect,92.0,0.16304347826086957
+9,None detected,24.0,Arrested or suspect,92.0,0.2608695652173913
+9,Unknown,25.0,Arrested or suspect,92.0,0.2717391304347826
+9,Not applicable,3.0,Arrested or suspect,92.0,0.03260869565217391
+10,Alcohol,11.0,Arrested or suspect,81.0,0.13580246913580246
+10,Drugs,9.0,Arrested or suspect,81.0,0.1111111111111111
+10,Alcohol and drugs,3.0,Arrested or suspect,81.0,0.037037037037037035
+10,Mental health,7.0,Arrested or suspect,81.0,0.08641975308641975
+10,None detected,21.0,Arrested or suspect,81.0,0.25925925925925924
+10,Unknown,25.0,Arrested or suspect,81.0,0.30864197530864196
+10,Not applicable,5.0,Arrested or suspect,81.0,0.06172839506172839
+11,Alcohol,5.0,Arrested or suspect,56.0,0.08928571428571429
+11,Drugs,7.0,Arrested or suspect,56.0,0.125
+11,Alcohol and drugs,2.0,Arrested or suspect,56.0,0.03571428571428571
+11,Mental health,5.0,Arrested or suspect,56.0,0.08928571428571429
+11,None detected,12.0,Arrested or suspect,56.0,0.21428571428571427
+11,Unknown,22.0,Arrested or suspect,56.0,0.39285714285714285
+11,Not applicable,3.0,Arrested or suspect,56.0,0.05357142857142857
+12,Alcohol,6.0,Arrested or suspect,49.0,0.12244897959183673
+12,Drugs,8.0,Arrested or suspect,49.0,0.16326530612244897
+12,Alcohol and drugs,4.0,Arrested or suspect,49.0,0.08163265306122448
+12,Mental health,6.0,Arrested or suspect,49.0,0.12244897959183673
+12,None detected,10.0,Arrested or suspect,49.0,0.20408163265306123
+12,Unknown,10.0,Arrested or suspect,49.0,0.20408163265306123
+12,Not applicable,5.0,Arrested or suspect,49.0,0.10204081632653061
+13,Alcohol,10.0,Arrested or suspect,71.0,0.14084507042253522
+13,Drugs,13.0,Arrested or suspect,71.0,0.18309859154929578
+13,Alcohol and drugs,2.0,Arrested or suspect,71.0,0.028169014084507043
+13,Mental health,10.0,Arrested or suspect,71.0,0.14084507042253522
+13,None detected,17.0,Arrested or suspect,71.0,0.23943661971830985
+13,Unknown,18.0,Arrested or suspect,71.0,0.2535211267605634
+13,Not applicable,1.0,Arrested or suspect,71.0,0.014084507042253521
+14,Alcohol,7.0,Arrested or suspect,79.0,0.08860759493670886
+14,Drugs,11.0,Arrested or suspect,79.0,0.13924050632911392
+14,Alcohol and drugs,7.0,Arrested or suspect,79.0,0.08860759493670886
+14,Mental health,15.0,Arrested or suspect,79.0,0.189873417721519
+14,None detected,16.0,Arrested or suspect,79.0,0.20253164556962025
+14,Unknown,18.0,Arrested or suspect,79.0,0.22784810126582278
+14,Not applicable,5.0,Arrested or suspect,79.0,0.06329113924050633

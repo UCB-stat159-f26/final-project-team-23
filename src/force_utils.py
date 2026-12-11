@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import re
+
+import geopandas as gpd
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -347,3 +350,394 @@ def rate_with_ci(
     center = (p + z**2 / (2 * n)) / (1 + z**2 / n)
     half_width = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
     return out.assign(rate=p, ci_low=center - half_width, ci_high=center + half_width)
+
+
+# Geographic processing for use-of-force records.
+STREET_SUFFIXES = {
+    "STREET": "ST",
+    "AVENUE": "AVE",
+    "ROAD": "RD",
+    "BOULEVARD": "BLVD",
+    "DRIVE": "DR",
+    "PLACE": "PL",
+    "COURT": "CT",
+    "LANE": "LN",
+    "TERRACE": "TER",
+    "CRESCENT": "CRES",
+    "CIRCLE": "CIR",
+    "HIGHWAY": "HWY",
+    "SQUARE": "SQ",
+}
+
+STREET_ALIASES = {
+    "MARTIN LUTHER KING JR": "M L KING JR",
+    "MARTIN LUTHER KING": "M L KING JR",
+    "MLK": "M L KING JR",
+    "MLK JR": "M L KING JR",
+}
+
+
+def normalize_street_name(name: str | None) -> str | None:
+    """Standardize a street name for geographic matching.
+
+    Parameters
+    ----------
+    name : str or None
+        Street name, optionally including a street suffix.
+
+    Returns
+    -------
+    str or None
+        Normalized street name with standardized capitalization,
+        whitespace, suffixes and known aliases. Missing or empty
+        names return None.
+    """
+    if pd.isna(name):
+        return None
+
+    name = re.sub(r"\s+", " ", name.upper().replace(".", "")).strip()
+
+    if not name:
+        return None
+
+    words = name.split()
+    suffix = ""
+
+    valid_suffixes = set(STREET_SUFFIXES.values()) | {"WAY", "WALK", "PATH"}
+
+    last_word = STREET_SUFFIXES.get(words[-1], words[-1])
+    if len(words) > 1 and last_word in valid_suffixes:
+        suffix = last_word
+        words = words[:-1]
+
+    street = " ".join(words)
+    street = STREET_ALIASES.get(street, street)
+
+    return f"{street} {suffix}".strip()
+
+
+def parse_block_address(address: str | None) -> tuple[int, str] | None:
+    """Extract a block number and normalized street name.
+
+    Parameters
+    ----------
+    address : str or None
+        Reported use-of-force location, such as
+        "2100 Block of Shattuck".
+
+    Returns
+    -------
+    tuple of int and str, or None
+        Block number and normalized street name. Missing locations
+        and locations not in block-address format return None.
+    """
+    if pd.isna(address):
+        return None
+
+    match = re.fullmatch(
+        r"\s*(\d+)\s+(?:block of\s+)+(.+?)\s*",
+        address,
+        flags=re.IGNORECASE,
+    )
+
+    if match is None:
+        return None
+
+    block = int(match.group(1))
+    street = match.group(2)
+
+    # Remove location annotations that are not part of the street name.
+    street = re.sub(r"\s*#\s*\d+$", "", street)
+    street = re.sub(r"\s*-?\s*\(IFO\)$", "", street, flags=re.IGNORECASE)
+    street = re.sub(
+        r",\s*California(?:,\s*United(?: States)?)?$",
+        "",
+        street,
+        flags=re.IGNORECASE,
+    )
+
+    street = normalize_street_name(street)
+
+    if street is None:
+        return None
+
+    return block, street
+
+
+def build_block_beat_lookup(
+    addresses: pd.DataFrame,
+    beats: gpd.GeoDataFrame,
+) -> pd.DataFrame:
+    """Identify candidate police beats for each street block.
+
+    Parameters
+    ----------
+    addresses : pandas.DataFrame
+        Official Berkeley GIS address records containing OBJECTID,
+        StreetNumber, StreetName, StreetSuffix, lon and lat.
+    beats : geopandas.GeoDataFrame
+        Police beat boundaries containing Sector and geometry.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per block number and normalized street name, with
+        candidate beats, number of address points, and number of
+        address points outside all beat boundaries.
+        Street names are indexed both with and without suffixes.
+    """
+    points = gpd.GeoDataFrame(
+        addresses.copy(),
+        geometry=gpd.points_from_xy(
+            addresses["lon"], addresses["lat"]
+        ),
+        crs="EPSG:4326",
+    )
+
+    joined = gpd.sjoin(
+        points,
+        beats[["Sector", "geometry"]].to_crs(points.crs),
+        how="left",
+        predicate="intersects",
+    )
+
+    joined["block_number"] = joined["StreetNumber"] // 100 * 100
+    joined["street_name"] = joined["StreetName"].map(
+        normalize_street_name
+    )
+    joined["outside_beat"] = joined["Sector"].isna()
+
+    # Index full street names separately to preserve suffix distinctions.
+    full_names = joined.copy()
+    full_names["street_name"] = (
+        joined["StreetName"] + " "
+        + joined["StreetSuffix"].fillna("")
+    ).map(normalize_street_name)
+
+    # Avoid duplicating entries for streets without suffixes.
+    full_names = full_names.loc[
+        full_names["street_name"].ne(joined["street_name"])
+    ]
+
+    indexed = pd.concat([joined, full_names], ignore_index=True)
+
+    return (
+        indexed.groupby(["block_number", "street_name"])
+        .agg(
+            candidate_beats=(
+                "Sector",
+                lambda s: tuple(sorted(s.dropna().astype(str).unique())),
+            ),
+            n_address_points=("OBJECTID", "nunique"),
+            n_outside_points=("outside_beat", "sum"),
+        )
+        .reset_index()
+    )
+
+
+def match_force_to_beats(
+    subjects: pd.DataFrame,
+    lookup: pd.DataFrame,
+) -> pd.DataFrame:
+    """Match reported use-of-force block addresses to police beats.
+
+    Parameters
+    ----------
+    subjects : pandas.DataFrame
+        Subject-incident records containing block_address.
+    lookup : pandas.DataFrame
+        Output of build_block_beat_lookup.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Original subject-incident records with normalized address
+        components, candidate beats, address point counts,
+        match status and assigned beat. A beat is assigned only
+        when all matching address points fall within one beat.
+    """
+    df = subjects.copy()
+
+    parsed = df["block_address"].map(parse_block_address)
+
+    df["block_number"] = pd.array(
+        [p[0] if p is not None else None for p in parsed],
+        dtype="Int64",
+    )
+    df["street_name"] = [
+        p[1] if p is not None else None for p in parsed
+    ]
+
+    df = df.merge(
+        lookup,
+        on=["block_number", "street_name"],
+        how="left",
+        validate="many_to_one",
+    )
+
+    df["candidate_beats"] = df["candidate_beats"].map(
+        lambda x: x if isinstance(x, tuple) else ()
+    )
+    df["n_candidate_beats"] = df["candidate_beats"].map(len)
+
+    for col in ["n_address_points", "n_outside_points"]:
+        df[col] = df[col].fillna(0).astype(int)
+
+    df["match_status"] = "Unmatched block"
+
+    df.loc[df["block_number"].isna(),
+           "match_status"] = "Nonstandard address"
+
+    df.loc[df["block_address"].isna(),
+           "match_status"] = "Missing address"
+
+    df.loc[
+        df["n_address_points"].gt(0)
+        & df["n_candidate_beats"].eq(0),
+        "match_status",
+    ] = "Outside beats"
+
+    df.loc[
+        df["n_candidate_beats"].eq(1)
+        & df["n_outside_points"].gt(0),
+        "match_status",
+    ] = "Partial coverage"
+
+    df.loc[
+        df["n_candidate_beats"].gt(1),
+        "match_status",
+    ] = "Multiple beats"
+
+    df.loc[
+        df["n_candidate_beats"].eq(1)
+        & df["n_outside_points"].eq(0),
+        "match_status",
+    ] = "Unique beat"
+
+    df["beat"] = [
+        candidates[0] if status == "Unique beat" else None
+        for candidates, status in zip(
+            df["candidate_beats"], df["match_status"]
+        )
+    ]
+
+    return df
+
+
+# Temporal and demographic analysis of use-of-force levels.
+
+FORCE_LEVELS = [1, 2, 3, 4]
+
+
+def prepare_force_level_data(
+    subjects: pd.DataFrame,
+    single_subject_only: bool = True,
+) -> pd.DataFrame:
+    """Prepare subject-incident records for force-level analysis.
+
+    Parameters
+    ----------
+    subjects : pandas.DataFrame
+        Output of collapse_force_to_subject.
+    single_subject_only : bool, default True
+        Restrict the analysis to identified single-subject incidents
+        to avoid attributing incident-level force to individual
+        subjects in multi-subject incidents.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Eligible subject-incident records with valid dates and force
+        levels, a calendar year, and a boolean high_force indicator
+        for incidents involving Level 3 or Level 4 force.
+        Missing race values are retained as a separate category.
+
+    Raises
+    ------
+    ValueError
+        If a nonmissing incident force level is outside Levels 1-4.
+    """
+    df = subjects.copy()
+
+    levels = df["incident_max_force_level"].dropna()
+    if not levels.isin(FORCE_LEVELS).all():
+        raise ValueError("Unexpected incident force level.")
+
+    if single_subject_only:
+        df = df.loc[
+            df["n_subjects"].eq(1)
+            & df["subject_incident_number"].notna()
+        ].copy()
+
+    df = df.dropna(
+        subset=["occurred_date", "incident_max_force_level"]
+    ).copy()
+
+    df["year"] = df["occurred_date"].dt.year
+    df["race"] = df["race"].fillna("Missing")
+    df["high_force"] = df["incident_max_force_level"].ge(3).astype(bool)
+
+    return df
+
+
+def summarize_force_levels(
+    df: pd.DataFrame,
+    by: str | list[str],
+) -> pd.DataFrame:
+    """Calculate force-level distributions within specified groups.
+
+    Parameters
+    ----------
+    df : pandas.DataFrame
+        Prepared force data containing incident_max_force_level.
+    by : str or list of str
+        Columns defining the comparison groups, such as race,
+        year, or a combination of both.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Long-format table containing grouping columns, force_level,
+        count, n and proportion. All four force levels are retained
+        within each observed group, including levels with zero counts.
+
+    Raises
+    ------
+    ValueError
+        If the input is empty or contains missing or invalid
+        incident force levels.
+    """
+    if df.empty:
+        raise ValueError("Cannot summarize an empty dataset.")
+
+    if not df["incident_max_force_level"].isin(FORCE_LEVELS).all():
+        raise ValueError("Missing or invalid incident force level.")
+
+    groups = [by] if isinstance(by, str) else list(by)
+
+    counts = (
+        df.groupby(
+            groups + ["incident_max_force_level"],
+            observed=True,
+            dropna=False,
+        )
+        .size()
+        .unstack(fill_value=0)
+        .reindex(columns=FORCE_LEVELS, fill_value=0)
+    )
+
+    counts["n"] = counts.sum(axis=1)
+
+    summary = counts.reset_index().melt(
+        id_vars=groups + ["n"],
+        value_vars=FORCE_LEVELS,
+        var_name="force_level",
+        value_name="count",
+    )
+
+    summary["force_level"] = summary["force_level"].astype(int)
+    summary["proportion"] = summary["count"] / summary["n"]
+
+    return summary.sort_values(
+        groups + ["force_level"]
+    ).reset_index(drop=True)

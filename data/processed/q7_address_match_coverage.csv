@@ -1,0 +1,7 @@
+match_status,n,proportion
+Unique beat,1613,0.7207327971403038
+Nonstandard address,288,0.128686327077748
+Multiple beats,264,0.11796246648793565
+Unmatched block,42,0.01876675603217158
+Partial coverage,25,0.011170688114387846
+Missing address,6,0.002680965147453083

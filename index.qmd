@@ -5,7 +5,9 @@ title: "Berkeley Police Transparency Data"
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-23/HEAD?labpath=notebooks)
 
 Final project for STAT 159/259 (Team 23).
-We analyze datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/): Stop Data, Calls for Service, and Collision Data.
+We analyze datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/): Stop Data, Calls for Service, Use of Force, Arrests Log, and Collision Data.
+
+We also use supplemental City of Berkeley GIS address points and police beat boundaries for geographic analysis of reported use-of-force encounters.
 
 - [Main report](main.ipynb): summary and discussion of all results.
 - Analysis notebooks: one per research question, under **Analysis** in the navbar.
